@@ -1,0 +1,333 @@
+import type {CartApiQueryFragment} from 'storefrontapi.generated';
+import type {CartLineUpdateInput} from '@shopify/hydrogen/storefront-api-types';
+import {CartForm, Image, Money, useAnalytics} from '@shopify/hydrogen';
+import {useVariantUrl} from '~/lib/variants';
+import {Link} from '@remix-run/react';
+import {Dialog, Transition} from '@headlessui/react';
+import {Fragment} from 'react';
+import Cookies from 'js-cookie';
+import {XMarkIcon} from '@heroicons/react/24/outline';
+import MotionWrapper from './MotionWrapper';
+
+type CartLine = CartApiQueryFragment['lines']['nodes'][0];
+
+type CartMainProps = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  cart: CartApiQueryFragment | null;
+};
+
+export function CartMain({cart, open, setOpen}: CartMainProps) {
+  const cartHasItems = !!cart && cart.totalQuantity > 0;
+  return (
+    <Transition.Root show={open} as={Fragment}>
+      <Dialog as="div" className="relative z-40" onClose={setOpen}>
+        <Transition.Child
+          as={Fragment}
+          enter="ease-in-out duration-500"
+          enterFrom="opacity-0"
+          enterTo="opacity-100"
+          leave="ease-in-out duration-500"
+          leaveFrom="opacity-100"
+          leaveTo="opacity-0"
+        >
+          <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+        </Transition.Child>
+
+        <div className="fixed inset-0 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+              <Transition.Child
+                as={Fragment}
+                enter="transform transition ease-in-out duration-500"
+                enterFrom="translate-x-full"
+                enterTo="translate-x-0"
+                leave="transform transition ease-in-out duration-500"
+                leaveFrom="translate-x-0"
+                leaveTo="translate-x-full"
+              >
+                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
+                  <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
+                    <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 overflow-clip">
+                      <div className="flex items-start justify-between">
+                        <Dialog.Title className="text-lg font-medium text-gray-900 sm:text-xl">
+                          Shopping cart
+                        </Dialog.Title>
+                        <div className="ml-3 flex h-7 items-center">
+                          <button
+                            type="button"
+                            className="relative -m-2 p-2 text-gray-400 hover:text-gray-500"
+                            onClick={() => setOpen(false)}
+                          >
+                            <span className="absolute -inset-0.5" />
+                            <span className="sr-only">Close panel</span>
+                            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                      <CartLines lines={cart?.lines} />
+                      {!cartHasItems && (
+                        <div className="mt-8 text-center">
+                          <p className="font-medium text-gray-900">
+                            Your cart is empty
+                          </p>
+                          <button
+                            type="button"
+                            className="mt-4 font-medium text-pink-600 hover:text-pink-500"
+                            onClick={() => setOpen(false)}
+                          >
+                            Click here to continue shopping
+                            <span aria-hidden="true"> &rarr;</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    {cartHasItems && (
+                      <CartSummary cart={cart} setOpen={setOpen} />
+                    )}
+                  </div>
+                </Dialog.Panel>
+              </Transition.Child>
+            </div>
+          </div>
+        </div>
+      </Dialog>
+    </Transition.Root>
+  );
+}
+
+function CartLines({
+  lines,
+}: {
+  lines: CartApiQueryFragment['lines'] | undefined;
+}) {
+  if (!lines) return null;
+  return (
+    <div className="mt-8">
+      <div className="flow-root">
+        <ul role="list" className="-my-6 divide-y divide-gray-200">
+          {lines.nodes.map((line) => (
+            <MotionWrapper>
+              <CartLineItem key={line.id} line={line} />
+            </MotionWrapper>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function CartLineItem({line}: {line: CartLine}) {
+  const {id, merchandise} = line;
+  const {product, title, image, selectedOptions} = merchandise;
+  const lineItemUrl = useVariantUrl(product.handle, selectedOptions);
+
+  return (
+    <li key={id} className="flex py-6">
+      <div className="h-28 w-28 flex-shrink-0 overflow-hidden border border-gray-200">
+        {image && (
+          <Image
+            data={image}
+            alt={title}
+            aspectRatio="1/1"
+            loading="lazy"
+            className="object-cover object-top w-full h-full"
+          />
+        )}
+      </div>
+
+      <div className="ml-4 flex flex-1 flex-col">
+        <div>
+          <div className="flex justify-between text-sm font-manrope font-semibold text-gray-900">
+            <h3>
+              <Link prefetch="intent" to={lineItemUrl}>
+                {product.title}
+              </Link>
+            </h3>
+            <div className="ml-4">
+              <CartLinePrice line={line} />
+            </div>
+          </div>
+          {selectedOptions.map((option) => (
+            <li className="mt-1 text-sm text-gray-500" key={option.name}>
+              <p>
+                {option.name}: {option.value}
+              </p>
+            </li>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-1 items-end justify-between text-sm">
+          <CartLineQuantity line={line} />
+
+          <div className="flex">
+            <CartLineRemoveButton lineIds={[id]} />
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function CartLinePrice({
+  line,
+  priceType = 'regular',
+  ...passthroughProps
+}: {
+  line: CartLine;
+  priceType?: 'regular' | 'compareAt';
+  [key: string]: any;
+}) {
+  if (!line?.cost?.amountPerQuantity || !line?.cost?.totalAmount) return null;
+
+  const moneyV2 =
+    priceType === 'regular'
+      ? line.cost.totalAmount
+      : line.cost.compareAtAmountPerQuantity;
+
+  if (moneyV2 == null) {
+    return null;
+  }
+
+  return (
+    <div>
+      <Money withoutTrailingZeros {...passthroughProps} data={moneyV2} />
+    </div>
+  );
+}
+
+function CartLineQuantity({line}: {line: CartLine}) {
+  if (!line || typeof line?.quantity === 'undefined') return null;
+  const {id: lineId, quantity} = line;
+  const prevQuantity = Number(Math.max(0, quantity - 1).toFixed(0));
+  const nextQuantity = Number((quantity + 1).toFixed(0));
+
+  return (
+    <div className="inline-flex items-center space-x-2 border">
+      <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
+        <button
+          aria-label="Decrease quantity"
+          disabled={quantity <= 1}
+          className="px-2 py-1 text-gray-600 hover:text-gray-700 hover:cursor-pointer focus:outline-none" // Reduced px from 3 to 2
+        >
+          &#8722;
+        </button>
+      </CartLineUpdateButton>
+      <div className="text-xs text-gray-500">{quantity}</div>{' '}
+      {/* Optionally adjust text size here with "text-xs" for smaller text */}
+      <CartLineUpdateButton lines={[{id: lineId, quantity: nextQuantity}]}>
+        <button
+          aria-label="Increase quantity"
+          className="px-2 py-1 text-gray-600 hover:text-gray-700 hover:cursor-pointer focus:outline-none" // Reduced px from 3 to 2
+        >
+          &#43;
+        </button>
+      </CartLineUpdateButton>
+    </div>
+  );
+}
+
+function CartLineRemoveButton({lineIds}: {lineIds: string[]}) {
+  return (
+    <CartForm
+      route="/cart"
+      action={CartForm.ACTIONS.LinesRemove}
+      inputs={{lineIds}}
+    >
+      <button
+        className="font-medium text-pink-600 hover:text-pink-500"
+        type="submit"
+      >
+        Remove
+      </button>
+    </CartForm>
+  );
+}
+
+function CartLineUpdateButton({
+  children,
+  lines,
+}: {
+  children: React.ReactNode;
+  lines: CartLineUpdateInput[];
+}) {
+  return (
+    <CartForm
+      route="/cart"
+      action={CartForm.ACTIONS.LinesUpdate}
+      inputs={{lines}}
+    >
+      {children}
+    </CartForm>
+  );
+}
+
+function CartSummary({
+  cart,
+  setOpen,
+}: {
+  cart: CartApiQueryFragment;
+  setOpen: (open: boolean) => void;
+}) {
+  const {publish} = useAnalytics();
+  function publishCheckoutInitiated() {
+    publish('checkout_initiated' as any, {cart});
+  }
+
+  function getFbcCookie() {
+    return Cookies.get('_fbc');
+  }
+
+  const fbcValue = getFbcCookie();
+  let checkoutUrl = cart.checkoutUrl;
+  if (fbcValue) {
+    const url = new URL(checkoutUrl);
+    const fbclid = fbcValue.split('.');
+    url.searchParams.set('fbclid', fbclid[3]);
+    checkoutUrl = url.toString();
+  }
+
+  const handleCheckout = (event: React.FormEvent) => {
+    event.preventDefault();
+    publishCheckoutInitiated();
+    window.location.href = checkoutUrl;
+  };
+
+  return (
+    <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
+      <div className="flex justify-between text-base font-medium text-gray-900">
+        <p>Subtotal</p>
+        <div>
+          {cart.cost?.subtotalAmount?.amount ? (
+            <Money data={cart.cost?.subtotalAmount} />
+          ) : (
+            '-'
+          )}
+        </div>
+      </div>
+      <p className="mt-0.5 text-sm text-gray-500">
+        Shipping and taxes calculated at checkout.
+      </p>
+      <form className="mt-6" onSubmit={handleCheckout}>
+        <button
+          type="submit"
+          className="hover:no-underline w-full flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-pink-700"
+        >
+          Checkout
+        </button>
+      </form>
+      <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
+        <p>
+          or{' '}
+          <button
+            type="button"
+            className="font-medium text-pink-600 hover:text-pink-500"
+            onClick={() => setOpen(false)}
+          >
+            Continue Shopping
+            <span aria-hidden="true"> &rarr;</span>
+          </button>
+        </p>
+      </div>
+    </div>
+  );
+}
