@@ -201,9 +201,13 @@ export default function Homepage() {
     <div className="bg-white">
       <Hero
         videoSrc={isVideo ? heroMedia?.asset?.url : undefined}
-        imageSrc={isImage ? heroMedia?.asset?.url : undefined}
+        imageSrc={
+          'https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-sleeved.webp'
+        }
         imageAlt={isImage ? heroMedia?.alt : undefined}
-        mobileImageSrc={isImage ? hero.mobileImage?.asset?.url : undefined}
+        mobileImageSrc={
+          'https://ritewipe.com/wp-content/uploads/2024/10/Mobile-Mockup-2-sleeved.webp'
+        }
         mobileImageAlt={isImage ? hero.mobileImage?.alt : undefined}
         brandName={hero.title}
         description={hero.description}

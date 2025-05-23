@@ -240,31 +240,35 @@ export default function Header({
                 </div>
               </Popover.Group>
 
-              <NavLink
+              {/* <NavLink
                 prefetch="intent"
                 to="/"
                 className="lg:hidden mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={logoData.mobileLogo}
-                  alt="Xandra Swimwear Logo"
-                  width={44.84}
-                  height={35.28}
+                  src={
+                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                  }
+                  alt="RiteWipe Logo"
+                  // width={44.84}
+                  // height={35.28}
                   className="h-11 w-auto aspect-[1.27]"
                   loading="eager"
                 />
-              </NavLink>
+              </NavLink> */}
 
               <NavLink
                 prefetch="intent"
                 to="/"
-                className="hidden lg:block mx-auto focus:ring-0 hover:no-underline"
+                className="mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={logoData.desktopLogo}
-                  height={44}
-                  width={99}
-                  alt="Xandra Swimwear Logo"
+                  src={
+                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                  }
+                  // height={44}
+                  // width={99}
+                  alt="RiteWipe Logo"
                   className="h-11 w-auto"
                   loading="eager"
                 />
