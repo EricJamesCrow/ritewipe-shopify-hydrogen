@@ -1,0 +1,1 @@
+# ritewipe-shopify
