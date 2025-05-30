@@ -33,7 +33,7 @@ function root({
     title: shop?.name,
     titleTemplate: '',
     description: truncate(shop?.description ?? ''),
-    handle: '@xandraswimwear',
+    handle: '@ritewipe',
     url,
     robots: {
       noIndex: false,
@@ -45,9 +45,9 @@ function root({
       name: shop.name,
       logo: shop.brand?.logo?.image?.url,
       sameAs: [
-        'https://facebook.com/xandraswimwear',
-        'https://instagram.com/xandraswimwear',
-        'https://tiktok.com/xandraswimwearr',
+        'https://facebook.com/ritewipe',
+        'https://instagram.com/ritewipe',
+        'https://tiktok.com/ritewipe',
       ],
       url,
       potentialAction: {
@@ -61,9 +61,10 @@ function root({
 
 function home(): SeoConfig<WebPage> {
   return {
-    title: ' Shop Xandra Swimwear Online ',
+    title: ' Shop RiteWipe Online ',
     titleTemplate: '',
-    description: 'We are the premier swimwear boutique in the Bay Area. Shop our collection of curated, designer swimwear and resort wear.',
+    description:
+      'We are the premier swimwear boutique in the Bay Area. Shop our collection of curated, designer swimwear and resort wear.',
     robots: {
       noIndex: false,
       noFollow: false,
@@ -174,7 +175,7 @@ function product({
     product?.seo?.description ?? product?.description ?? '',
   );
   return {
-    title: `${product?.seo?.title ?? product?.title} - Xandra Swimwear `,
+    title: `${product?.seo?.title ?? product?.title} - RiteWipe `,
     description,
     media: selectedVariant?.image,
     jsonLd: productJsonLd({product, selectedVariant, url}),
