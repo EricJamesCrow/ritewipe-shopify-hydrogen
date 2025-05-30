@@ -121,7 +121,7 @@ export function Reviews({
                       key={rating}
                       className={classNames(
                         reviews.average > rating
-                          ? 'text-pink-400'
+                          ? 'text-blue-400'
                           : 'text-gray-300',
                         'h-5 w-5 flex-shrink-0',
                       )}
@@ -163,7 +163,7 @@ export function Reviews({
                           <StarIcon
                             className={classNames(
                               count.count > 0
-                                ? 'text-pink-400'
+                                ? 'text-blue-400'
                                 : 'text-gray-300',
                               'h-5 w-5 flex-shrink-0',
                             )}
@@ -174,7 +174,7 @@ export function Reviews({
                             <div className="h-3 rounded-full border border-gray-200 bg-gray-100" />
                             {count.count > 0 ? (
                               <div
-                                className="absolute inset-y-0 rounded-full border border-pink-400 bg-pink-400"
+                                className="absolute inset-y-0 rounded-full border border-blue-400 bg-blue-400"
                                 style={{
                                   width: `calc(${count.count} / ${reviews.totalCount} * 100%)`,
                                 }}
@@ -228,7 +228,7 @@ export function Reviews({
                             key={rating}
                             className={classNames(
                               review.rating > rating
-                                ? 'text-pink-400'
+                                ? 'text-blue-400'
                                 : 'text-gray-300',
                               'h-5 w-5 flex-shrink-0',
                             )}
@@ -365,7 +365,7 @@ function WriteReview({
                             type="name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-pink-600 focus:outline-none sm:text-sm sm:leading-6"
+                            className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 focus:outline-none sm:text-sm sm:leading-6"
                           />
                         </div>
                       </fieldset>
@@ -384,7 +384,7 @@ function WriteReview({
                             autoComplete="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-pink-600 focus:outline-none sm:text-sm sm:leading-6"
+                            className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 focus:outline-none sm:text-sm sm:leading-6"
                           />
                         </div>
                       </fieldset>
@@ -404,7 +404,7 @@ function WriteReview({
                           autoComplete="off"
                           value={title}
                           onChange={(e) => setTitle(e.target.value)}
-                          className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-pink-600 focus:outline-none sm:text-sm sm:leading-6"
+                          className="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 focus:outline-none sm:text-sm sm:leading-6"
                         />
                       </div>
                     </fieldset>
@@ -431,7 +431,7 @@ function WriteReview({
                               className={`h-5 w-5 flex-shrink-0 cursor-pointer ${
                                 ((hoveredRating as number) ||
                                   (selectedRating as number)) >= rating
-                                  ? 'text-pink-400'
+                                  ? 'text-blue-400'
                                   : 'text-gray-300'
                               }`}
                               aria-hidden="true"
@@ -458,7 +458,7 @@ function WriteReview({
                           name="body"
                           rows={4}
                           aria-describedby="body"
-                          className="block w-full min-h-28 max-h-72 rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-pink-600 focus:outline-none sm:text-sm sm:leading-6"
+                          className="block w-full min-h-28 max-h-72 rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 focus:outline-none sm:text-sm sm:leading-6"
                           defaultValue={''}
                           value={body}
                           onChange={(e) => setBody(e.target.value)}
@@ -493,7 +493,7 @@ function WriteReview({
                     <button
                       type="submit"
                       disabled={fetcher.state === 'submitting'}
-                      className="flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-4 py-2 w-[83.4px] text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+                      className="flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 w-[83.4px] text-base font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                     >
                       {fetcher.state === 'submitting' ? (
                         <Spinner className="h-6" />
