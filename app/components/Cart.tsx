@@ -73,7 +73,7 @@ export function CartMain({cart, open, setOpen}: CartMainProps) {
                           </p>
                           <button
                             type="button"
-                            className="mt-4 font-medium text-pink-600 hover:text-pink-500"
+                            className="mt-4 font-medium text-blue-600 hover:text-blue-500"
                             onClick={() => setOpen(false)}
                           >
                             Click here to continue shopping
@@ -234,7 +234,7 @@ function CartLineRemoveButton({lineIds}: {lineIds: string[]}) {
       inputs={{lineIds}}
     >
       <button
-        className="font-medium text-pink-600 hover:text-pink-500"
+        className="font-medium text-blue-600 hover:text-blue-500"
         type="submit"
       >
         Remove
@@ -310,7 +310,7 @@ function CartSummary({
       <form className="mt-6" onSubmit={handleCheckout}>
         <button
           type="submit"
-          className="hover:no-underline w-full flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-pink-700"
+          className="hover:no-underline w-full flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-6 py-3 text-base font-medium text-white shadow-sm hover:bg-blue-700"
         >
           Checkout
         </button>
@@ -320,7 +320,7 @@ function CartSummary({
           or{' '}
           <button
             type="button"
-            className="font-medium text-pink-600 hover:text-pink-500"
+            className="font-medium text-blue-600 hover:text-blue-500"
             onClick={() => setOpen(false)}
           >
             Continue Shopping

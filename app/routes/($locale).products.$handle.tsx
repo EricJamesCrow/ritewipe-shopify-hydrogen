@@ -224,13 +224,11 @@ function ProductMain({
           />
 
           {/* Product info */}
-          <div className="sm:px-0">
+          <div className="sm:px-0 mt-6 lg:mt-0">
             <h1 className="text-3xl font-manrope font-bold tracking-tight text-gray-900">
               {title}
             </h1>
-            <span className="text-xl text-gray-500">
-              {toTitleCase(product.vendor)}
-            </span>
+            <span className="text-xl text-gray-500">{product.vendor}</span>
             <div className="mt-3">
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
