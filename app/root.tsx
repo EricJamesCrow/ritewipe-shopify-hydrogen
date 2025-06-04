@@ -40,7 +40,7 @@ import {GoogleGTM} from '~/components/GoogleGTM';
 import {seoPayload} from '~/lib/seo.server';
 
 // Shopify Apps
-import { HextomQAB } from './components/HextomQAB';
+import {HextomQAB} from './components/HextomQAB';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -323,7 +323,7 @@ export default function App() {
         {data.preview ? <VisualEditing /> : null}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
-        {!isStudioRoute && (<HextomQAB />)}
+        {!isStudioRoute && <HextomQAB />}
         <LiveReload nonce={nonce} />
         <GoogleGTM id={data.googleGtmID} />
         {!isStudioRoute && (
