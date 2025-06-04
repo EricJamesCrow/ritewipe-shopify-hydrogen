@@ -17,7 +17,7 @@ type CartMainProps = {
 };
 
 export const meta: MetaFunction = () => {
-  return [{title: ` Your Shopping Cart - Xandra Swimwear `}];
+  return [{title: ` Your Shopping Cart - RiteWipe `}];
 };
 
 export async function action({request, context}: ActionFunctionArgs) {

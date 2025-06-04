@@ -35,7 +35,7 @@ export function InstaFeed({posts}: InstaFeedProps) {
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 text-center">
           Follow us on Instagram
         </h2>
-        <p className="text-base text-gray-500">@xandraswimwear</p>
+        <p className="text-base text-gray-500">@ritewipe </p>
       </header>
       <div className="grid grid-cols-2 gap-0 lg:grid-cols-4">
         {posts.map((post) => (
@@ -62,7 +62,7 @@ export function InstaFeed({posts}: InstaFeedProps) {
                 src={post.mediaUrl}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 loading="eager"
-                alt="Xandra Swimwear Instagram post"
+                alt="RiteWipe Instagram post"
                 aspectRatio="201/356"
                 className="rounded-none h-full w-full object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-110"
               />

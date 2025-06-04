@@ -576,7 +576,7 @@ function ProductForm({
             className="mt-2 rounded-md"
             width="full"
             variantIds={selectedVariant ? [selectedVariant.id] : []}
-            storeDomain="https://www.xandraswimwear.com/"
+            storeDomain="https://ritewipe.com/"
           />
         </div>
       )}

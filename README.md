@@ -1,1 +1,1 @@
-# ritewipe-shopify
+# ritewipe-shopify=hydrogen

@@ -26,7 +26,7 @@ type SanityConfig = Pick<
 export function defineSanityConfig(config: SanityConfig) {
   return defineConfig({
     name: 'default',
-    title: 'Xandra Swimwear',
+    title: 'RiteWipe',
     theme,
     ...config,
     plugins: [
