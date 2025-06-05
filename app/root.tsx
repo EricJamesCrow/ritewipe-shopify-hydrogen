@@ -117,32 +117,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     console.error('CMS data for header is missing');
     return undefined;
   }
-  return [
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[0].featured[0].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[0].featured[1].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[1].featured[0].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[1].featured[1].imageSrc,
-    },
-  ];
+  return [];
 };
 
 export async function loader({context, request}: LoaderFunctionArgs) {
@@ -200,24 +175,6 @@ export async function loader({context, request}: LoaderFunctionArgs) {
   const query = `
   {
     "navbar": *[_type == "navbar"][0] {
-      categories[] {
-        id,
-        name,
-        sections[] {
-          id,
-          name,
-          items[] {
-            name,
-            "href": link.reference->store.slug.current
-          }
-        },
-        featured[] {
-          name,
-          "href": link.reference->store.slug.current,
-          "imageSrc": imageSrc.asset->url,
-          imageAlt
-        }
-      },
       pages[] {
         name,
         "href": link.reference->store.slug.current
