@@ -2,22 +2,15 @@ import {Link} from '@remix-run/react';
 
 interface BetterForYouProps {
   title?: string;
-  buttonText?: string;
-  buttonLink?: string;
 }
 
 export default function BetterForYou({
-  title = 'BETTER FOR YOUR HANDPIECES',
-  buttonText = 'Shop Now',
-  buttonLink = '/collections/handpiece-cleaning-wipes',
+  title = 'Disinfectant Wipes are Great at Killing Germs, Let RiteWipe Stop Them from Killing your Dental Handpieces & Equipment!',
 }: BetterForYouProps) {
   return (
     <section className="relative overflow-hidden bg-white text-white">
-      {/* Floater element (positioned fixed) */}
-      <div className="fixed right-0 top-[30%] h-60 w-20 bg-blue-600 transition-all duration-500 ease-in-out transform translate-x-0 z-[9999] hidden lg:block" />
-
       {/* Main banner container */}
-      <div className="relative flex flex-col justify-start sm:justify-center lg:justify-center min-h-[600px] max-h-[90vh] sm:min-h-[800px] lg:min-h-[620px] lg:h-[620px] lg:max-h-none xl:h-[820px] xl:min-h-[820px]">
+      <div className="relative flex flex-col justify-start min-h-[600px] sm:min-h-[800px] lg:min-h-[620px] xl:min-h-[820px]">
         {/* Background Image with responsive classes */}
         <div
           className="absolute inset-0 z-0 bg-gradient-to-b from-blue-600 to-pink-500
@@ -60,31 +53,33 @@ export default function BetterForYou({
         />
 
         {/* Content container */}
-        <div className="relative z-20 w-full max-w-[1260px] mx-auto px-6 sm:px-12 py-16 lg:py-20">
-          <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-8 h-full">
+        <div className="relative z-20 w-full max-w-[1260px] mx-auto px-6 sm:px-12 pt-8 pb-16 lg:pb-20">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-center lg:justify-end gap-8">
             {/* Empty left column for desktop layout */}
             <div className="hidden lg:block lg:w-1/2" />
 
             {/* Content column */}
             <div className="w-full lg:w-1/2">
-              <div className="flex flex-col justify-center items-center lg:items-start h-full mx-6 lg:mx-0">
+              <div className="flex flex-col justify-start lg:items-start">
                 {/* Main heading */}
-                <h1 className="text-2xl sm:text-[2rem] lg:text-[2.3rem] font-normal leading-tight lg:leading-[1.8] text-center lg:text-left mb-4 max-w-md lg:max-w-none w-full">
-                  Disinfectant Wipes are Great at Killing Germs, Let RiteWipe
-                  Stop Them from Killing your Dental Handpieces & Equipment!
+                <h1 className="font-helvetica text-white text-2xl sm:text-[1.5rem] lg:text-[2rem] font-bold leading-tight lg:text-left mb-2 max-w-none w-full">
+                  {title}
                 </h1>
 
                 {/* Banner copy */}
-                <div className="mt-4 w-full">
-                  <h3 className="text-lg sm:text-xl lg:text-[1.25rem] font-semibold mb-2 text-center lg:text-left tracking-[0.02em]">
+                <div className="w-full">
+                  <h3
+                    className="text-lg sm:text-xl lg:text-[1.25rem] font-thin mb-2 lg:text-left tracking-[0.02em]"
+                    style={{fontFamily: 'Montserrat, Arial, sans-serif'}}
+                  >
                     BETTER&nbsp;FOR&nbsp;YOUR&nbsp;HANDPIECES
                     <br />
                     BETTER&nbsp;FOR&nbsp;YOU
                   </h3>
 
                   {/* Content columns */}
-                  <div className="flex flex-col lg:flex-row lg:flex-nowrap gap-4 lg:gap-6 mt-4">
-                    <div className="flex-1 lg:flex-[0_0_50%]">
+                  <div className="flex flex-col lg:flex-row lg:flex-nowrap gap-4 lg:gap-6 mt-2">
+                    <div className="flex-1">
                       <ul className="ml-5 space-y-1 text-sm sm:text-base lg:text-[1.1rem] leading-[1.45] list-disc flex flex-col">
                         <li>
                           <strong>NOT A DISINFECTANT</strong>&nbsp;- as
@@ -105,19 +100,6 @@ export default function BetterForYou({
                     </div>
                   </div>
                 </div>
-
-                {/* Button */}
-                {buttonLink && (
-                  <div className="mt-8 w-full lg:w-auto">
-                    <Link
-                      to={buttonLink}
-                      className="inline-block bg-transparent border-2 border-white text-white px-8 py-3 font-medium transition-all duration-300 hover:bg-white hover:text-blue-600 hover:shadow-[0_20px_20px_-10px_rgba(59,130,246,0.5)] text-center min-w-[160px]"
-                      prefetch="intent"
-                    >
-                      {buttonText}
-                    </Link>
-                  </div>
-                )}
               </div>
             </div>
           </div>

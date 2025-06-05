@@ -80,8 +80,6 @@ export async function loader({
 export default function Homepage() {
   const {instaPosts, sanityContent} = useLoaderData<typeof loader>();
   const hero = sanityContent.data.home.hero;
-  const heroMedia = hero.media?.[0];
-
   return (
     <div className="bg-white">
       <main>

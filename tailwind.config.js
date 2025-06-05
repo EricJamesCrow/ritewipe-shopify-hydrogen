@@ -26,7 +26,7 @@ module.exports = {
         'ritewipe-white': '#FFFFFF',
       },
       fontFamily: {
-        montserrat: ['Montserrat'],
+        montserrat: ['Montserrat', 'Arial', 'sans-serif'],
         helvetica: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
       },
       keyframes: {
