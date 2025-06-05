@@ -321,7 +321,7 @@ function ProductCardItem({
         )}
       </div>
       <div className="flex flex-1 flex-col space-y-2 p-4">
-        <h3 className="text-sm font-manrope font-semibold text-gray-900">
+        <h3 className="text-sm font-helvetica font-semibold text-gray-900">
           <Link to={variantUrl} prefetch="intent" className="group-hover:underline">
             <span aria-hidden="true" className="absolute inset-0" />
             {product.title}

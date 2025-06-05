@@ -17,7 +17,7 @@ type CartMainProps = {
 };
 
 export const meta: MetaFunction = () => {
-  return [{title: ` Your Shopping Cart - Xandra Swimwear `}];
+  return [{title: ` Your Shopping Cart - RiteWipe `}];
 };
 
 export async function action({request, context}: ActionFunctionArgs) {
@@ -192,7 +192,7 @@ function CartLineItem({line}: {line: CartLine}) {
                 <NavLink
                   prefetch="intent"
                   to={lineItemUrl}
-                  className="font-manrope font-semibold text-gray-700 hover:text-gray-800"
+                  className="font-helvetica font-semibold text-gray-700 hover:text-gray-800"
                 >
                   {product.title}
                 </NavLink>

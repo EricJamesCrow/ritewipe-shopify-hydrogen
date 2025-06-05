@@ -13,6 +13,11 @@ export type LayoutProps = {
   header: THeader;
   footer: TFooter;
   showDiscount: boolean;
+  brandName?: string;
+  brandDomain?: string;
+  metricsDomain?: string;
+  mobileLogo?: string;
+  desktopLogo?: string;
 };
 
 export function Layout({
@@ -21,6 +26,11 @@ export function Layout({
   header,
   footer,
   showDiscount,
+  brandName,
+  brandDomain,
+  metricsDomain,
+  mobileLogo,
+  desktopLogo,
 }: LayoutProps) {
   const matches = useMatches();
   const isStudioRoute = matches.some((match) =>
@@ -29,10 +39,19 @@ export function Layout({
   return (
     <>
       {!isStudioRoute && header && (
-        <Header navigation={header} cart={cart} showDiscount={showDiscount} />
+        <Header 
+          navigation={header} 
+          cart={cart} 
+          showDiscount={showDiscount}
+          brandName={brandName}
+          brandDomain={brandDomain}
+          metricsDomain={metricsDomain}
+          mobileLogo={mobileLogo}
+          desktopLogo={desktopLogo}
+        />
       )}
       <main className="mx-0">{children}</main>
-      {!isStudioRoute && <Footer footerNavigation={footer} />}
+      {!isStudioRoute && <Footer footerNavigation={footer} brandName={brandName} />}
     </>
   );
 }

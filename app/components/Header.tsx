@@ -1,6 +1,6 @@
 import {NavLink, Await} from '@remix-run/react';
 import {Fragment, Suspense} from 'react';
-import {Dialog, Popover, Tab, Transition} from '@headlessui/react';
+import {Dialog, Popover, Transition} from '@headlessui/react';
 import {
   Bars3Icon,
   MagnifyingGlassIcon,
@@ -23,12 +23,7 @@ import {
   PredictiveSearchResults,
 } from '~/components/Search';
 
-const logoData = {
-  mobileLogo:
-    'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-mobile-logo.webp',
-  desktopLogo:
-    'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-swimwear-logo.webp',
-};
+// Logo data will be provided via props from environment variables
 
 type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
@@ -45,10 +40,20 @@ export default function Header({
   navigation,
   cart,
   showDiscount,
+  brandName,
+  brandDomain,
+  metricsDomain,
+  mobileLogo,
+  desktopLogo,
 }: {
   navigation: LayoutProps['header'];
   cart: LayoutProps['cart'];
   showDiscount: boolean;
+  brandName?: string;
+  brandDomain?: string;
+  metricsDomain?: string;
+  mobileLogo?: string;
+  desktopLogo?: string;
 }) {
   const {
     cartOpen,
@@ -138,29 +143,24 @@ export default function Header({
                 className="lg:hidden mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
-                  }
-                  alt="RiteWipe Logo"
+                  src={mobileLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
+                  alt={`${brandName || 'RiteWipe'} Logo`}
                   // width={44.84}
-                  // height={35.28}
-                  className="h-11 w-auto aspect-[1.27]"
-                  loading="eager"
+                  // height={44}
+                  className="h-11 w-auto"
                 />
               </NavLink> */}
 
               <NavLink
                 prefetch="intent"
                 to="/"
-                className="mx-auto focus:ring-0 hover:no-underline"
+                className="hidden lg:block mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
-                  }
+                  src={desktopLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
                   // height={44}
                   // width={99}
-                  alt="RiteWipe Logo"
+                  alt={`${brandName || 'RiteWipe'} Logo`}
                   className="h-11 w-auto"
                   loading="eager"
                 />
@@ -283,104 +283,8 @@ function MobileMenuAside({
               </div>
 
               {/* Links */}
-              <Tab.Group as="div" className="mt-2">
-                <div className="border-b border-gray-200">
-                  <Tab.List className="-mb-px flex space-x-8 px-4">
-                    {navigation.categories.map((category) => (
-                      <Tab
-                        key={category.name}
-                        className={({selected}) =>
-                          classNames(
-                            selected
-                              ? 'border-blue-600 text-blue-600'
-                              : 'border-transparent text-gray-900 focus:ring-0 hover:no-underline',
-                            'flex-1 whitespace-nowrap border-b-2 px-1 py-4 text-base font-medium',
-                          )
-                        }
-                      >
-                        {category.name}
-                      </Tab>
-                    ))}
-                  </Tab.List>
-                </div>
-                <Tab.Panels as={Fragment}>
-                  {navigation.categories.map((category) => (
-                    <Tab.Panel
-                      key={category.name}
-                      className="space-y-10 px-4 pb-8 pt-10"
-                    >
-                      <div className="grid grid-cols-2 gap-x-4">
-                        {category.featured.map((item) => (
-                          <div
-                            key={item.name}
-                            className="group relative text-sm"
-                          >
-                            <div className="aspect-h-1 aspect-w-1 overflow-hidden bg-gray-100 group-hover:opacity-75">
-                              <Image
-                                src={item.imageSrc}
-                                alt={item.imageAlt}
-                                height={127.67}
-                                width={127.67}
-                                loading="eager"
-                                className="object-cover object-center h-full w-full"
-                              />
-                            </div>
-                            <NavLink
-                              onClick={() => setOpen(false)}
-                              prefetch="intent"
-                              to={`/collections/${item.href}`}
-                              className="mt-6 block font-medium text-gray-900 hover:no-underline"
-                            >
-                              <span
-                                className="absolute inset-0 z-10"
-                                aria-hidden="true"
-                              />
-                              {item.name}
-                            </NavLink>
-                            <p
-                              aria-hidden="true"
-                              className="mt-1 text-sm text-gray-500"
-                            >
-                              Shop now
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                      {category.sections.map((section) => (
-                        <div key={section.name}>
-                          <p
-                            id={`${category.id}-${section.id}-heading-mobile`}
-                            className="font-medium text-gray-900"
-                          >
-                            {section.name}
-                          </p>
-                          <ul
-                            role="list"
-                            aria-labelledby={`${category.id}-${section.id}-heading-mobile`}
-                            className="mt-4 flex flex-col gap-4"
-                          >
-                            {section.items.map((item) => (
-                              <li key={item.name} className="flow-root">
-                                <NavLink
-                                  onClick={() => setOpen(false)}
-                                  prefetch="intent"
-                                  to={`/collections/${item.href}`}
-                                  className="-m-2 block p-2 text-gray-500 hover:no-underline"
-                                >
-                                  {item.name}
-                                </NavLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </Tab.Panel>
-                  ))}
-                </Tab.Panels>
-              </Tab.Group>
-
-              <div className="space-y-6 border-t border-gray-200 px-4 py-6">
-                {navigation.pages.map((page) => (
+              <div className="space-y-6 border-t border-gray-200 px-4 py-6 mt-2">
+                {navigation.pages?.map((page) => (
                   <div key={page.name} className="flow-root">
                     <NavLink
                       onClick={() => setOpen(false)}

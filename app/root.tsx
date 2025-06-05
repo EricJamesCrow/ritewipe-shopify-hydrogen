@@ -40,7 +40,6 @@ import {GoogleGTM} from '~/components/GoogleGTM';
 import {seoPayload} from '~/lib/seo.server';
 
 // Shopify Apps
-import {HextomQAB} from './components/HextomQAB';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -76,16 +75,7 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
-    {
-      rel: 'preload',
-      as: 'image',
-      href: 'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-mobile-logo.webp',
-    },
-    {
-      rel: 'preload',
-      as: 'image',
-      href: 'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-swimwear-logo.webp',
-    },
+    // Logo preloads will be added dynamically in the component
   ];
 }
 
@@ -127,32 +117,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     console.error('CMS data for header is missing');
     return undefined;
   }
-  return [
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[0].featured[0].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[0].featured[1].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[1].featured[0].imageSrc,
-    },
-    {
-      tagName: 'link',
-      rel: 'preload',
-      as: 'image',
-      href: data.header.categories[1].featured[1].imageSrc,
-    },
-  ];
+  return [];
 };
 
 export async function loader({context, request}: LoaderFunctionArgs) {
@@ -180,7 +145,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
   if (fbclid) {
     const cookies = request.headers.get('cookie');
     if (cookies && !cookies.includes('_fbc')) {
-      const subdomainIndex = 1; // For xandraswimwear.com
+      const subdomainIndex = 1; // For ritewipe.com
       const creationTime = Date.now();
       const fbcValue = `fb.${subdomainIndex}.${creationTime}.${fbclid}`;
       const expires = new Date(
@@ -210,24 +175,6 @@ export async function loader({context, request}: LoaderFunctionArgs) {
   const query = `
   {
     "navbar": *[_type == "navbar"][0] {
-      categories[] {
-        id,
-        name,
-        sections[] {
-          id,
-          name,
-          items[] {
-            name,
-            "href": link.reference->store.slug.current
-          }
-        },
-        featured[] {
-          name,
-          "href": link.reference->store.slug.current,
-          "imageSrc": imageSrc.asset->url,
-          imageAlt
-        }
-      },
       pages[] {
         name,
         "href": link.reference->store.slug.current
@@ -283,6 +230,11 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       googleGtmID,
       showDiscount: showDiscountCode && showDiscount,
       preview: context.sanity.preview?.enabled,
+      brandName: env.PUBLIC_BRAND_NAME,
+      brandDomain: env.PUBLIC_BRAND_DOMAIN,
+      metricsDomain: env.PUBLIC_METRICS_DOMAIN,
+      mobileLogo: env.PUBLIC_MOBILE_LOGO_URL,
+      desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
     },
     {
       headers: {
@@ -323,9 +275,8 @@ export default function App() {
         {data.preview ? <VisualEditing /> : null}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
-        {!isStudioRoute && <HextomQAB />}
         <LiveReload nonce={nonce} />
-        <GoogleGTM id={data.googleGtmID} />
+        <GoogleGTM id={data.googleGtmID} metricsDomain={data.metricsDomain} />
         {!isStudioRoute && (
           <ShopifyInbox
             button={{

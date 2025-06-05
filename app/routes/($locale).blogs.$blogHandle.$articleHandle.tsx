@@ -5,7 +5,11 @@ import {seoPayload} from '~/lib/seo.server';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    {tagName: 'link', rel: 'canonical', href: `https://www.xandraswimwear.com/blogs/${data?.article}`},
+    {
+      tagName: 'link',
+      rel: 'canonical',
+      href: `https://ritewipe.com/blogs/${data?.article}`,
+    },
   ];
 };
 

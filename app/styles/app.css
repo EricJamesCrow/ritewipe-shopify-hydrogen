@@ -23,26 +23,68 @@
   font-display: swap;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+/* Montserrat Font Declaration - Local File */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype-variations'),
+       url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  font-variation-settings: 'wght' 400;
+}
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* Montserrat fallback for older browsers */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aXpsog.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w5aXpsog.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCvr70w5aXpsog.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* RiteWipe Brand Color Variables */
+:root {
+  --ritewipe-primary: #0047BB;
+  --ritewipe-secondary: #3F4444;
+  --ritewipe-accent-1: #001489;
+  --ritewipe-accent-3: #FF3EB5;
+  --ritewipe-black: #101820;
+  --ritewipe-white: #FFFFFF;
+}
+
 body {
-  font-family: 'Libre Baskerville', sans-serif;
+  font-family: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
   /* max-width: 1985px; */
   margin: 0 auto;
-  background-color: white;
+  background-color: var(--ritewipe-white);
+  color: var(--ritewipe-black);
 }
 
 h1,
 h2 {
-  font-family: 'Fjalla One', sans-serif;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--ritewipe-primary);
 }
 
 button:focus {

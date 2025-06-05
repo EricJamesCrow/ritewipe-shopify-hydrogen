@@ -20,21 +20,21 @@ export async function action({request, context}: ActionFunctionArgs) {
   }
 }
 
-async function sendEmail( {fields, context}: {fields: any; context: any} ) {
-    const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${context.env.RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-            from: 'contact@crowdevelopment.io',
-            to: 'xandraswimwear@gmail.com',
-            subject: `${fields.email}: ${fields.subject}`,
-            html: `<p>From: ${fields.name}</p>
+async function sendEmail({fields, context}: {fields: any; context: any}) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${context.env.RESEND_API_KEY}`,
+    },
+    body: JSON.stringify({
+      from: 'contact@crowdevelopment.io',
+      to: 'techsupport@ritewipe.com',
+      subject: `${fields.email}: ${fields.subject}`,
+      html: `<p>From: ${fields.name}</p>
                 <p>Email: ${fields.email}</p>
                 <strong>${fields.message}</strong>`,
-        }),
-        });
-    return res.json();
+    }),
+  });
+  return res.json();
 }

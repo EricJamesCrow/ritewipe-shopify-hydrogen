@@ -17,11 +17,16 @@ module.exports = {
       },
     },
     extend: {
+      colors: {
+        'ritewipe-primary': '#0047BB',
+        'ritewipe-secondary': '#3F4444',
+        'ritewipe-accent-1': '#001489',
+        'ritewipe-accent-3': '#FF3EB5',
+        'ritewipe-black': '#101820',
+        'ritewipe-white': '#FFFFFF',
+      },
       fontFamily: {
-        baskerville: ['Libre Baskerville'],
-        fjalla: ['Fjalla One'],
-        manrope: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        montserrat: ['Montserrat'],
+        montserrat: ['Montserrat', 'Arial', 'sans-serif'],
         helvetica: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
       },
       keyframes: {

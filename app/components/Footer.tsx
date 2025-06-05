@@ -12,7 +12,7 @@ export async function loader({context}: LoaderFunctionArgs) {
   });
 }
 
-export function Footer({footerNavigation}: {footerNavigation: TFooter}) {
+export function Footer({footerNavigation, brandName}: {footerNavigation: TFooter; brandName?: string}) {
   return (
     <footer
       aria-labelledby="footer-heading"
@@ -23,7 +23,7 @@ export function Footer({footerNavigation}: {footerNavigation: TFooter}) {
       </h2>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="border-t border-gray-100 py-10 text-center">
-          <p className="text-sm text-gray-500">&copy; 2025 RiteWipe</p>
+          <p className="text-sm text-gray-500">&copy; 2025 {brandName || 'RiteWipe'}</p>
         </div>
       </div>
     </footer>
