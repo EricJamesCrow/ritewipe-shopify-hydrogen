@@ -400,7 +400,7 @@ function SearchResultItem({goToSearchResult, item}: SearchResultItemProps) {
             />
           </div>
         )}
-        <div className="text-start text-base font-manrope font-semibold text-gray-900">
+        <div className="text-start text-base font-helvetica font-semibold text-gray-900">
           {/* {item.styledTitle ? (
             <div
               dangerouslySetInnerHTML={{

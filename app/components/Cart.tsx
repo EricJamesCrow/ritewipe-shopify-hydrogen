@@ -138,7 +138,7 @@ function CartLineItem({line}: {line: CartLine}) {
 
       <div className="ml-4 flex flex-1 flex-col">
         <div>
-          <div className="flex justify-between text-sm font-manrope font-semibold text-gray-900">
+          <div className="flex justify-between text-sm font-helvetica font-semibold text-gray-900">
             <h3>
               <Link prefetch="intent" to={lineItemUrl}>
                 {product.title}

@@ -47,8 +47,37 @@ import Spinner from '~/components/Spinner';
 // utils
 import {toTitleCase, isWithinLastCoupleWeeks, cn} from '~/lib/utils';
 
-// lib
-import {colorMap} from '~/lib/colors';
+// RiteWipe brand colors for product options
+const riteWipeColors = {
+  primary: {
+    ringClass: 'ring-[#0047BB]',
+    bgClass: 'bg-[#0047BB]',
+  },
+  secondary: {
+    ringClass: 'ring-[#3F4444]',
+    bgClass: 'bg-[#3F4444]',
+  },
+  accent1: {
+    ringClass: 'ring-[#001489]',
+    bgClass: 'bg-[#001489]',
+  },
+  accent3: {
+    ringClass: 'ring-[#FF3EB5]',
+    bgClass: 'bg-[#FF3EB5]',
+  },
+  black: {
+    ringClass: 'ring-[#101820]',
+    bgClass: 'bg-[#101820]',
+  },
+  white: {
+    ringClass: 'ring-[#FFFFFF]',
+    bgClass: 'bg-[#FFFFFF]',
+  },
+  Default: {
+    ringClass: 'ring-gray-300',
+    bgClass: 'bg-gray-300',
+  },
+};
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadLinks =
@@ -225,7 +254,7 @@ function ProductMain({
 
           {/* Product info */}
           <div className="sm:px-0 mt-6 lg:mt-0">
-            <h1 className="text-3xl font-manrope font-bold tracking-tight text-gray-900">
+            <h1 className="text-3xl font-helvetica font-bold tracking-tight text-gray-900">
               {title}
             </h1>
             <span className="text-xl text-gray-500">{product.vendor}</span>
@@ -608,8 +637,8 @@ function ProductOptions({
         <div className="mt-2 flex items-center space-x-3">
           {option.values.map(({value, isAvailable, isActive, to}) => {
             const {ringClass, bgClass} =
-              colorMap[value.toLowerCase().replace(/[\s\/-]/g, '')] ||
-              colorMap['Default'];
+              riteWipeColors[value.toLowerCase().replace(/[\s\/-]/g, '')] ||
+              riteWipeColors['Default'];
             return (
               <div
                 key={option.name}

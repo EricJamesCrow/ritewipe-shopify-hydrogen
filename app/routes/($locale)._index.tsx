@@ -391,7 +391,7 @@ function Categories({items}: {items: any}) {
                       aria-hidden="true"
                       className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-gray-800 opacity-50"
                     />
-                    <span className="relative mt-auto text-center text-xl font-bold text-white font-fjalla sm:text-2xl 2xl:text-4xl">
+                    <span className="relative mt-auto text-center text-xl font-bold text-white font-helvetica sm:text-2xl 2xl:text-4xl">
                       {item.title}
                     </span>
                   </Link>
@@ -564,7 +564,7 @@ function StoreLocation({store}: {store: Store}) {
           className="h-full w-full object-cover object-center rounded-none"
         />
       </div>
-      <h3 className="mt-4 text-lg font-semibold text-gray-900 font-fjalla">
+      <h3 className="mt-4 text-lg font-semibold text-gray-900 font-helvetica">
         {store.name}
       </h3>
       <div className="h-20 flex flex-col lg:justify-between">

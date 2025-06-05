@@ -59,7 +59,7 @@ export const HoverEffect = ({
           {/* Replace h3 and p with motion.divs, so the transition is in sync */}
           <h3
             className={cn(
-              'mt-4 text-lg font-semibold text-gray-900 relative z-20 transition-colors duration-100 font-fjalla',
+              'mt-4 text-lg font-semibold text-gray-900 relative z-20 transition-colors duration-100 font-helvetica',
               hoveredIndex === idx ? 'text-white' : 'text-gray-900',
             )}
           >
