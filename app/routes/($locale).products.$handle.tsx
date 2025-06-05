@@ -38,7 +38,6 @@ import useStore from '~/store/useStore';
 import {useShallow} from 'zustand/react/shallow';
 
 // components
-import SizingChart from '~/components/SizingChart';
 import {Reviews, getReviewsSummary, type Review} from '~/components/Reviews';
 import MotionWrapper from '~/components/MotionWrapper';
 import {StockBadge} from './($locale).collections.$handle';
@@ -630,7 +629,6 @@ function ProductOptions({
     <div className="mt-8" key={option.name}>
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-medium text-gray-900">{option.name}</h2>
-        {option.name === 'Size' && <SizingChart brand={brand} />}
       </div>
 
       {option.name === 'Color' && (

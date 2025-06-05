@@ -1,6 +1,6 @@
 import {Script} from '@shopify/hydrogen';
 
-export function GoogleGTM({id}: {id: string}) {
+export function GoogleGTM({id, metricsDomain}: {id: string; metricsDomain?: string}) {
   return (
     <>
       {/* Initialize GTM container */}
@@ -23,7 +23,7 @@ export function GoogleGTM({id}: {id: string}) {
       {/* Load GTM script */}
       <Script
         async
-        src={`https://metrics.xandraswimwear.com/gtm.js?id=${id}`}
+        src={`https://${metricsDomain || 'metrics.ritewipe.com'}/gtm.js?id=${id}`}
       />
     </>
   );

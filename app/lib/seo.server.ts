@@ -64,7 +64,7 @@ function home(): SeoConfig<WebPage> {
     title: ' Shop RiteWipe Online ',
     titleTemplate: '',
     description:
-      'We are the premier swimwear boutique in the Bay Area. Shop our collection of curated, designer swimwear and resort wear.',
+      'Premium cleaning wipes for professional and personal use. RiteWipe offers high-quality, effective cleaning solutions for all your needs.',
     robots: {
       noIndex: false,
       noFollow: false,

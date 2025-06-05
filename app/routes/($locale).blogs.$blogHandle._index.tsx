@@ -47,10 +47,10 @@ export default function Blog() {
             {blog.title}
           </h2>
           <p className="mt-2 text-lg leading-8 text-gray-600">
-            Welcome to the RiteWipe blog. Here, we share the latest swimwear
-            trends, styling tips, and highlights from leading bikini brands.
-            Find practical advice and inspiration to enhance your beachwear
-            style.
+            Welcome to the RiteWipe blog. Here, we share the latest cleaning
+            tips, product updates, and industry insights for professional
+            cleaning solutions. Find practical advice and inspiration to enhance your
+            cleaning routine.
           </p>
         </div>
         <Pagination connection={articles}>

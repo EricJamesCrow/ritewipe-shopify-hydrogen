@@ -45,6 +45,11 @@ declare global {
     SANITY_API_VERSION: string;
     SANITY_API_TOKEN: string;
     SANITY_DEVELOPER_TOKEN: string;
+    PUBLIC_BRAND_NAME: string;
+    PUBLIC_BRAND_DOMAIN: string;
+    PUBLIC_METRICS_DOMAIN: string;
+    PUBLIC_MOBILE_LOGO_URL: string;
+    PUBLIC_DESKTOP_LOGO_URL: string;
   }
 
   /**

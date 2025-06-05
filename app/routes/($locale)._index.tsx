@@ -484,7 +484,7 @@ function Collections({items}: {items: any}) {
         Shop by Collection
       </h2>
       <p className="mt-2 text-base text-gray-500">
-        Shop our unique collections of designer swimwear from around the world.
+        Shop our unique collections of premium cleaning products and wipes.
       </p>
 
       <HoverEffect items={items} />

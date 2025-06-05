@@ -23,12 +23,7 @@ import {
   PredictiveSearchResults,
 } from '~/components/Search';
 
-const logoData = {
-  mobileLogo:
-    'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-mobile-logo.webp',
-  desktopLogo:
-    'https://cdn.shopify.com/s/files/1/0715/4991/files/xandra-swimwear-logo.webp',
-};
+// Logo data will be provided via props from environment variables
 
 type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
@@ -45,10 +40,20 @@ export default function Header({
   navigation,
   cart,
   showDiscount,
+  brandName,
+  brandDomain,
+  metricsDomain,
+  mobileLogo,
+  desktopLogo,
 }: {
   navigation: LayoutProps['header'];
   cart: LayoutProps['cart'];
   showDiscount: boolean;
+  brandName?: string;
+  brandDomain?: string;
+  metricsDomain?: string;
+  mobileLogo?: string;
+  desktopLogo?: string;
 }) {
   const {
     cartOpen,
@@ -138,29 +143,24 @@ export default function Header({
                 className="lg:hidden mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
-                  }
-                  alt="RiteWipe Logo"
+                  src={mobileLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
+                  alt={`${brandName || 'RiteWipe'} Logo`}
                   // width={44.84}
-                  // height={35.28}
-                  className="h-11 w-auto aspect-[1.27]"
-                  loading="eager"
+                  // height={44}
+                  className="h-11 w-auto"
                 />
               </NavLink> */}
 
               <NavLink
                 prefetch="intent"
                 to="/"
-                className="mx-auto focus:ring-0 hover:no-underline"
+                className="hidden lg:block mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
-                  }
+                  src={desktopLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
                   // height={44}
                   // width={99}
-                  alt="RiteWipe Logo"
+                  alt={`${brandName || 'RiteWipe'} Logo`}
                   className="h-11 w-auto"
                   loading="eager"
                 />

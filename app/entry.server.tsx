@@ -12,13 +12,14 @@ export default async function handleRequest(
   context: AppLoadContext,
 ) {
   const projectId = context.env.SANITY_PROJECT_ID;
+  const brandDomain = context.env.PUBLIC_BRAND_DOMAIN || 'ritewipe.com';
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     defaultSrc: [
       "'self'",
       'localhost:*',
-      'https://ritewipe.com',
-      'https://*.ritewipe.com',
-      'https://www.ritewipe.com',
+      `https://${brandDomain}`,
+      `https://*.${brandDomain}`,
+      `https://www.${brandDomain}`,
       'https://cdn.shopify.com',
       'https://*.hcaptcha.com',
       'https://d3hw6dc1ow8pp2.cloudfront.net',
@@ -44,7 +45,7 @@ export default async function handleRequest(
       'https://avatars.githubusercontent.com',
       'https://*.pinterest.com',
       'https://www.googleadservices.com',
-      'https://xandra-swimwear.myshopify.com/',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}/`,
       'https://calendly.com/',
     ],
     scriptSrc: [
@@ -84,9 +85,9 @@ export default async function handleRequest(
     ],
     connectSrc: [
       "'self'",
-      'https://xandra-swimwear.myshopify.com/',
-      'https://ritewipe.com',
-      'https://*.ritewipe.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}/`,
+      `https://${brandDomain}`,
+      `https://*.${brandDomain}`,
       'cdn.shopify.com',
       'https://monorail-edge.shopifysvc.com',
       'wss://*.pusher.com',
