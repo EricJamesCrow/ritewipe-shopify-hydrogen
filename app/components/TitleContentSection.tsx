@@ -2,12 +2,12 @@ import {ReactNode} from 'react';
 import Spacer from './Spacer';
 
 interface TitleContentSectionProps {
-  title?: string;
+  title: string;
   children: ReactNode;
 }
 
 export default function TitleContentSection({
-  title = 'KILL GERMS, NOT YOUR HANDPIECES',
+  title,
   children,
 }: TitleContentSectionProps) {
   return (
