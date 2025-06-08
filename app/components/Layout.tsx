@@ -6,6 +6,7 @@ import {useMatches} from '@remix-run/react';
 // components
 import Header from '~/components/Header';
 import {Footer} from './Footer';
+import MainCTA from './MainCTA';
 
 export type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
@@ -62,6 +63,7 @@ export function Layout({
         />
       )}
       <main className="mx-0">{children}</main>
+      {!isStudioRoute && <MainCTA />}
       {!isStudioRoute && (
         <Footer footerNavigation={footerLinks} brandName={brandName} />
       )}
