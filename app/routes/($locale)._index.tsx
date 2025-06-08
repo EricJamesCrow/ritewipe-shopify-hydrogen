@@ -1,8 +1,9 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, Link, type MetaFunction} from '@remix-run/react';
+import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
 import {seoPayload} from '~/lib/seo.server';
 import BetterForYou from '~/components/BetterForYou';
+import TitleContentSection from '~/components/TitleContentSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.sanityContent) {
@@ -84,6 +85,12 @@ export default function Homepage() {
     <div className="bg-white">
       <main>
         <BetterForYou />
+        
+        <TitleContentSection>
+          <p>
+            Disinfectant wipes are formulated to kill bacteria and inactivate viruses, but they rely on aggressive agents such as alcohols, chlorides, and hydrogen peroxide to achieve this effect. When these chemicals penetrate the crevices of dental handpieces, they damage delicate internal components, leading to rust and corrosion. Because handpieces are subsequently sterilized, an additional disinfection step is unnecessary and against CDC guidelines; what they require instead is thorough <strong>cleaning</strong> prior to autoclaving. A specialized cleaner like RiteWipe ensures handpieces are properly cleaned before autoclaving, all without the risk of corrosive chemical exposure.
+          </p>
+        </TitleContentSection>
 
         <InstaFeed posts={instaPosts} />
       </main>

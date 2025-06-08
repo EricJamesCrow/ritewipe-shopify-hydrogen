@@ -23,22 +23,27 @@
   font-display: swap;
 }
 
-/* Montserrat Font Declaration - Local File */
+/* Montserrat Font Declarations - Google Fonts fallbacks */
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype-variations'),
-       url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
+  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCs16Hw5aXpsog.woff2') format('woff2');
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
-  font-variation-settings: 'wght' 400;
 }
 
-/* Montserrat fallback for older browsers */
 @font-face {
   font-family: 'Montserrat';
   src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aXpsog.woff2') format('woff2');
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtU6Hw5aXpsog.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -71,6 +76,39 @@
   --ritewipe-accent-3: #FF3EB5;
   --ritewipe-black: #101820;
   --ritewipe-white: #FFFFFF;
+}
+
+/* Responsive base font sizes to match WordPress */
+html {
+  font-size: 14px; /* Mobile base */
+}
+
+/* Tablet - 600px and up */
+@media (min-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Tablet Landscape - 900px and up */
+@media (min-width: 900px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Laptop - 1200px and up */
+@media (min-width: 1200px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Desktop - 1660px and up */
+@media (min-width: 1660px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 body {
