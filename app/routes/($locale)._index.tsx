@@ -4,6 +4,7 @@ import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
 import {seoPayload} from '~/lib/seo.server';
 import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
+import Spacer from '~/components/Spacer';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.sanityContent) {
@@ -125,6 +126,8 @@ export default function Homepage() {
             the Rite Way.
           </p>
         </TitleContentSection>
+
+        <Spacer height={30} />
 
         <InstaFeed posts={instaPosts} />
       </main>
