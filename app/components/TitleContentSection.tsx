@@ -1,4 +1,5 @@
 import {ReactNode} from 'react';
+import Spacer from './Spacer';
 
 interface TitleContentSectionProps {
   title?: string;
@@ -21,9 +22,7 @@ export default function TitleContentSection({
       </section>
 
       {/* Spacer Section */}
-      <section className="w-full">
-        <div className="h-[10px]"></div>
-      </section>
+      <Spacer height={10} />
 
       {/* Content Section */}
       <section className="w-full">

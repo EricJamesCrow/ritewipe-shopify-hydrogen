@@ -71,16 +71,13 @@ export default function BetterForYou({
             <div className="w-full lg:w-1/2">
               <div className="flex flex-col justify-start lg:items-start">
                 {/* Main heading */}
-                <h1 className="font-helvetica text-white text-2xl sm:text-[1.5rem] lg:text-[2rem] font-bold leading-tight lg:text-left mb-2 max-w-none w-full">
+                <h1 className="font-helvetica text-white text-[1.5rem] sm:text-[1.8rem] font-bold leading-[1.8rem] lg:text-left mb-2 max-w-none w-full">
                   {title}
                 </h1>
 
                 {/* Banner copy */}
                 <div className="w-full">
-                  <h3
-                    className="text-lg sm:text-xl lg:text-[1.25rem] font-thin mb-2 lg:text-left tracking-[0.02em]"
-                    style={{fontFamily: 'Montserrat, Arial, sans-serif'}}
-                  >
+                  <h3 className="text-lg sm:text-xl lg:text-[1.25rem] font-montserrat font-light mb-2 lg:text-left tracking-[0.02em]">
                     BETTER&nbsp;FOR&nbsp;YOUR&nbsp;HANDPIECES
                     <br />
                     BETTER&nbsp;FOR&nbsp;YOU
