@@ -53,6 +53,23 @@ export function Footer({
       </h2>
       <div className="container mx-auto px-4 py-12 text-center">
         {/* Navigation Menu */}
+        {footerNavigation && footerNavigation.length > 0 && (
+          <>
+            <nav className="flex flex-wrap justify-center gap-6 md:gap-8 mb-2">
+              {footerNavigation.map((link, index) => (
+                <a
+                  key={index}
+                  href={link.href}
+                  className="text-sm text-ritewipe-dark-blue hover:text-ritewipe-primary transition-colors duration-100"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+            <Spacer height={30} />
+          </>
+        )}
+
         {navigation && (
           <>
             {navigation}

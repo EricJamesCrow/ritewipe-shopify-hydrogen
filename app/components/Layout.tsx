@@ -36,12 +36,23 @@ export function Layout({
   const isStudioRoute = matches.some((match) =>
     match.pathname.startsWith('/studio'),
   );
+  // Placeholder for Sanity CMS
+  const footerLinks = [
+    {name: 'Home', href: '/'},
+    {name: 'About Us', href: '/about'},
+    {name: 'Blue Dot Technology', href: '/technology'},
+    {name: 'Purchase Options', href: '/purchase'},
+    {name: 'Privacy Policy', href: '/privacy'},
+    {name: 'Terms of Service', href: '/terms'},
+    {name: 'FAQ', href: '/faq'},
+    {name: 'Contact Us', href: '/contact'},
+  ];
   return (
     <>
       {!isStudioRoute && header && (
-        <Header 
-          navigation={header} 
-          cart={cart} 
+        <Header
+          navigation={header}
+          cart={cart}
           showDiscount={showDiscount}
           brandName={brandName}
           brandDomain={brandDomain}
@@ -51,7 +62,9 @@ export function Layout({
         />
       )}
       <main className="mx-0">{children}</main>
-      {!isStudioRoute && <Footer footerNavigation={footer} brandName={brandName} />}
+      {!isStudioRoute && (
+        <Footer footerNavigation={footerLinks} brandName={brandName} />
+      )}
     </>
   );
 }
