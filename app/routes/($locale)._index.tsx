@@ -6,6 +6,7 @@ import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
 import Spacer from '~/components/Spacer';
 
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.sanityContent) {
     return undefined;
