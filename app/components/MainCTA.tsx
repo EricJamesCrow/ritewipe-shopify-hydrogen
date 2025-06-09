@@ -27,10 +27,10 @@ export default function MainCTA({
               "url('https://ritewipe.com/wp-content/uploads/2024/07/Dot-Wave-Graphic-Var2.png')",
           }}
         >
-          <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-8 md:px-16 py-12">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-8 md:px-16 pt-12 pb-16">
             {/* Content Column */}
-            <div className="max-w-sm text-center md:text-left">
-              <h2 className="text-[2rem] font-normal text-white uppercase mb-[30px]">
+            <div className="max-w-md text-center md:text-left">
+              <h2 className="text-[2rem] font-normal text-white uppercase mb-[24px]">
                 {heading}
               </h2>
 
