@@ -37,16 +37,13 @@ export function Layout({
   const isStudioRoute = matches.some((match) =>
     match.pathname.startsWith('/studio'),
   );
-  // Placeholder for Sanity CMS
+  // Footer navigation links
   const footerLinks = [
-    {name: 'Home', href: '/'},
-    {name: 'About Us', href: '/about'},
-    {name: 'Blue Dot Technology', href: '/technology'},
-    {name: 'Purchase Options', href: '/purchase'},
-    {name: 'Privacy Policy', href: '/privacy'},
-    {name: 'Terms of Service', href: '/terms'},
-    {name: 'FAQ', href: '/faq'},
-    {name: 'Contact Us', href: '/contact'},
+    {name: 'About', href: '/about'},
+    {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
+    {name: 'Resources', href: '/resources'},
+    {name: 'Purchase Options', href: '/purchase-options'},
+    {name: 'Contact', href: '/contact'},
   ];
   return (
     <>

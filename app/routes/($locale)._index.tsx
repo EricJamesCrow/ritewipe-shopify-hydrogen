@@ -65,75 +65,71 @@ export async function loader({
   const params = {id: 'home'};
   const sanityContent = await sanity.loadQuery(query, params);
 
-  const {INSTAGRAM_ACCESS_TOKEN: access_token, INSTAGRAM_USER_ID: id} = env;
+  // const {INSTAGRAM_ACCESS_TOKEN: access_token, INSTAGRAM_USER_ID: id} = env;
 
-  const instaPosts = await withCache(
-    'insta-feed',
-    storefront.CacheLong(),
-    async () => {
-      return fetchInstaFeed(id, access_token);
-    },
-  );
+  // const instaPosts = await withCache(
+  //   'insta-feed',
+  //   storefront.CacheLong(),
+  //   async () => {
+  //     return fetchInstaFeed(id, access_token);
+  //   },
+  // );
 
   const seo = seoPayload.home();
-
-  return defer({instaPosts, seo, sanityContent});
+  return defer({seo, sanityContent});
+  // return defer({instaPosts, seo, sanityContent});
 }
 
 export default function Homepage() {
-  const {instaPosts, sanityContent} = useLoaderData<typeof loader>();
-  const hero = sanityContent.data.home.hero;
+  // const {instaPosts, sanityContent} = useLoaderData<typeof loader>();
   return (
     <div className="bg-white">
-      <main>
-        <BetterForYou />
+      <BetterForYou />
 
-        <TitleContentSection title="KILL GERMS, NOT YOUR HANDPIECES">
-          <p>
-            Disinfectant wipes are formulated to kill bacteria and inactivate
-            viruses, but they rely on aggressive agents such as alcohols,
-            chlorides, and hydrogen peroxide to achieve this effect. When these
-            chemicals penetrate the crevices of dental handpieces, they damage
-            delicate internal components, leading to rust and corrosion. Because
-            handpieces are subsequently sterilized, an additional disinfection
-            step is unnecessary and against CDC guidelines; what they require
-            instead is thorough <strong>cleaning</strong> prior to autoclaving.
-            A specialized cleaner like RiteWipe ensures handpieces are properly
-            cleaned before autoclaving, all without the risk of corrosive
-            chemical exposure.
-          </p>
-        </TitleContentSection>
+      <TitleContentSection title="KILL GERMS, NOT YOUR HANDPIECES">
+        <p>
+          Disinfectant wipes are formulated to kill bacteria and inactivate
+          viruses, but they rely on aggressive agents such as alcohols,
+          chlorides, and hydrogen peroxide to achieve this effect. When these
+          chemicals penetrate the crevices of dental handpieces, they damage
+          delicate internal components, leading to rust and corrosion. Because
+          handpieces are subsequently sterilized, an additional disinfection
+          step is unnecessary and against CDC guidelines; what they require
+          instead is thorough <strong>cleaning</strong> prior to autoclaving. A
+          specialized cleaner like RiteWipe ensures handpieces are properly
+          cleaned before autoclaving, all without the risk of corrosive chemical
+          exposure.
+        </p>
+      </TitleContentSection>
 
-        <OnlySafeSolution />
+      <OnlySafeSolution />
 
-        <TitleContentSection title="PROTECT YOUR INVESTMENTS THE RITE WAY">
-          <p>
-            According to the ADA, handpieces generate more than 70% of dental
-            practice’s revenue, yet less than 25% are properly maintained.
-            Disinfectant use is the leading cause of handpiece failure, with
-            rust and corrosion from disinfectants responsible for up to 70% of
-            repairs. RiteWipe is the first—and only—regulatory-compliant
-            handpiece cleaning wipe. Two years of laboratory testing, together
-            with six months of repair-record analysis from leading U.S. repair
-            companies, show it can reduce annual repair frequency and costs by
-            more than 65%.
-          </p>
-          <br />
-          <p>
-            Equally important, RiteWipe protects your staff and patients: its
-            pH-neutral formula eliminates harsh chemicals, pungent odors, and
-            sticky residues, replacing them with a fresh scent while reducing
-            chemical exposure up to 400-fold compared with disinfectant wipes.
-            Choose RiteWipe to keep your handpieces running longer and smoother,
-            safeguard your team’s health, and start taking care of your practice
-            the Rite Way.
-          </p>
-        </TitleContentSection>
+      <TitleContentSection title="PROTECT YOUR INVESTMENTS THE RITE WAY">
+        <p>
+          According to the ADA, handpieces generate more than 70% of dental
+          practice's revenue, yet less than 25% are properly maintained.
+          Disinfectant use is the leading cause of handpiece failure, with rust
+          and corrosion from disinfectants responsible for up to 70% of repairs.
+          RiteWipe is the first—and only—regulatory-compliant handpiece cleaning
+          wipe. Two years of laboratory testing, together with six months of
+          repair-record analysis from leading U.S. repair companies, show it can
+          reduce annual repair frequency and costs by more than 65%.
+        </p>
+        <br />
+        <p>
+          Equally important, RiteWipe protects your staff and patients: its
+          pH-neutral formula eliminates harsh chemicals, pungent odors, and
+          sticky residues, replacing them with a fresh scent while reducing
+          chemical exposure up to 400-fold compared with disinfectant wipes.
+          Choose RiteWipe to keep your handpieces running longer and smoother,
+          safeguard your team's health, and start taking care of your practice
+          the Rite Way.
+        </p>
+      </TitleContentSection>
 
-        <Spacer height={30} />
+      <Spacer height={60} />
 
-        <InstaFeed posts={instaPosts} />
-      </main>
+      {/* <InstaFeed posts={instaPosts} /> */}
     </div>
   );
 }
