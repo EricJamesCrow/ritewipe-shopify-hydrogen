@@ -1,5 +1,6 @@
 import {ReactNode} from 'react';
 import Spacer from './Spacer';
+import Button, {ButtonGroup} from './Button';
 
 interface CTAButton {
   name: string;
@@ -23,7 +24,7 @@ export default function MainCTA({
         <Spacer height={60} />
 
         <div
-          className="relative z-10 rounded-[20px] bg-ritewipe-primary bg-cover bg-center overflow-hidden"
+          className="main-cta relative z-10 rounded-[20px] bg-ritewipe-primary bg-cover bg-center overflow-hidden"
           style={{
             backgroundImage:
               "url('https://ritewipe.com/wp-content/uploads/2024/07/Dot-Wave-Graphic-Var2.png')",
@@ -42,27 +43,18 @@ export default function MainCTA({
             </div>
 
             {/* Button Column */}
-            <div className="flex flex-col items-center md:items-start gap-3">
+            <ButtonGroup className="flex flex-col items-center md:items-start gap-3">
               {buttons.map((button, index) => (
-                <a
+                <Button
                   key={index}
+                  variant="light"
+                  size="large"
                   href={button.link}
-                  className="
-                    bg-white text-ritewipe-secondary
-                    hover:text-white hover:border-white hover:border-[3px]
-                    transition-all duration-200
-                    px-6 py-4
-                    text-base font-medium
-                    rounded
-                    w-full max-w-[250px] lg:max-w-[350px]
-                    text-center
-                    block
-                  "
                 >
                   {button.name}
-                </a>
+                </Button>
               ))}
-            </div>
+            </ButtonGroup>
           </div>
         </div>
 
