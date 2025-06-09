@@ -541,12 +541,13 @@ input[type='checkbox']:checked {
   font-weight: 600;
   padding: 1rem;
   border-radius: 12px;
-  border: none;
+  border: 3px solid transparent;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
   text-align: center;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 /* Button group styles */
@@ -572,6 +573,7 @@ input[type='checkbox']:checked {
 .btn-light {
   background: var(--ritewipe-white);
   color: var(--ritewipe-secondary);
+  border: 3px solid transparent;
 }
 
 .btn-dark {

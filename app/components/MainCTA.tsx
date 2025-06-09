@@ -1,5 +1,4 @@
 import {ReactNode} from 'react';
-import Spacer from './Spacer';
 import Button, {ButtonGroup} from './Button';
 
 interface CTAButton {
@@ -19,10 +18,8 @@ export default function MainCTA({
   buttons = [{name: 'Contact Us', link: '/contact'}],
 }: MainCTAProps) {
   return (
-    <div className="w-full">
-      <div className="w-full max-w-[1260px] mx-auto">
-        <Spacer height={60} />
-
+    <section className="w-full">
+      <div className="w-full px-4 xl:px-0 max-w-[1260px] mx-auto">
         <div
           className="main-cta relative z-10 rounded-[20px] bg-ritewipe-primary bg-cover bg-center overflow-hidden"
           style={{
@@ -30,14 +27,14 @@ export default function MainCTA({
               "url('https://ritewipe.com/wp-content/uploads/2024/07/Dot-Wave-Graphic-Var2.png')",
           }}
         >
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 px-8 md:px-16 py-12">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-8 md:px-16 py-12">
             {/* Content Column */}
-            <div className="flex-1 max-w-2xl text-center md:text-left">
-              <h2 className="text-[2rem] font-montserrat font-normal text-white uppercase mb-8">
+            <div className="max-w-sm text-center md:text-left">
+              <h2 className="text-[2rem] font-normal text-white uppercase mb-[30px]">
                 {heading}
               </h2>
 
-              <div className="text-base font-montserrat font-normal text-white leading-[1.8]">
+              <div className="text-basefont-normal text-white leading-[1.8]">
                 {typeof content === 'string' ? <p>{content}</p> : content}
               </div>
             </div>
@@ -48,7 +45,7 @@ export default function MainCTA({
                 <Button
                   key={index}
                   variant="light"
-                  size="large"
+                  size="medium"
                   href={button.link}
                 >
                   {button.name}
@@ -57,9 +54,7 @@ export default function MainCTA({
             </ButtonGroup>
           </div>
         </div>
-
-        <Spacer height={60} />
       </div>
-    </div>
+    </section>
   );
 }

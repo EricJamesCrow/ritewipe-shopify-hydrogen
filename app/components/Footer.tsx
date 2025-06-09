@@ -51,7 +51,7 @@ export function Footer({
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="container mx-auto px-4 pb-12 text-center">
+      <div className="container mx-auto text-center p-[50px]">
         {/* Navigation Menu */}
         {footerNavigation && footerNavigation.length > 0 && (
           <>
