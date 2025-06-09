@@ -4,8 +4,8 @@ import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
 import {seoPayload} from '~/lib/seo.server';
 import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
+import OnlySafeSolution from '~/components/OnlySafeSolution';
 import Spacer from '~/components/Spacer';
-
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.sanityContent) {
@@ -103,6 +103,8 @@ export default function Homepage() {
             chemical exposure.
           </p>
         </TitleContentSection>
+
+        <OnlySafeSolution />
 
         <TitleContentSection title="PROTECT YOUR INVESTMENTS THE RITE WAY">
           <p>
