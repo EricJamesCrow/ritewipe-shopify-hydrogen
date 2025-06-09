@@ -13,7 +13,7 @@ export default function TwoColumnSection({
   rightColumn,
   className = '',
   gutter = 'large',
-  verticalAlign = 'center',
+  verticalAlign = 'top',
 }: TwoColumnSectionProps) {
   const gutterClasses = {
     small: 'gap-4 lg:gap-6',
@@ -38,7 +38,7 @@ export default function TwoColumnSection({
                 {leftColumn}
               </div>
             </div>
-            
+          
             {/* Right Column */}
             <div className="w-full lg:w-1/2">
               {rightColumn}

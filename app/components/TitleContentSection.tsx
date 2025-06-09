@@ -15,7 +15,7 @@ export default function TitleContentSection({
       {/* Heading Section */}
       <section className="w-full">
         <div className="container mx-auto px-4 pt-12">
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center">
+          <h3 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center">
             {title}
           </h3>
         </div>
