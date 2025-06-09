@@ -89,7 +89,7 @@ export default function Header({
           className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8"
         >
           <div className="border-b border-gray-200">
-            <div className="h-16 grid grid-cols-3 items-center">
+            <div className="h-16 flex items-center justify-between lg:grid lg:grid-cols-3">
               <button
                 type="button"
                 className="relative rounded-md bg-white p-2 text-gray-400 lg:hidden"
@@ -137,19 +137,17 @@ export default function Header({
                 </div>
               </Popover.Group>
 
-              {/* <NavLink
+              <NavLink
                 prefetch="intent"
                 to="/"
-                className="lg:hidden mx-auto focus:ring-0 hover:no-underline"
+                className="lg:hidden absolute left-1/2 transform -translate-x-1/2 focus:ring-0 hover:no-underline"
               >
                 <img
                   src={mobileLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
                   alt={`${brandName || 'RiteWipe'} Logo`}
-                  // width={44.84}
-                  // height={44}
                   className="h-11 w-auto"
                 />
-              </NavLink> */}
+              </NavLink>
 
               <NavLink
                 prefetch="intent"
@@ -166,7 +164,7 @@ export default function Header({
                 />
               </NavLink>
 
-              <div className="ml-auto flex items-center">
+              <div className="ml-auto flex items-center lg:ml-auto">
                 {/* User*/}
                 <NavLink
                   prefetch="intent"
@@ -180,7 +178,7 @@ export default function Header({
                 </NavLink>
 
                 {/* Search */}
-                <div className="flex lg:ml-6">
+                <div className="hidden lg:flex lg:ml-6">
                   <button
                     className="p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-0"
                     onClick={() => setSearchOpen(true)}
@@ -194,7 +192,7 @@ export default function Header({
                 </div>
 
                 {/* Cart */}
-                <div className="ml-4 flow-root lg:ml-6">
+                <div className="flow-root lg:ml-6">
                   <button
                     className="group flex items-center p-1 focus:outline-none focus:ring-0 relative"
                     onClick={() => setCartOpen(true)}
@@ -206,7 +204,7 @@ export default function Header({
                     />
                     <Suspense
                       fallback={
-                        <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
+                        <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800 lg:inline hidden">
                           0
                         </span>
                       }
@@ -214,7 +212,7 @@ export default function Header({
                       <Await resolve={cart}>
                         {(cart) => {
                           return (
-                            <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
+                            <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800 lg:inline hidden">
                               {cart?.lines.nodes.length}
                             </span>
                           );
