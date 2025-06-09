@@ -24,6 +24,7 @@ module.exports = {
         'ritewipe-accent-3': '#FF3EB5',
         'ritewipe-black': '#101820',
         'ritewipe-white': '#FFFFFF',
+        'ritewipe-dark-blue': '#002f5f',
       },
       fontFamily: {
         montserrat: ['Montserrat', 'Arial', 'sans-serif'],

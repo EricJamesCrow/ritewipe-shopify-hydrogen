@@ -1,5 +1,3 @@
-import {Link} from '@remix-run/react';
-
 interface BetterForYouProps {
   title?: string;
 }
@@ -19,35 +17,46 @@ export default function BetterForYou({
                      lg:bg-cover lg:bg-left-center"
         />
 
-        {/* Tablet+ background override */}
+        {/* Mobile background */}
         <div
-          className="absolute inset-0 z-0 hidden sm:block lg:hidden bg-gradient-to-b from-blue-600 to-pink-500
-                     bg-contain bg-no-repeat bg-left-bottom"
+          className="absolute inset-0 z-0 sm:hidden bg-contain bg-no-repeat bg-left-bottom"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/Tablet-Mockup-2-sleeved.webp')
+              url('https://ritewipe.com/wp-content/uploads/2024/10/Mobile-Mockup-2-sleeved.webp'),
+              linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
+            `,
+          }}
+        />
+
+        {/* Tablet+ background override */}
+        <div
+          className="absolute inset-0 z-0 hidden sm:block lg:hidden bg-contain bg-no-repeat bg-left-bottom"
+          style={{
+            backgroundImage: `
+              url('https://ritewipe.com/wp-content/uploads/2024/10/Tablet-Mockup-2-sleeved.webp'),
+              linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
         />
 
         {/* Desktop+ background override */}
         <div
-          className="absolute inset-0 z-0 hidden lg:block xl:hidden bg-gradient-to-b from-blue-600 to-pink-500
-                     bg-cover bg-no-repeat bg-left-center"
+          className="absolute inset-0 z-0 hidden lg:block xl:hidden bg-cover bg-no-repeat bg-left-center"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-sleeved.webp')
+              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-sleeved.webp'),
+              linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
         />
 
         {/* XL+ background override */}
         <div
-          className="absolute inset-0 z-0 hidden xl:block bg-gradient-to-b from-blue-600 to-pink-500
-                     bg-cover bg-no-repeat bg-left-center"
+          className="absolute inset-0 z-0 hidden xl:block bg-cover bg-no-repeat bg-left-center"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp')
+              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp'),
+              linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
         />
@@ -62,16 +71,13 @@ export default function BetterForYou({
             <div className="w-full lg:w-1/2">
               <div className="flex flex-col justify-start lg:items-start">
                 {/* Main heading */}
-                <h1 className="font-helvetica text-white text-2xl sm:text-[1.5rem] lg:text-[2rem] font-bold leading-tight lg:text-left mb-2 max-w-none w-full">
+                <h1 className="font-helvetica text-white text-[1.5rem] sm:text-[1.8rem] font-bold leading-[1.8rem] lg:text-left mb-2 max-w-none w-full">
                   {title}
                 </h1>
 
                 {/* Banner copy */}
                 <div className="w-full">
-                  <h3
-                    className="text-lg sm:text-xl lg:text-[1.25rem] font-thin mb-2 lg:text-left tracking-[0.02em]"
-                    style={{fontFamily: 'Montserrat, Arial, sans-serif'}}
-                  >
+                  <h3 className="text-lg sm:text-xl lg:text-[1.25rem] font-montserrat font-light mb-2 lg:text-left tracking-[0.02em]">
                     BETTER&nbsp;FOR&nbsp;YOUR&nbsp;HANDPIECES
                     <br />
                     BETTER&nbsp;FOR&nbsp;YOU
