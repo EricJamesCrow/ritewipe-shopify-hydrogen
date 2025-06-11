@@ -51,7 +51,7 @@ export function Footer({
     { name: 'About', href: '/about' },
     { name: 'Blue Dot Technology', href: '/blue-dot-technology' },
     { name: 'Resources', href: '/resources' },
-    { name: 'Purchase Options', href: '/purchase-options' },
+    { name: 'Distributors', href: '/distributors' },
     { name: 'Contact', href: '/contact' },
   ];
 

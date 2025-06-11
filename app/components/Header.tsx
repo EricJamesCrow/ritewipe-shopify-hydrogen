@@ -125,18 +125,12 @@ export default function Header({
                   </NavLink>
                   <NavLink
                     prefetch="intent"
-                    to="/purchase-options"
+                    to="/distributors"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
                   >
-                    Purchase Now
+                    Distributors
                   </NavLink>
-                  <NavLink
-                    prefetch="intent"
-                    to="/contact"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                  >
-                    Contact
-                  </NavLink>
+
                 </div>
               </Popover.Group>
 
@@ -319,22 +313,13 @@ function MobileMenuAside({
                   <NavLink
                     onClick={() => setOpen(false)}
                     prefetch="intent"
-                    to="/purchase-options"
+                    to="/distributors"
                     className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
                   >
-                    Purchase Now
+                    Distributors
                   </NavLink>
                 </div>
-                <div className="flow-root">
-                  <NavLink
-                    onClick={() => setOpen(false)}
-                    prefetch="intent"
-                    to="/contact"
-                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
-                  >
-                    Contact
-                  </NavLink>
-                </div>
+
               </div>
 
               <div className="space-y-6 border-t border-gray-200 px-4 py-6">

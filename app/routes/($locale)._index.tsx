@@ -1,6 +1,6 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
-import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
+// import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
 import {seoPayload} from '~/lib/seo.server';
 import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
