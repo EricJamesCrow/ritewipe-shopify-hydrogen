@@ -200,7 +200,11 @@ export default function BlueDotTechnology() {
       {/* Purchase Now Button */}
       <section className="w-full">
         <div className="container mx-auto px-4 text-center">
-          <Button variant="primary" size="large" href="/products">
+          <Button
+            variant="primary"
+            size="large"
+            href="/products/the-handpiece-wipe"
+          >
             Purchase Now
           </Button>
         </div>
