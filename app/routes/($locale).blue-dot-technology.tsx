@@ -4,6 +4,7 @@ import {seoPayload} from '~/lib/seo.server';
 import TitleContentSection from '~/components/TitleContentSection';
 import TwoColumnSection from '~/components/TwoColumnSection';
 import Spacer from '~/components/Spacer';
+import Button from '~/components/Button';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [];
@@ -157,29 +158,30 @@ export default function BlueDotTechnology() {
       <Spacer height={60} />
 
       {/* WHY RITEWIPE? - TitleContentSection */}
-      <TitleContentSection title="WHY RITEWIPE?" alignText="center" width="840">
+      <TitleContentSection title="WHY RITEWIPE?" alignText="left">
         <p className="mb-6">
           Treat your handpieces the Rite Way and enjoy these benefits:
         </p>
 
-        <ul className="space-y-4 text-left">
-          <li>
-            <strong>Cost Savings & Reduced Repairs</strong>
+        <ul
+          className="space-y-4 text-left"
+          style={{listStyleType: 'disc', paddingLeft: '1.5rem'}}
+        >
+          <li className="marker:text-ritewipe-primary">
+            <b>Cost Savings & Reduced Repairs</b>
             <br />
             By avoiding harsh chemicals that corrode delicate handpieces,
             RiteWipe reduces repair frequency and costs by over 65%*.
           </li>
-
-          <li>
-            <strong>Enhanced Safety</strong>
+          <li className="marker:text-ritewipe-primary">
+            <b>Enhanced Safety</b>
             <br />
             Our wipes are up to 400 times safer than disinfectants*, and 40
             times safer than soap* reducing unnecessary exposure to harsh
             chemicals for patients and staff.
           </li>
-
-          <li>
-            <strong>Regulatory Compliance</strong>
+          <li className="marker:text-ritewipe-primary">
+            <b>Regulatory Compliance</b>
             <br />
             RiteWipe is the ONLY regulatory compliant handpiece cleaning wipe in
             the world.
@@ -195,11 +197,16 @@ export default function BlueDotTechnology() {
 
       <Spacer height={60} />
 
-      {/* Skipping: Purchase Now button - standalone button without suitable component */}
-      {/* Skipping: Footer disclaimer text - small print that doesn't fit component patterns */}
-      {/* Note: LEARN MORE section is handled by MainCTA component in Layout */}
+      {/* Purchase Now Button */}
+      <section className="w-full">
+        <div className="container mx-auto px-4 text-center">
+          <Button variant="primary" size="large" href="/products">
+            Purchase Now
+          </Button>
+        </div>
+      </section>
 
-      <Spacer height={30} />
+      <Spacer height={60} />
     </div>
   );
 }
