@@ -43,6 +43,7 @@ export function Layout({
     {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
     {name: 'Resources', href: '/resources'},
     {name: 'Distributors', href: '/distributors'},
+    {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
     {name: 'Contact', href: '/contact'},
   ];
   return (

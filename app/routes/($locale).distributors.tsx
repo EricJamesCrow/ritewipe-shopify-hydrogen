@@ -175,12 +175,12 @@ function PartnerCard({name, image, url}: PartnerCardProps) {
       </div>
       <Button
         variant="primary"
-        size="medium"
+        size="small"
         href={url}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="dealer-link w-[80%] rounded-md bg-[#0047AB] text-white py-2.5 px-5 text-base text-center hover:bg-[#003580] transition-colors duration-200 font-helvetica"
+        className="rounded-md bg-[#0047AB] text-white py-2.5 px-5 text-base text-center hover:bg-[#003580] transition-colors duration-200 font-helvetica"
       >
         Purchase Now
       </Button>

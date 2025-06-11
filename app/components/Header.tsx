@@ -130,6 +130,13 @@ export default function Header({
                   >
                     Distributors
                   </NavLink>
+                  <NavLink
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Purchase Now
+                  </NavLink>
 
                 </div>
               </Popover.Group>
@@ -317,6 +324,16 @@ function MobileMenuAside({
                     className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
                   >
                     Distributors
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Purchase Now
                   </NavLink>
                 </div>
 
