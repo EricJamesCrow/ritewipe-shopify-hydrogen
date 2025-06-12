@@ -28,7 +28,7 @@ function root({
 }: {
   shop: ShopFragment;
   url: Request['url'];
-}): SeoConfig<Organization> {
+}): SeoConfig {
   return {
     title: shop?.name,
     titleTemplate: '',
@@ -59,7 +59,7 @@ function root({
   };
 }
 
-function home(): SeoConfig<WebPage> {
+function home(): SeoConfig {
   return {
     title: ' Shop RiteWipe Online ',
     titleTemplate: '',
@@ -103,7 +103,7 @@ function productJsonLd({
   product: ProductRequiredFields;
   selectedVariant: SelectedVariantRequiredFields;
   url: Request['url'];
-}): SeoConfig<SeoProduct | BreadcrumbList>['jsonLd'] {
+}): SeoConfig['jsonLd'] {
   const origin = new URL(url).origin;
   const variants = product.variants.nodes;
   const description = truncate(
@@ -170,7 +170,7 @@ function product({
   product: ProductRequiredFields;
   selectedVariant: SelectedVariantRequiredFields;
   url: Request['url'];
-}): SeoConfig<SeoProduct | BreadcrumbList> {
+}): SeoConfig {
   const description = truncate(
     product?.seo?.description ?? product?.description ?? '',
   );
@@ -199,7 +199,7 @@ function collectionJsonLd({
 }: {
   url: Request['url'];
   collection: CollectionRequiredFields;
-}): SeoConfig<CollectionPage | BreadcrumbList>['jsonLd'] {
+}): SeoConfig['jsonLd'] {
   const siteUrl = new URL(url);
   const itemListElement: CollectionPage['mainEntity'] =
     collection.products.nodes.map((product, index) => {
@@ -251,7 +251,7 @@ function collection({
 }: {
   collection: CollectionRequiredFields;
   url: Request['url'];
-}): SeoConfig<CollectionPage | BreadcrumbList> {
+}): SeoConfig {
   return {
     title: collection?.seo?.title,
     description: truncate(
@@ -279,7 +279,7 @@ function collectionsJsonLd({
 }: {
   url: Request['url'];
   collections: CollectionListRequiredFields;
-}): SeoConfig<CollectionPage>['jsonLd'] {
+}): SeoConfig['jsonLd'] {
   const itemListElement: CollectionPage['mainEntity'] = collections.nodes.map(
     (collection, index) => {
       return {
@@ -309,7 +309,7 @@ function listCollections({
 }: {
   collections: CollectionListRequiredFields;
   url: Request['url'];
-}): SeoConfig<CollectionPage> {
+}): SeoConfig {
   return {
     title: 'Collections',
     titleTemplate: '%s | Collections',
@@ -333,7 +333,7 @@ function article({
     >;
   };
   url: Request['url'];
-}): SeoConfig<SeoArticle> {
+}): SeoConfig {
   return {
     title: article?.seo?.title ?? article?.title,
     description: truncate(article?.seo?.description ?? ''),
@@ -368,7 +368,7 @@ function blog({
 }: {
   blog: Pick<Blog, 'seo' | 'title'>;
   url: Request['url'];
-}): SeoConfig<SeoBlog> {
+}): SeoConfig {
   return {
     title: blog?.seo?.title,
     description: truncate(blog?.seo?.description || ''),
@@ -390,7 +390,7 @@ function page({
 }: {
   page: Pick<Page, 'title' | 'seo'>;
   url: Request['url'];
-}): SeoConfig<WebPage> {
+}): SeoConfig {
   return {
     description: truncate(page?.seo?.description || ''),
     title: page?.seo?.title ?? page?.title,
@@ -410,7 +410,7 @@ function policy({
 }: {
   policy: Pick<ShopPolicy, 'title' | 'body'>;
   url: Request['url'];
-}): SeoConfig<WebPage> {
+}): SeoConfig {
   return {
     description: truncate(policy?.body ?? ''),
     title: policy?.title,
@@ -425,7 +425,7 @@ function policies({
 }: {
   policies: Array<Pick<ShopPolicy, 'title' | 'handle'>>;
   url: Request['url'];
-}): SeoConfig<WebPage | BreadcrumbList> {
+}): SeoConfig {
   const origin = new URL(url).origin;
   const itemListElement: BreadcrumbList['itemListElement'] = policies
     .filter(Boolean)
@@ -458,16 +458,111 @@ function policies({
   };
 }
 
+function about(): SeoConfig {
+  return {
+    title: 'About RiteWipe - The Handpiece Wipe',
+    titleTemplate: '%s | About',
+    description:
+      'Learn about RiteWipe, the revolutionary handpiece cleaning solution that protects your dental instruments while ensuring CDC compliance.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'About page',
+    },
+  };
+}
+
+function contact(): SeoConfig {
+  return {
+    title: 'Contact RiteWipe - Get In Touch',
+    titleTemplate: '%s | Contact',
+    description:
+      'Contact RiteWipe for questions about handpiece cleaning, order assistance, or to request free samples. We\'re here to help your dental practice.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Contact page',
+    },
+  };
+}
+
+function purchaseOptions(): SeoConfig {
+  return {
+    title: 'Purchase Options - Order RiteWipe Online',
+    titleTemplate: '%s | Purchase Options',
+    description:
+      'Order RiteWipe handpiece cleaning wipes online. Choose from various package sizes and subscription options for your dental practice.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Purchase Options page',
+    },
+  };
+}
+
+function blueDotTechnology(): SeoConfig {
+  return {
+    title: 'Blue Dot Technology - RiteWipe Innovation',
+    titleTemplate: '%s | Blue Dot Technology',
+    description:
+      'Discover RiteWipe\'s revolutionary Blue Dot Technology - precision-engineered microscrubbers that deliver safe and effective handpiece cleaning.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Blue Dot Technology page',
+    },
+  };
+}
+
+function resources(): SeoConfig {
+  return {
+    title: 'Resources - RiteWipe Educational Materials',
+    titleTemplate: '%s | Resources',
+    description:
+      'Access educational resources, research studies, and best practices for dental handpiece maintenance and CDC compliance.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Resources page',
+    },
+  };
+}
+
 export const seoPayload = {
+  about,
   article,
   blog,
+  blueDotTechnology,
   collection,
+  contact,
   home,
   listCollections,
   page,
   policies,
   policy,
   product,
+  purchaseOptions,
+  resources,
   root,
 };
 

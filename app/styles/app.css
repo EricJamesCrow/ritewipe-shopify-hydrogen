@@ -677,3 +677,41 @@ input[type='checkbox']:checked {
     max-width: 350px;
   }
 }
+
+/*
+* --------------------------------------------------
+* components/MeetOurTeam
+* --------------------------------------------------
+*/
+.team-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 71, 187, 0.8) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.team-card:hover::before {
+  opacity: 1;
+}
+
+/* Mobile responsive adjustments for team section */
+@media (max-width: 639px) {
+  .team-card span:first-child {
+    font-size: 18px;
+  }
+  
+  .team-card span:last-child {
+    font-size: 13px;
+  }
+}

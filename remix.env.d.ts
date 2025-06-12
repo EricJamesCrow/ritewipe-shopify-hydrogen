@@ -20,6 +20,13 @@ declare global {
   const process: {env: {NODE_ENV: 'production' | 'development'}};
 
   /**
+   * Google Tag Manager dataLayer
+   */
+  interface Window {
+    dataLayer?: Record<string, any>[];
+  }
+
+  /**
    * Declare expected Env parameter in fetch handler.
    */
   interface Env {
@@ -39,7 +46,6 @@ declare global {
     INSTAGRAM_USER_ID: string;
     PUBLIC_GOOGLE_GTM_ID: string;
     PUBLIC_SHOP_ID: string;
-    IP_GEOLOCATION_KEY: string;
     SANITY_PROJECT_ID: string;
     SANITY_DATASET: string;
     SANITY_API_VERSION: string;

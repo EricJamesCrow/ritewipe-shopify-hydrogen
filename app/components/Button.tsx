@@ -9,6 +9,8 @@ interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   className?: string;
+  target?: string;
+  rel?: string;
 }
 
 export default function Button({
@@ -20,6 +22,8 @@ export default function Button({
   type = 'button',
   disabled = false,
   className = '',
+  target,
+  rel,
 }: ButtonProps) {
   const baseClasses = `btn btn-${variant} btn-${size}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
@@ -31,6 +35,9 @@ export default function Button({
         href={href}
         className={combinedClasses}
         aria-disabled={disabled}
+        target={target}
+        rel={rel}
+        onClick={onClick}
       >
         {children}
       </a>

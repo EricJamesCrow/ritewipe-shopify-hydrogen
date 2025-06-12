@@ -104,36 +104,40 @@ export default function Header({
                 <div className="flex h-full space-x-8">
                   <NavLink
                     prefetch="intent"
-                    to={`/collections/${navigation.pages[0].href}`}
-                    key={navigation.pages[0].name}
+                    to="/about"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 whitespace-nowrap hover:no-underline transition-colors duration-200 ease-out"
                   >
                     About
                   </NavLink>
                   <NavLink
                     prefetch="intent"
-                    to={`/collections/${navigation.pages[1].href}`}
-                    key={navigation.pages[1].name}
+                    to="/blue-dot-technology"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
                   >
                     Blue Dot Technology
                   </NavLink>
                   <NavLink
                     prefetch="intent"
-                    to={`/collections/${navigation.pages[1].href}`}
-                    key={navigation.pages[1].name}
+                    to="/resources"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
                   >
                     Resources
                   </NavLink>
                   <NavLink
                     prefetch="intent"
-                    to={`/collections/${navigation.pages[1].href}`}
-                    key={navigation.pages[1].name}
+                    to="/distributors"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Distributors
+                  </NavLink>
+                  <NavLink
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
                   >
                     Purchase Now
                   </NavLink>
+
                 </div>
               </Popover.Group>
 
@@ -282,18 +286,57 @@ function MobileMenuAside({
 
               {/* Links */}
               <div className="space-y-6 border-t border-gray-200 px-4 py-6 mt-2">
-                {navigation.pages?.map((page) => (
-                  <div key={page.name} className="flow-root">
-                    <NavLink
-                      onClick={() => setOpen(false)}
-                      prefetch="intent"
-                      to={`/collections/${page.href}`}
-                      className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
-                    >
-                      {page.name}
-                    </NavLink>
-                  </div>
-                ))}
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/about"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    About
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/blue-dot-technology"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Blue Dot Technology
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/resources"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Resources
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/distributors"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Distributors
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Purchase Now
+                  </NavLink>
+                </div>
+
               </div>
 
               <div className="space-y-6 border-t border-gray-200 px-4 py-6">
