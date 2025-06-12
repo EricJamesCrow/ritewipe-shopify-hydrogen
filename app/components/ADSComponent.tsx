@@ -1,4 +1,4 @@
-import {ReactNode} from 'react';
+
 
 export default function ADSComponent() {
   return (
