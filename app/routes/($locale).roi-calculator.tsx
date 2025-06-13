@@ -15,10 +15,10 @@ export default function ROICalculator() {
   const [openDaysPerWeek, setOpenDaysPerWeek] = useState<string>('4');
   const [weeksOpenPerYear, setWeeksOpenPerYear] = useState<string>('47');
   const [repairFrequencyMonths, setRepairFrequencyMonths] =
-    useState<string>('6');
-  const [repairCostPerHP, setRepairCostPerHP] = useState<string>('165');
-  const [numberOfOffices, setNumberOfOffices] = useState<string>('117');
-  const [ebitda, setEbitda] = useState<string>('50000000.00');
+    useState<string>('8');
+  const [repairCostPerHP, setRepairCostPerHP] = useState<string>('165.00');
+  const [numberOfOffices, setNumberOfOffices] = useState('117');
+  const [ebitda, setEbitda] = useState('50000000.00');
 
   // State for wipe costs
   const [caviWipeCanisterCost, setCaviWipeCanisterCost] =
@@ -45,31 +45,47 @@ export default function ROICalculator() {
     const caviCost = parseValue(caviWipeCanisterCost);
     const riteCost = parseValue(riteWipePouchCost);
 
-    // Calculate total handpieces and annual patient volume
+    // Calculate total handpieces and annual wipes needed
     const totalHandpieces = opOps * hpPerOp;
-    const annualPatients = opOps * patientsPerDay * daysPerWeek * weeksPerYear;
+    const totalWipesPerYear =
+      opOps * patientsPerDay * daysPerWeek * weeksPerYear; // 1 wipe per patient (matching Excel formula)
 
-    // Calculate annual wipe costs (assuming 1 wipe per patient)
-    const caviWipeAnnualCost = (annualPatients * caviCost) / 160; // 160 wipes per canister
-    const riteWipeAnnualCost = (annualPatients * riteCost) / 100; // 100 wipes per pouch
+    // Calculate annual wipe costs based on Excel formulas
+    // RiteWipe: ROUND((totalWipesPerYear)/100) * riteCost
+    const riteWipePouchesNeeded = Math.round(totalWipesPerYear / 100);
+    const riteWipeAnnualCost = riteWipePouchesNeeded * riteCost;
 
-    // Calculate Annual Repair Costs per Location
-    const repairsPerYear = 12 / repairFreq;
+    // CaviWipe: ROUND((totalWipesPerYear)/160) * caviCost
+    const caviWipeCanistersNeeded = Math.round(totalWipesPerYear / 160);
+    const caviWipeAnnualCost = caviWipeCanistersNeeded * caviCost;
+
+    // Calculate NET wipe costs (CaviWipe - RiteWipe)
+    const annualWipeNet = caviWipeAnnualCost - riteWipeAnnualCost;
+
+    // Calculate Annual Repair Costs per Location based on Excel formulas
+    // RiteWipe: ((1/18) * repairCost) * totalHandpieces * 12
+    const riteWipeRepairCost = (1 / 18) * repairCost * totalHandpieces * 12;
+
+    // CaviWipe: ((1/repairFreq) * repairCost) * totalHandpieces * 12
     const caviWipeRepairCost =
-      totalHandpieces * repairCost * repairsPerYear * 1.5; // 1.5x more repairs with CaviWipe
-    const riteWipeRepairCost = totalHandpieces * repairCost * repairsPerYear;
+      (1 / repairFreq) * repairCost * totalHandpieces * 12;
 
-    // Calculate NET values
-    const annualWipeNet = riteWipeAnnualCost - caviWipeAnnualCost;
+    // Calculate NET repair costs (CaviWipe - RiteWipe)
     const annualRepairNet = caviWipeRepairCost - riteWipeRepairCost;
 
-    // Calculate totals
-    const totalSavings = annualRepairNet;
-    const dsoTotal = annualRepairNet * offices;
+    // Calculate totals based on Excel formulas
+    const totalSavings = annualRepairNet + annualWipeNet; // E11 = E8 + E4
+    const dsoTotal = totalSavings * offices; // E12 = E11 * B17
 
-    // Calculate ROI
+    // Calculate ROI based on Excel formula: E11/ABS(E4)
     const roi =
-      riteWipeAnnualCost > 0 ? (annualRepairNet / riteWipeAnnualCost) * 100 : 0;
+      Math.abs(annualWipeNet) > 0
+        ? (totalSavings / Math.abs(annualWipeNet)) * 100
+        : 0;
+
+    // Calculate EBITDA increase based on Excel formula: E12/B18
+    const ebitdaValue = parseValue(ebitda);
+    const ebitdaIncrease = ebitdaValue > 0 ? (dsoTotal / ebitdaValue) * 100 : 0;
 
     return {
       caviWipeAnnualCost,
@@ -81,6 +97,7 @@ export default function ROICalculator() {
       roi,
       totalSavings,
       dsoTotal,
+      ebitdaIncrease,
     };
   }, [
     operationalOperatories,
@@ -97,19 +114,55 @@ export default function ROICalculator() {
 
   // Format currency
   const formatCurrency = (value: number): string => {
-    return new Intl.NumberFormat('en-US', {
+    const isNegative = value < 0;
+    const absoluteValue = Math.abs(value);
+    const formatted = new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(value);
+    }).format(absoluteValue);
+
+    return isNegative ? `(${formatted})` : formatted;
   };
 
   // Handle input changes
-  const handleInputChange = (setter: (value: string) => void) => {
+  const handleInputChange = (
+    setter: (value: string) => void,
+    decimals?: number,
+  ) => {
     return (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value.replace(/[^0-9.]/g, '');
+      let value = e.target.value.replace(/[^0-9.]/g, '');
+
+      // Handle decimal places if specified
+      if (decimals !== undefined && value.includes('.')) {
+        const parts = value.split('.');
+        if (parts[1] && parts[1].length > decimals) {
+          value = `${parts[0]}.${parts[1].slice(0, decimals)}`;
+        }
+      }
+
       setter(value);
+    };
+  };
+
+  // Format value with decimal places
+  const formatInputValue = (value: string, decimals: number): string => {
+    const numValue = parseFloat(value);
+    if (isNaN(numValue)) return value;
+    return numValue.toFixed(decimals);
+  };
+
+  // Handle blur to format decimal places
+  const handleInputBlur = (
+    value: string,
+    setter: (value: string) => void,
+    decimals: number,
+  ) => {
+    return () => {
+      if (value && !isNaN(parseFloat(value))) {
+        setter(formatInputValue(value, decimals));
+      }
     };
   };
 
@@ -252,7 +305,12 @@ export default function ROICalculator() {
                         id="caviwipe-cost"
                         type="text"
                         value={caviWipeCanisterCost}
-                        onChange={handleInputChange(setCaviWipeCanisterCost)}
+                        onChange={handleInputChange(setCaviWipeCanisterCost, 2)}
+                        onBlur={handleInputBlur(
+                          caviWipeCanisterCost,
+                          setCaviWipeCanisterCost,
+                          2,
+                        )}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       />
                     </div>
@@ -273,7 +331,12 @@ export default function ROICalculator() {
                         id="ritewipe-cost"
                         type="text"
                         value={riteWipePouchCost}
-                        onChange={handleInputChange(setRiteWipePouchCost)}
+                        onChange={handleInputChange(setRiteWipePouchCost, 2)}
+                        onBlur={handleInputBlur(
+                          riteWipePouchCost,
+                          setRiteWipePouchCost,
+                          2,
+                        )}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       />
                     </div>
@@ -300,7 +363,7 @@ export default function ROICalculator() {
                       htmlFor="repair-frequency"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      Repair Frequency (Months)
+                      CaviWipe Repair Frequency (Months)
                     </label>
                     <input
                       id="repair-frequency"
@@ -326,7 +389,12 @@ export default function ROICalculator() {
                         id="repair-cost"
                         type="text"
                         value={repairCostPerHP}
-                        onChange={handleInputChange(setRepairCostPerHP)}
+                        onChange={handleInputChange(setRepairCostPerHP, 2)}
+                        onBlur={handleInputBlur(
+                          repairCostPerHP,
+                          setRepairCostPerHP,
+                          2,
+                        )}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       />
                     </div>
@@ -379,7 +447,8 @@ export default function ROICalculator() {
                         id="ebitda"
                         type="text"
                         value={ebitda}
-                        onChange={handleInputChange(setEbitda)}
+                        onChange={handleInputChange(setEbitda, 2)}
+                        onBlur={handleInputBlur(ebitda, setEbitda, 2)}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       />
                     </div>
@@ -407,7 +476,7 @@ export default function ROICalculator() {
                   Annual Wipe Costs
                 </h3>
                 <p className="text-xs text-gray-500 mb-3">
-                  Set the dimensions for the layer.
+                  Cost comparison per year
                 </p>
 
                 <div className="space-y-2">
@@ -427,7 +496,13 @@ export default function ROICalculator() {
                     <span className="text-sm font-semibold text-gray-900">
                       NET
                     </span>
-                    <span className="text-sm font-semibold text-red-600">
+                    <span
+                      className={`text-sm font-semibold ${
+                        calculations.annualWipeNet < 0
+                          ? 'text-red-600'
+                          : 'text-green-600'
+                      }`}
+                    >
                       {formatCurrency(calculations.annualWipeNet)}
                     </span>
                   </div>
@@ -440,7 +515,7 @@ export default function ROICalculator() {
                   Annual Repair Costs per Location
                 </h3>
                 <p className="text-xs text-gray-500 mb-3">
-                  Set the dimensions for the layer.
+                  Based on handpiece maintenance frequency
                 </p>
 
                 <div className="space-y-2">
@@ -473,7 +548,7 @@ export default function ROICalculator() {
                   Overall
                 </h3>
                 <p className="text-xs text-gray-500 mb-3">
-                  Set the dimensions for the layer.
+                  Total impact on your practice
                 </p>
 
                 <div className="space-y-2">
@@ -493,6 +568,14 @@ export default function ROICalculator() {
                     <span className="text-sm text-gray-700">DSO Total</span>
                     <span className="text-lg font-semibold text-green-600">
                       {formatCurrency(calculations.dsoTotal)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-2">
+                    <span className="text-sm text-gray-700">
+                      EBITDA Increase
+                    </span>
+                    <span className="text-sm font-semibold">
+                      {calculations.ebitdaIncrease.toFixed(2)}%
                     </span>
                   </div>
                 </div>
