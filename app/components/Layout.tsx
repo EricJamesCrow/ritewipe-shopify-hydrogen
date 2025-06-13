@@ -37,18 +37,22 @@ export function Layout({
   const isStudioRoute = matches.some((match) =>
     match.pathname.startsWith('/studio'),
   );
+  const isROIRoute = matches.some((match) =>
+    match.pathname.startsWith('/roi-calculator'),
+  );
   // Footer navigation links
   const footerLinks = [
     {name: 'About', href: '/about'},
     {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
     {name: 'Resources', href: '/resources'},
+    {name: 'ROI Calculator', href: '/roi-calculator'},
     {name: 'Distributors', href: '/distributors'},
     {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
     {name: 'Contact', href: '/contact'},
   ];
   return (
     <>
-      {!isStudioRoute && header && (
+      {!isStudioRoute && !isROIRoute && header && (
         <Header
           navigation={header}
           cart={cart}
@@ -61,8 +65,8 @@ export function Layout({
         />
       )}
       <main className="mx-0">{children}</main>
-      {!isStudioRoute && <MainCTA />}
-      {!isStudioRoute && (
+      {!isStudioRoute && !isROIRoute && <MainCTA />}
+      {!isStudioRoute && !isROIRoute && (
         <Footer footerNavigation={footerLinks} brandName={brandName} />
       )}
     </>

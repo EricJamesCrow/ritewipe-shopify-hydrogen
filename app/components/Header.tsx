@@ -123,6 +123,7 @@ export default function Header({
                   >
                     Resources
                   </NavLink>
+
                   <NavLink
                     prefetch="intent"
                     to="/distributors"
@@ -137,7 +138,6 @@ export default function Header({
                   >
                     Purchase Now
                   </NavLink>
-
                 </div>
               </Popover.Group>
 
@@ -147,7 +147,10 @@ export default function Header({
                 className="lg:hidden absolute left-1/2 transform -translate-x-1/2 focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={mobileLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
+                  src={
+                    mobileLogo ||
+                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                  }
                   alt={`${brandName || 'RiteWipe'} Logo`}
                   className="h-11 w-auto"
                 />
@@ -159,7 +162,10 @@ export default function Header({
                 className="hidden lg:block mx-auto focus:ring-0 hover:no-underline"
               >
                 <img
-                  src={desktopLogo || 'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'}
+                  src={
+                    desktopLogo ||
+                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                  }
                   // height={44}
                   // width={99}
                   alt={`${brandName || 'RiteWipe'} Logo`}
@@ -316,6 +322,7 @@ function MobileMenuAside({
                     Resources
                   </NavLink>
                 </div>
+
                 <div className="flow-root">
                   <NavLink
                     onClick={() => setOpen(false)}
@@ -336,7 +343,6 @@ function MobileMenuAside({
                     Purchase Now
                   </NavLink>
                 </div>
-
               </div>
 
               <div className="space-y-6 border-t border-gray-200 px-4 py-6">
