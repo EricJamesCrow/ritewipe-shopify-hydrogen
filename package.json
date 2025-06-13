@@ -34,6 +34,7 @@
     "@shopify/mini-oxygen": "^3.0.4",
     "@shopify/remix-oxygen": "2.0.5",
     "@tailwindcss/aspect-ratio": "^0.4.2",
+    "caniuse-lite": "^1.0.30001722",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "crypto-js": "^4.2.0",
