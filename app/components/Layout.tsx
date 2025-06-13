@@ -37,6 +37,9 @@ export function Layout({
   const isStudioRoute = matches.some((match) =>
     match.pathname.startsWith('/studio'),
   );
+  const isROIRoute = matches.some((match) =>
+    match.pathname.startsWith('/roi-calculator'),
+  );
   // Footer navigation links
   const footerLinks = [
     {name: 'About', href: '/about'},
@@ -49,7 +52,7 @@ export function Layout({
   ];
   return (
     <>
-      {!isStudioRoute && header && (
+      {!isStudioRoute && !isROIRoute && header && (
         <Header
           navigation={header}
           cart={cart}
@@ -62,8 +65,8 @@ export function Layout({
         />
       )}
       <main className="mx-0">{children}</main>
-      {!isStudioRoute && <MainCTA />}
-      {!isStudioRoute && (
+      {!isStudioRoute && !isROIRoute && <MainCTA />}
+      {!isStudioRoute && !isROIRoute && (
         <Footer footerNavigation={footerLinks} brandName={brandName} />
       )}
     </>

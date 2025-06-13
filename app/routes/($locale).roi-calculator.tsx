@@ -1,6 +1,5 @@
 import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useState, useMemo} from 'react';
-import {useLoaderData} from '@remix-run/react';
 
 export async function loader({request}: LoaderFunctionArgs) {
   return json({});
@@ -172,12 +171,19 @@ export default function ROICalculator() {
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="py-4">
-            <h1 className="text-2xl font-bold text-gray-900">ROI Calculator</h1>
+            <img
+              src="https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png"
+              alt="RiteWipe Logo"
+              className="h-16 w-auto mx-auto mb-4"
+            />
+            <h1 className="text-4xl text-center font-bold text-gray-900">
+              ROI Calculator
+            </h1>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-4 py-8">
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8">
           {/* Left Column - Settings (appears second on mobile) */}
           <div className="space-y-8 order-2 lg:order-1">
@@ -565,7 +571,7 @@ export default function ROICalculator() {
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-gray-700">DSO Total</span>
+                    <span className="text-sm text-gray-700">Total Savings</span>
                     <span className="text-lg font-semibold text-green-600">
                       {formatCurrency(calculations.dsoTotal)}
                     </span>
