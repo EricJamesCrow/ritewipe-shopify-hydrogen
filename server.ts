@@ -9,7 +9,8 @@ import {
   createCustomerAccountClient,
   createWithCache,
 } from '@shopify/hydrogen';
-import {createSanityLoader} from 'hydrogen-sanity';
+// import {createSanityLoader} from 'hydrogen-sanity';
+import {createSanityLoader} from '~/lib/mockSanityLoader';
 import {
   createRequestHandler,
   getStorefrontHeaders,
@@ -44,6 +45,7 @@ export default {
       // Create a `withCache` function that will be used to cache third party API calls.
       const withCache = createWithCache({cache, waitUntil});
       // 1. Configure the Sanity Loader and preview mode
+      // DISABLED: Using mock loader to avoid loading Xandra Swimwear content
       const sanity = createSanityLoader({
         withCache,
         client: {

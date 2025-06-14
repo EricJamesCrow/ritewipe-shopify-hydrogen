@@ -11,7 +11,6 @@ import type {
   ProductFragment,
   ProductVariantsQuery,
   ProductVariantFragment,
-  RecommendedProductsQuery,
 } from 'storefrontapi.generated';
 import {
   Image,
@@ -40,11 +39,10 @@ import {useShallow} from 'zustand/react/shallow';
 // components
 import {Reviews, getReviewsSummary, type Review} from '~/components/Reviews';
 import MotionWrapper from '~/components/MotionWrapper';
-import {StockBadge} from './($locale).collections.$handle';
 import Spinner from '~/components/Spinner';
 
 // utils
-import {toTitleCase, isWithinLastCoupleWeeks, cn} from '~/lib/utils';
+import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
 
 // RiteWipe brand colors for product options
 const riteWipeColors = {
@@ -184,8 +182,7 @@ function redirectToFirstAvailableVariant({
 }
 
 export default function Product() {
-  const {product, variants, recommendedProducts, publicUrl} =
-    useLoaderData<typeof loader>();
+  const {product, variants, publicUrl} = useLoaderData<typeof loader>();
   const {selectedVariant} = product;
 
   return (
@@ -194,7 +191,6 @@ export default function Product() {
         selectedVariant={selectedVariant}
         product={product}
         variants={variants}
-        recommendedProducts={recommendedProducts}
         publicUrl={publicUrl}
       />
       <Analytics.ProductView
@@ -226,7 +222,6 @@ function ProductMain({
   product: ProductFragment;
   selectedVariant: ProductFragment['selectedVariant'];
   variants: ProductVariantsQuery;
-  recommendedProducts: Promise<RecommendedProductsQuery>;
   publicUrl: string;
 }) {
   const {title, descriptionHtml, metafields} = product;
@@ -332,33 +327,33 @@ function ProductMain({
   );
 }
 
-function DisplayStock({
-  selectedVariant,
-}: {
-  selectedVariant: ProductFragment['selectedVariant'];
-}) {
-  if (selectedVariant && selectedVariant?.product.isGiftCard)
-    return <StockBadge />;
-  return (
-    <>
-      {selectedVariant && selectedVariant.quantityAvailable ? (
-        selectedVariant.quantityAvailable > 0 ? (
-          selectedVariant.quantityAvailable < 5 ? (
-            <p className="text-red-600 font-semibold">
-              Only {selectedVariant.quantityAvailable} left in stock
-            </p>
-          ) : (
-            <StockBadge />
-          )
-        ) : (
-          <StockBadge inStock={false} />
-        )
-      ) : (
-        <StockBadge inStock={false} />
-      )}
-    </>
-  );
-}
+// function DisplayStock({
+//   selectedVariant,
+// }: {
+//   selectedVariant: ProductFragment['selectedVariant'];
+// }) {
+//   if (selectedVariant && selectedVariant?.product.isGiftCard)
+//     return <StockBadge />;
+//   return (
+//     <>
+//       {selectedVariant && selectedVariant.quantityAvailable ? (
+//         selectedVariant.quantityAvailable > 0 ? (
+//           selectedVariant.quantityAvailable < 5 ? (
+//             <p className="text-red-600 font-semibold">
+//               Only {selectedVariant.quantityAvailable} left in stock
+//             </p>
+//           ) : (
+//             <StockBadge />
+//           )
+//         ) : (
+//           <StockBadge inStock={false} />
+//         )
+//       ) : (
+//         <StockBadge inStock={false} />
+//       )}
+//     </>
+//   );
+// }
 
 function ProductPrice({
   selectedVariant,
@@ -416,11 +411,7 @@ function ProductImageGallery({
         <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
           <Tab.List className={'grid grid-cols-4 gap-6'}>
             {images.map((image, index) => (
-              <SmallProductImage
-                key={image?.id}
-                image={image}
-                onLoad={() => handleImageLoad(index)}
-              />
+              <SmallProductImage key={image?.id} image={image} />
             ))}
           </Tab.List>
         </div>
@@ -441,13 +432,7 @@ function ProductImageGallery({
   );
 }
 
-function SmallProductImage({
-  image,
-  onLoad,
-}: {
-  image: ProductVariantFragment['image'];
-  onLoad: () => void;
-}) {
+function SmallProductImage({image}: {image: ProductVariantFragment['image']}) {
   if (!image) {
     return <div className="product-image" />;
   }
@@ -466,7 +451,6 @@ function SmallProductImage({
               style={{aspectRatio: '1/1'}}
               width={130}
               height={96}
-              onLoad={() => onLoad()}
               loading="eager"
               className="h-full w-full object-cover object-center"
             />

@@ -12,7 +12,6 @@ export type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
   children?: React.ReactNode;
   header: THeader;
-  footer: TFooter;
   showDiscount: boolean;
   brandName?: string;
   brandDomain?: string;
@@ -25,7 +24,6 @@ export function Layout({
   cart,
   children = null,
   header,
-  footer,
   showDiscount,
   brandName,
   brandDomain,

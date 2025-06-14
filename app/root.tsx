@@ -11,8 +11,6 @@ import {
   type SerializeFrom,
   type LoaderFunctionArgs,
 } from '@shopify/remix-oxygen';
-import {VisualEditing} from 'hydrogen-sanity/visual-editing';
-import {getClientIPAddress} from 'remix-utils/get-client-ip-address';
 import {
   Links,
   Meta,
@@ -32,7 +30,6 @@ import resetStyles from './styles/reset.css';
 import appStyles from './styles/app.css';
 import {Layout} from '~/components/Layout';
 import NotFound from '~/components/NotFound';
-import {ShopifyInbox} from '~/components/ShopifyInbox';
 import {CustomAnalytics} from '~/components/CustomAnalytics';
 
 // Analytics
@@ -87,31 +84,6 @@ export const useRootLoaderData = () => {
   return root?.data as SerializeFrom<typeof loader>;
 };
 
-async function notFromCali(ip: string | null, key: string) {
-  if (!ip) {
-    return false;
-  }
-  try {
-    // keep note that you put an 'any' type here
-    const geoData: any = await fetch(
-      `https://api.ipgeolocation.io/ipgeo?apiKey=${key}&ip=${ip}`,
-    ).then((res) => res.json());
-
-    return geoData?.state_prov !== 'California';
-  } catch (error) {
-    console.error('Error fetching geo data', error);
-    return false;
-  }
-}
-
-// export const meta: MetaFunction<typeof loader> = ({data}) => {
-//   if (!data?.seo) {
-//     console.error('SEO data is missing');
-//     return undefined;
-//   }
-//   return getSeoMeta(data.seo);
-// };
-
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   if (!data?.header) {
     console.error('CMS data for header is missing');
@@ -121,23 +93,8 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 };
 
 export async function loader({context, request}: LoaderFunctionArgs) {
-  const {storefront, customerAccount, cart, admin, env, withCache, sanity} =
-    context;
+  const {storefront, customerAccount, cart, admin, env} = context;
   const googleGtmID = context.env.PUBLIC_GOOGLE_GTM_ID;
-
-  // Only show discount code to non-California visitors
-  const ip = getClientIPAddress(request);
-  const showDiscount = false;
-  let showDiscountCode = false;
-  if (showDiscount) {
-    showDiscountCode = await withCache(
-      `${ip}`,
-      storefront.CacheLong(),
-      async () => {
-        return notFromCali(ip, context.env.IP_GEOLOCATION_KEY);
-      },
-    );
-  }
 
   // Server-side creation of the Meta _fbc cookie
   const fbclid = new URL(request.url).searchParams.get('fbclid');
@@ -170,35 +127,6 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       headerMenuHandle: 'main-menu', // Adjust to your header menu handle
     },
   });
-
-  // Query CMS for the navbar
-  const query = `
-  {
-    "navbar": *[_type == "navbar"][0] {
-      pages[] {
-        name,
-        "href": link.reference->store.slug.current
-      }
-    },
-    "footer": *[_type == "footer"][0] {
-      shop[] {
-        name,
-        "href": link.reference->store.slug.current
-      },
-      company[] {
-        name,
-        href
-      },
-      connect[] {
-        name,
-        href
-      }
-    }
-  }
-  `;
-  const sanityContent = await sanity.loadQuery(query);
-  const {navbar: header, footer} = sanityContent.data;
-
   const seo = seoPayload.root({shop, url: request.url});
 
   const sessionCookie = await context.session.commit();
@@ -210,15 +138,12 @@ export async function loader({context, request}: LoaderFunctionArgs) {
     {
       seo,
       cart: cartPromise,
-      header,
-      footer,
       isLoggedIn: isLoggedInPromise,
       admin,
       publicStoreDomain: context.env.PUBLIC_STORE_DOMAIN,
       checkoutRootDomain: context.env.PUBLIC_STORE_DOMAIN,
       storefrontAccessToken: context.env.PUBLIC_STOREFRONT_API_TOKEN,
       storefrontRootDomain: context.env.PUBLIC_STORE_DOMAIN,
-      shopifyInboxShopId: context.env.PUBLIC_SHOPIFY_INBOX_SHOP_ID,
       shop: getShopAnalytics({
         storefront,
         publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
@@ -228,8 +153,6 @@ export async function loader({context, request}: LoaderFunctionArgs) {
         storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
       },
       googleGtmID,
-      showDiscount: showDiscountCode && showDiscount,
-      preview: context.sanity.preview?.enabled,
       brandName: env.PUBLIC_BRAND_NAME,
       brandDomain: env.PUBLIC_BRAND_DOMAIN,
       metricsDomain: env.PUBLIC_METRICS_DOMAIN,
@@ -272,27 +195,11 @@ export default function App() {
           </Layout>
           <CustomAnalytics />
         </Analytics.Provider>
-        {data.preview ? <VisualEditing /> : null}
+        {/* {data.preview ? <VisualEditing /> : null} */}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
         <GoogleGTM id={data.googleGtmID} metricsDomain={data.metricsDomain} />
-        {!isStudioRoute && (
-          <ShopifyInbox
-            button={{
-              color: '#ec4899',
-              style: 'icon',
-              horizontalPosition: 'button_right',
-              verticalPosition: 'lowest',
-              text: 'chat_with_us',
-              icon: 'chat_bubble',
-            }}
-            shop={{
-              domain: data.publicStoreDomain,
-              id: data.shopifyInboxShopId,
-            }}
-          />
-        )}
       </body>
     </html>
   );

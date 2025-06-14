@@ -7,29 +7,29 @@ import TitleContentSection from '~/components/TitleContentSection';
 import OnlySafeSolution from '~/components/OnlySafeSolution';
 import Spacer from '~/components/Spacer';
 
-export const meta: MetaFunction<typeof loader> = ({data}) => {
-  if (!data?.sanityContent) {
-    return undefined;
-  }
+// export const meta: MetaFunction<typeof loader> = ({data}) => {
+//   if (!data?.sanityContent) {
+//     return undefined;
+//   }
 
-  const preloadImages = [
-    ...data.sanityContent.data.home.hero.media.map(
-      (media: any) => media.asset.url,
-    ),
-  ].filter((url) => url && !url.endsWith('.mp4'));
+//   const preloadImages = [
+//     ...data.sanityContent.data.home.hero.media.map(
+//       (media: any) => media.asset.url,
+//     ),
+//   ].filter((url) => url && !url.endsWith('.mp4'));
 
-  const preloadLinks = preloadImages.map((url) => ({
-    tagName: 'link',
-    rel: 'preload',
-    as: 'image',
-    href: url,
-  }));
+//   const preloadLinks = preloadImages.map((url) => ({
+//     tagName: 'link',
+//     rel: 'preload',
+//     as: 'image',
+//     href: url,
+//   }));
 
-  return [...preloadLinks];
-};
+//   return [...preloadLinks];
+// };
 
 export async function loader({
-  context: {env, withCache, storefront, sanity},
+  context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
   const query = `
     {
@@ -62,10 +62,10 @@ export async function loader({
       }
     }
   `;
-  const params = {id: 'home'};
-  const sanityContent = await sanity.loadQuery(query, params);
+  // const params = {id: 'home'};
+  // const sanityContent = await sanity.loadQuery(query, params);
 
-  // const {INSTAGRAM_ACCESS_TOKEN: access_token, INSTAGRAM_USER_ID: id} = env;
+  // const {INSTAGRAM_ACCESS_TOKEN: access_token, INSTaAGRAM_USER_ID: id} = env;
 
   // const instaPosts = await withCache(
   //   'insta-feed',
@@ -76,7 +76,7 @@ export async function loader({
   // );
 
   const seo = seoPayload.home();
-  return defer({seo, sanityContent});
+  return defer({seo});
   // return defer({instaPosts, seo, sanityContent});
 }
 
