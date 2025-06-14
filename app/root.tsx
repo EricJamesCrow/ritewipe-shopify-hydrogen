@@ -35,6 +35,7 @@ import {CustomAnalytics} from '~/components/CustomAnalytics';
 // Analytics
 import {GoogleGTM} from '~/components/GoogleGTM';
 import {seoPayload} from '~/lib/seo.server';
+import {shallowIntentChecker} from 'sanity/structure';
 
 // Shopify Apps
 
@@ -139,6 +140,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       seo,
       cart: cartPromise,
       isLoggedIn: isLoggedInPromise,
+      showDiscount: false,
       admin,
       publicStoreDomain: context.env.PUBLIC_STORE_DOMAIN,
       checkoutRootDomain: context.env.PUBLIC_STORE_DOMAIN,

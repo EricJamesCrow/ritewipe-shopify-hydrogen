@@ -1,6 +1,4 @@
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import type {THeader} from '~/lib/header';
-import type {TFooter} from '~/lib/footer';
 import {useMatches} from '@remix-run/react';
 
 // components
@@ -11,7 +9,6 @@ import MainCTA from './MainCTA';
 export type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
   children?: React.ReactNode;
-  header: THeader;
   showDiscount: boolean;
   brandName?: string;
   brandDomain?: string;
@@ -23,7 +20,6 @@ export type LayoutProps = {
 export function Layout({
   cart,
   children = null,
-  header,
   showDiscount,
   brandName,
   brandDomain,
@@ -50,9 +46,8 @@ export function Layout({
   ];
   return (
     <>
-      {!isStudioRoute && !isROIRoute && header && (
+      {!isStudioRoute && !isROIRoute && (
         <Header
-          navigation={header}
           cart={cart}
           showDiscount={showDiscount}
           brandName={brandName}

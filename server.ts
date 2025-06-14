@@ -10,7 +10,6 @@ import {
   createWithCache,
 } from '@shopify/hydrogen';
 // import {createSanityLoader} from 'hydrogen-sanity';
-import {createSanityLoader} from '~/lib/mockSanityLoader';
 import {
   createRequestHandler,
   getStorefrontHeaders,
@@ -46,22 +45,6 @@ export default {
       const withCache = createWithCache({cache, waitUntil});
       // 1. Configure the Sanity Loader and preview mode
       // DISABLED: Using mock loader to avoid loading Xandra Swimwear content
-      const sanity = createSanityLoader({
-        withCache,
-        client: {
-          projectId: env.SANITY_PROJECT_ID,
-          dataset: env.SANITY_DATASET,
-          apiVersion: env.SANITY_API_VERSION || '2023-03-30',
-          useCdn: process.env.NODE_ENV === 'production',
-        },
-        preview: env.SANITY_API_TOKEN
-          ? {
-              enabled: session.get('projectId') === env.SANITY_PROJECT_ID,
-              token: env.SANITY_API_TOKEN,
-              studioUrl: '/studio',
-            }
-          : undefined,
-      });
       /**
        * Create Hydrogen's Storefront client.
        */
@@ -123,7 +106,6 @@ export default {
           env,
           waitUntil,
           withCache,
-          sanity,
         }),
       });
 

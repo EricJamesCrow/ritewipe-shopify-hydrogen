@@ -10,7 +10,6 @@ import {
 } from '@heroicons/react/24/outline';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {THeader} from '~/lib/header';
-import {Image} from '@shopify/hydrogen-react';
 
 // state management
 import useStore from '~/store/useStore';
@@ -37,7 +36,6 @@ function classNames(...classes: string[]): string {
 }
 
 export default function Header({
-  navigation,
   cart,
   showDiscount,
   brandName,
@@ -46,7 +44,6 @@ export default function Header({
   mobileLogo,
   desktopLogo,
 }: {
-  navigation: LayoutProps['header'];
   cart: LayoutProps['cart'];
   showDiscount: boolean;
   brandName?: string;
@@ -75,11 +72,7 @@ export default function Header({
 
   return (
     <div className="bg-white sticky top-0 z-40">
-      <MobileMenuAside
-        open={mobileOpen}
-        setOpen={setMobileOpen}
-        navigation={navigation}
-      />
+      <MobileMenuAside open={mobileOpen} setOpen={setMobileOpen} />
       <SearchAside open={searchOpen} setOpen={setSearchOpen} />
       <CartAside open={cartOpen} setOpen={setCartOpen} cart={cart} />
 
@@ -243,11 +236,9 @@ export default function Header({
 function MobileMenuAside({
   open,
   setOpen,
-  navigation,
 }: {
   open: boolean;
   setOpen: (open: boolean) => void;
-  navigation: LayoutProps['header'];
 }) {
   return (
     <Transition.Root show={open} as={Fragment}>
