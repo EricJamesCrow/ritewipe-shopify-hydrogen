@@ -11,7 +11,6 @@ export default async function handleRequest(
   remixContext: EntryContext,
   context: AppLoadContext,
 ) {
-  const projectId = context.env.SANITY_PROJECT_ID;
   const brandDomain = context.env.PUBLIC_BRAND_DOMAIN || 'ritewipe.com';
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     defaultSrc: [
@@ -136,8 +135,8 @@ export default async function handleRequest(
     await body.allReady;
   }
 
-  // responseHeaders.set('Content-Type', 'text/html');
-  // responseHeaders.set('Content-Security-Policy', header);
+  responseHeaders.set('Content-Type', 'text/html');
+  responseHeaders.set('Content-Security-Policy', header);
 
   return new Response(body, {
     headers: responseHeaders,

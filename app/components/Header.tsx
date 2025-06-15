@@ -142,7 +142,7 @@ export default function Header({
                 <img
                   src={
                     mobileLogo ||
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
                   }
                   alt={`${brandName || 'RiteWipe'} Logo`}
                   className="h-11 w-auto"
@@ -157,7 +157,7 @@ export default function Header({
                 <img
                   src={
                     desktopLogo ||
-                    'https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png'
+                    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
                   }
                   // height={44}
                   // width={99}
