@@ -588,7 +588,7 @@ function ProductForm({
             className="mt-2 rounded-md"
             width="full"
             variantIds={selectedVariant ? [selectedVariant.id] : []}
-            storeDomain="https://ritewipe.com/"
+            storeDomain="https://shopify.ritewipe.com/"
           />
         </div>
       )}
