@@ -14,15 +14,15 @@ export default function ROICalculator() {
   const [openDaysPerWeek, setOpenDaysPerWeek] = useState<string>('4');
   const [weeksOpenPerYear, setWeeksOpenPerYear] = useState<string>('47');
   const [repairFrequencyMonths, setRepairFrequencyMonths] =
-    useState<string>('8');
-  const [repairCostPerHP, setRepairCostPerHP] = useState<string>('165.00');
-  const [numberOfOffices, setNumberOfOffices] = useState('117');
-  const [ebitda, setEbitda] = useState('50000000.00');
+    useState<string>('6');
+  const [repairCostPerHP, setRepairCostPerHP] = useState<string>('185.00');
+  const [numberOfOffices, setNumberOfOffices] = useState('1');
+  const [ebitda, setEbitda] = useState('1000000.00');
 
   // State for wipe costs
   const [caviWipeCanisterCost, setCaviWipeCanisterCost] =
-    useState<string>('8.00');
-  const [riteWipePouchCost, setRiteWipePouchCost] = useState<string>('11.00');
+    useState<string>('12.00');
+  const [riteWipePouchCost, setRiteWipePouchCost] = useState<string>('15.00');
 
   // Parse string values to numbers for calculations
   const parseValue = (value: string): number => {
@@ -283,6 +283,64 @@ export default function ROICalculator() {
               </div>
             </div>
 
+            {/* Handpiece Information */}
+            <div>
+              <h2
+                className="text-lg font-light text-gray-900 mb-3"
+                style={{
+                  fontFamily: 'Helvetica Neue, Arial, sans-serif',
+                  fontWeight: 300,
+                }}
+              >
+                Handpiece Information
+              </h2>
+              <div className="bg-white rounded-lg shadow-sm p-6">
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="repair-frequency"
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
+                      CaviWipe Repair Frequency (Months)
+                    </label>
+                    <input
+                      id="repair-frequency"
+                      type="text"
+                      value={repairFrequencyMonths}
+                      onChange={handleInputChange(setRepairFrequencyMonths)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="repair-cost"
+                      className="block text-sm font-medium text-gray-700 mb-1"
+                    >
+                      Repair Cost per HP
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
+                        $
+                      </span>
+                      <input
+                        id="repair-cost"
+                        type="text"
+                        value={repairCostPerHP}
+                        onChange={handleInputChange(setRepairCostPerHP, 2)}
+                        onBlur={handleInputBlur(
+                          repairCostPerHP,
+                          setRepairCostPerHP,
+                          2,
+                        )}
+                        className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Wipe Information */}
             <div>
               <h2
@@ -341,64 +399,6 @@ export default function ROICalculator() {
                         onBlur={handleInputBlur(
                           riteWipePouchCost,
                           setRiteWipePouchCost,
-                          2,
-                        )}
-                        className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Handpiece Information */}
-            <div>
-              <h2
-                className="text-lg font-light text-gray-900 mb-3"
-                style={{
-                  fontFamily: 'Helvetica Neue, Arial, sans-serif',
-                  fontWeight: 300,
-                }}
-              >
-                Handpiece Information
-              </h2>
-              <div className="bg-white rounded-lg shadow-sm p-6">
-                <div className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="repair-frequency"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      CaviWipe Repair Frequency (Months)
-                    </label>
-                    <input
-                      id="repair-frequency"
-                      type="text"
-                      value={repairFrequencyMonths}
-                      onChange={handleInputChange(setRepairFrequencyMonths)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="repair-cost"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      Repair Cost per HP
-                    </label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
-                        $
-                      </span>
-                      <input
-                        id="repair-cost"
-                        type="text"
-                        value={repairCostPerHP}
-                        onChange={handleInputChange(setRepairCostPerHP, 2)}
-                        onBlur={handleInputBlur(
-                          repairCostPerHP,
-                          setRepairCostPerHP,
                           2,
                         )}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -551,7 +551,7 @@ export default function ROICalculator() {
               {/* Overall */}
               <div className="-mx-6 -mb-6 px-6 py-6 rounded-b-lg">
                 <h3 className="text-sm font-semibold text-gray-900 mb-1">
-                  Overall
+                  Overall Annual Savings
                 </h3>
                 <p className="text-xs text-gray-500 mb-3">
                   Total impact on your practice
