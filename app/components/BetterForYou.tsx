@@ -22,7 +22,7 @@ export default function BetterForYou({
           className="absolute inset-0 z-0 sm:hidden bg-contain bg-no-repeat bg-left-bottom"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/Mobile-Mockup-2-sleeved.webp'),
+              url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Mobile-Mockup-2-sleeved.webp'),
               linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
@@ -33,7 +33,7 @@ export default function BetterForYou({
           className="absolute inset-0 z-0 hidden sm:block lg:hidden bg-contain bg-no-repeat bg-left-bottom"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/Tablet-Mockup-2-sleeved.webp'),
+              url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Tablet-Mockup-2-sleeved.webp'),
               linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
@@ -44,7 +44,7 @@ export default function BetterForYou({
           className="absolute inset-0 z-0 hidden lg:block xl:hidden bg-cover bg-no-repeat bg-left-center"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-sleeved.webp'),
+              url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp'),
               linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
@@ -55,7 +55,7 @@ export default function BetterForYou({
           className="absolute inset-0 z-0 hidden xl:block bg-cover bg-no-repeat bg-left-center"
           style={{
             backgroundImage: `
-              url('https://ritewipe.com/wp-content/uploads/2024/10/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp'),
+              url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp'),
               linear-gradient(180deg, #0047bb 0%, #FF3EB5 75%)
             `,
           }}
