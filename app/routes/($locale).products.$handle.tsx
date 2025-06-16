@@ -811,7 +811,7 @@ function AddToCartButton({
   const [clicked, setClicked] = useState(false);
   return (
     <>
-      {/* <CartForm
+      <CartForm
         route="/cart"
         inputs={{lines}}
         action={CartForm.ACTIONS.LinesAdd}
@@ -849,7 +849,7 @@ function AddToCartButton({
             </>
           );
         }}
-      </CartForm> */}
+      </CartForm>
       {showBuyNow && (
         <CartForm
           route="/cart"
