@@ -128,7 +128,7 @@ function CartLineItem({line}: {line: CartLine}) {
         {image && (
           <Image
             data={image}
-            alt={title}
+            alt={product.title}
             aspectRatio="1/1"
             loading="lazy"
             className="object-cover object-top w-full h-full"
