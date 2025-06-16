@@ -1,7 +1,7 @@
 /* Helvetica Neue Font Declarations */
 @font-face {
   font-family: 'Helvetica Neue';
-  src: url('/fonts/HelveticaNeue-Thin.woff2') format('woff2');
+  src: url('fonts/HelveticaNeue-Thin.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: 'Helvetica Neue';
-  src: url('/fonts/HelveticaNeue.woff2') format('woff2');
+  src: url('fonts/HelveticaNeue.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: 'Helvetica Neue';
-  src: url('/fonts/HelveticaNeue-Medium.woff2') format('woff2');
+  src: url('fonts/HelveticaNeue-Medium.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -26,7 +26,7 @@
 /* Montserrat Font Declarations - Google Fonts fallbacks */
 @font-face {
   font-family: 'Montserrat';
-  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCs16Hw5aXpsog.woff2') format('woff2');
+  src: url('fonts/Montserrat-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -34,7 +34,7 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Hw5aXpsog.woff2') format('woff2');
+  src: url('fonts/Montserrat-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -42,7 +42,7 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtU6Hw5aXpsog.woff2') format('woff2');
+  src: url('fonts/Montserrat-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -50,7 +50,7 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w5aXpsog.woff2') format('woff2');
+  src: url('fonts/Montserrat-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -58,8 +58,16 @@
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('https://fonts.gstatic.com/s/montserrat/v25/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCvr70w5aXpsog.woff2') format('woff2');
+  src: url('fonts/Montserrat-Bold.woff2') format('woff2');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('fonts/Montserrat-ExtraBold.woff2') format('woff2');
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -70,12 +78,12 @@
 
 /* RiteWipe Brand Color Variables */
 :root {
-  --ritewipe-primary: #0047BB;
-  --ritewipe-secondary: #3F4444;
+  --ritewipe-primary: #0047bb;
+  --ritewipe-secondary: #3f4444;
   --ritewipe-accent-1: #001489;
-  --ritewipe-accent-3: #FF3EB5;
+  --ritewipe-accent-3: #ff3eb5;
   --ritewipe-black: #101820;
-  --ritewipe-white: #FFFFFF;
+  --ritewipe-white: #ffffff;
   --ritewipe-dark-blue: #002f5f;
 }
 
@@ -695,7 +703,11 @@ input[type='checkbox']:checked {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(0, 71, 187, 0.8) 100%);
+  background: linear-gradient(
+    180deg,
+    transparent 60%,
+    rgba(0, 71, 187, 0.8) 100%
+  );
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -710,7 +722,7 @@ input[type='checkbox']:checked {
   .team-card span:first-child {
     font-size: 18px;
   }
-  
+
   .team-card span:last-child {
     font-size: 13px;
   }
