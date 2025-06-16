@@ -171,9 +171,6 @@ export default function App() {
   const nonce = useNonce();
   const data = useLoaderData<typeof loader>();
   const matches = useMatches();
-  const isStudioRoute = matches.some((match) =>
-    match.pathname.startsWith('/studio'),
-  );
 
   return (
     <html lang="en">

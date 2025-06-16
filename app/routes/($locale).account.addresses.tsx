@@ -315,7 +315,9 @@ export default function Addresses() {
 
   return (
     <div className="mx-auto max-w-7xl mb-16 px-4 lg:px-8">
-      <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Addresses</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+        Addresses
+      </h2>
       <br />
       {!addresses.nodes.length ? (
         <p>You have no addresses saved.</p>
@@ -325,7 +327,7 @@ export default function Addresses() {
             <legend className="font-semibold">Create address</legend>
             <NewAddressForm />
           </div>
-          <hr/>
+          <hr />
           <ExistingAddresses
             addresses={addresses}
             defaultAddress={defaultAddress}
@@ -437,7 +439,12 @@ export function AddressForm({
       <fieldset className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3 w-full">
         <input type="hidden" name="addressId" defaultValue={addressId} />
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="firstName" className="block text-sm font-medium leading-6">First name*</label>
+          <label
+            htmlFor="firstName"
+            className="block text-sm font-medium leading-6"
+          >
+            First name*
+          </label>
           <input
             aria-label="First name"
             autoComplete="given-name"
@@ -451,7 +458,12 @@ export function AddressForm({
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="lastName" className="block text-sm font-medium leading-6">Last name*</label>
+          <label
+            htmlFor="lastName"
+            className="block text-sm font-medium leading-6"
+          >
+            Last name*
+          </label>
           <input
             aria-label="Last name"
             autoComplete="family-name"
@@ -461,11 +473,16 @@ export function AddressForm({
             placeholder="Last name"
             required
             type="text"
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="company" className="block text-sm font-medium leading-6">Company</label>
+          <label
+            htmlFor="company"
+            className="block text-sm font-medium leading-6"
+          >
+            Company
+          </label>
           <input
             aria-label="Company"
             autoComplete="organization"
@@ -474,11 +491,16 @@ export function AddressForm({
             name="company"
             placeholder="Company"
             type="text"
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="address1" className="block text-sm font-medium leading-6">Address line*</label>
+          <label
+            htmlFor="address1"
+            className="block text-sm font-medium leading-6"
+          >
+            Address line*
+          </label>
           <input
             aria-label="Address line 1"
             autoComplete="address-line1"
@@ -488,11 +510,16 @@ export function AddressForm({
             placeholder="Address line 1*"
             required
             type="text"
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="address2" className="block text-sm font-medium leading-6">Address line 2</label>
+          <label
+            htmlFor="address2"
+            className="block text-sm font-medium leading-6"
+          >
+            Address line 2
+          </label>
           <input
             aria-label="Address line 2"
             autoComplete="address-line2"
@@ -505,7 +532,9 @@ export function AddressForm({
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="city" className="block text-sm font-medium leading-6">City*</label>
+          <label htmlFor="city" className="block text-sm font-medium leading-6">
+            City*
+          </label>
           <input
             aria-label="City"
             autoComplete="address-level2"
@@ -515,11 +544,16 @@ export function AddressForm({
             placeholder="City"
             required
             type="text"
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="zoneCode" className="block text-sm font-medium leading-6">State / Province*</label>
+          <label
+            htmlFor="zoneCode"
+            className="block text-sm font-medium leading-6"
+          >
+            State / Province*
+          </label>
           <input
             aria-label="State/Province"
             autoComplete="address-level1"
@@ -533,7 +567,9 @@ export function AddressForm({
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="zip" className="block text-sm font-medium leading-6">Zip / Postal Code*</label>
+          <label htmlFor="zip" className="block text-sm font-medium leading-6">
+            Zip / Postal Code*
+          </label>
           <input
             aria-label="Zip"
             autoComplete="postal-code"
@@ -543,11 +579,16 @@ export function AddressForm({
             placeholder="Zip / Postal Code"
             required
             type="text"
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="territoryCode" className="block text-sm font-medium leading-6">Country Code*</label>
+          <label
+            htmlFor="territoryCode"
+            className="block text-sm font-medium leading-6"
+          >
+            Country Code*
+          </label>
           <input
             aria-label="territoryCode"
             autoComplete="country"
@@ -558,11 +599,16 @@ export function AddressForm({
             required
             type="text"
             maxLength={2}
-            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+            className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-ritewipe-primary focus:outline-none focus:ring-1 focus:ring-ritewipe-primary"
           />
         </div>
         <div className="inline-flex flex-col gap-2">
-          <label htmlFor="phoneNumber" className="block text-sm font-medium leading-6">Phone</label>
+          <label
+            htmlFor="phoneNumber"
+            className="block text-sm font-medium leading-6"
+          >
+            Phone
+          </label>
           <input
             aria-label="Phone Number"
             autoComplete="tel"
@@ -582,9 +628,14 @@ export function AddressForm({
               id="defaultAddress"
               name="defaultAddress"
               type="checkbox"
-              className="h-4 w-4 rounded border-gray-300 text-pink-600 focus:ring-pink-500"
+              className="h-4 w-4 rounded border-gray-300 text-ritewipe-primary focus:ring-ritewipe-primary"
             />
-            <label htmlFor="defaultAddress" className="text-sm font-medium leading-6">Set as default address</label>
+            <label
+              htmlFor="defaultAddress"
+              className="text-sm font-medium leading-6"
+            >
+              Set as default address
+            </label>
           </div>
         </div>
         {error ? (
