@@ -85,13 +85,6 @@ export const useRootLoaderData = () => {
   return root?.data as SerializeFrom<typeof loader>;
 };
 
-function isAuthorized(request: Request) {
-  const auth = request.headers.get('authorization');
-  const expected =
-    'Basic ' + Buffer.from('demo:password123').toString('base64'); // change these credentials
-  return auth === expected;
-}
-
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
     {name: 'robots', content: 'noindex, nofollow'}, // prevents search engine indexing
@@ -99,22 +92,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 };
 
 export async function loader({context, request}: LoaderFunctionArgs) {
-  if (!isAuthorized(request)) {
-    return new Response('Unauthorized', {
-      status: 401,
-      headers: {
-        'WWW-Authenticate': 'Basic realm="Private Preview"',
-      },
-    });
-  }
-
-  console.log(
-    'Visitor IP:',
-    request.headers.get('x-forwarded-for') ||
-      request.headers.get('cf-connecting-ip') ||
-      request.headers.get('x-real-ip'),
-  );
-
   const {storefront, customerAccount, cart, admin, env} = context;
   const googleGtmID = context.env.PUBLIC_GOOGLE_GTM_ID;
 
