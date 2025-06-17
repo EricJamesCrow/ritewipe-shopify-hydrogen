@@ -8,50 +8,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 };
 
 export async function loader({
-  context: {env, withCache, storefront, sanity},
+  context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
-  const query = `
-    {
-      "resources": *[_type == "resources"][0]{
-        title,
-        hero {
-          title,
-          description,
-          link {
-            reference -> {
-              store {
-                slug {
-                  current
-                }
-              }
-            }
-          },
-          media[] {
-            ...,
-            asset ->,
-            alt
-          },
-          mobileImage {
-            asset -> {
-              url
-            },
-            alt
-          },
-        }
-      }
-    }
-  `;
-  const params = {id: 'resources'};
-  const sanityContent = await sanity.loadQuery(query, params);
-
   const seo = seoPayload.resources();
 
-  return defer({seo, sanityContent});
+  return defer({seo});
 }
 
 export default function Resources() {
-  const {sanityContent} = useLoaderData<typeof loader>();
-
   return (
     <div className="bg-white">
       <Spacer height={30} />
