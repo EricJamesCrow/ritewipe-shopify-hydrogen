@@ -36,8 +36,7 @@ export function Layout({
   );
   // Footer navigation links
   const footerLinks = [
-    {name: 'About', href: '/about'},
-    {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
+    {name: 'Why RiteWipe', href: '/why-ritewipe'},
     {name: 'Resources', href: '/resources'},
     {name: 'ROI Calculator', href: '/roi'},
     {name: 'Distributors', href: '/distributors'},

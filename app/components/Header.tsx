@@ -97,17 +97,10 @@ export default function Header({
                 <div className="flex h-full space-x-8">
                   <NavLink
                     prefetch="intent"
-                    to="/about"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 whitespace-nowrap hover:no-underline transition-colors duration-200 ease-out"
-                  >
-                    About
-                  </NavLink>
-                  <NavLink
-                    prefetch="intent"
-                    to="/blue-dot-technology"
+                    to="/why-ritewipe"
                     className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
                   >
-                    Blue Dot Technology
+                    Why RiteWipe
                   </NavLink>
                   <NavLink
                     prefetch="intent"

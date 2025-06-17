@@ -19,10 +19,49 @@ export async function loader({
 }
 
 export default function BlueDotTechnology() {
-
   return (
     <div className="bg-white">
       <Spacer height={30} />
+
+      {/* WHY RITEWIPE? - TitleContentSection */}
+      <TitleContentSection title="WHY RITEWIPE" alignText="left">
+        <p className="mb-6">
+          Treat your handpieces the Rite Way and enjoy these benefits:
+        </p>
+
+        <ul
+          className="space-y-4 text-left"
+          style={{listStyleType: 'disc', paddingLeft: '1.5rem'}}
+        >
+          <li className="marker:text-ritewipe-primary">
+            <b>Cost Savings & Reduced Repairs</b>
+            <br />
+            By avoiding harsh chemicals that corrode delicate handpieces,
+            RiteWipe reduces repair frequency and costs by over 65%*.
+          </li>
+          <li className="marker:text-ritewipe-primary">
+            <b>Enhanced Safety</b>
+            <br />
+            Our wipes are up to 400 times safer than disinfectants*, and 40
+            times safer than soap* reducing unnecessary exposure to harsh
+            chemicals for patients and staff.
+          </li>
+          <li className="marker:text-ritewipe-primary">
+            <b>Regulatory Compliance</b>
+            <br />
+            RiteWipe is the ONLY regulatory compliant handpiece cleaning wipe in
+            the world.
+          </li>
+        </ul>
+
+        <p className="mt-6">
+          Elevate your practice with RiteWipe—the only solution for dental
+          practices who prioritize patient safety, cost efficiency, and doing
+          things Rite.
+        </p>
+      </TitleContentSection>
+
+      <Spacer height={60} />
 
       {/* THE MARVEL OF DENTAL HANDPIECES - TwoColumnSection */}
       <TwoColumnSection
@@ -122,41 +161,36 @@ export default function BlueDotTechnology() {
 
       <Spacer height={60} />
 
-      {/* WHY RITEWIPE? - TitleContentSection */}
-      <TitleContentSection title="WHY RITEWIPE?" alignText="left">
-        <p className="mb-6">
-          Treat your handpieces the Rite Way and enjoy these benefits:
+      {/* Our Story Section */}
+      <TitleContentSection title="OUR STORY">
+        <p>
+          RiteWipe emerged from over two decades of first-hand dental experience
+          and mounting frustration with disinfectant use on handpieces, which is
+          the leading cause of handpiece failures. Since most dental
+          practitioners remain unaware of this problem and its associated costs,
+          our team felt compelled to act. We developed a superior handpiece
+          cleaning wipe that not only meets but exceeds industry standards,
+          tackling corrosion to help practices save on repairs and maintain the
+          highest levels of cleanness. Driven by real-world challenges and a
+          commitment to educating dental professionals on caring for their
+          handpieces The Rite Way.
         </p>
+      </TitleContentSection>
 
-        <ul
-          className="space-y-4 text-left"
-          style={{listStyleType: 'disc', paddingLeft: '1.5rem'}}
-        >
-          <li className="marker:text-ritewipe-primary">
-            <b>Cost Savings & Reduced Repairs</b>
-            <br />
-            By avoiding harsh chemicals that corrode delicate handpieces,
-            RiteWipe reduces repair frequency and costs by over 65%*.
-          </li>
-          <li className="marker:text-ritewipe-primary">
-            <b>Enhanced Safety</b>
-            <br />
-            Our wipes are up to 400 times safer than disinfectants*, and 40
-            times safer than soap* reducing unnecessary exposure to harsh
-            chemicals for patients and staff.
-          </li>
-          <li className="marker:text-ritewipe-primary">
-            <b>Regulatory Compliance</b>
-            <br />
-            RiteWipe is the ONLY regulatory compliant handpiece cleaning wipe in
-            the world.
-          </li>
-        </ul>
+      <Spacer height={60} />
 
-        <p className="mt-6">
-          Elevate your practice with RiteWipe—the only solution for dental
-          practices who prioritize patient safety, cost efficiency, and doing
-          things Rite.
+      {/* Our Vision Section */}
+      <TitleContentSection title="OUR VISION">
+        <p>
+          At RiteWipe, our vision is to empower every dental practice with a
+          safe and reliable solution to the challenges of dental handpiece and
+          equipment cleaning. We strive to deliver products that maximize ROI of
+          your investments, reduce costs, and enhance safety and regulatory
+          compliance for your staff and patients. We strive for meticulously
+          crafted products meeting the highest quality standards in product
+          testing and manufacturing with zero tolerance for mediocrity. At the
+          heart of our mission, we prioritize the well-being of our customers,
+          our RiteWipe team and families, and our community above all else.
         </p>
       </TitleContentSection>
 

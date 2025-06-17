@@ -48,8 +48,7 @@ export function Footer({
 }: FooterProps) {
   // Default navigation links if none provided
   const defaultNavigation = [
-    {name: 'About', href: '/about'},
-    {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
+    {name: 'Why RiteWipe', href: '/why-ritewipe'},
     {name: 'Resources', href: '/resources'},
     {name: 'Distributors', href: '/distributors'},
     {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
