@@ -165,25 +165,30 @@ export default function ROICalculator() {
     };
   };
 
+  // Component for consistent RiteWipe text rendering
+  const RiteWipeText = ({className = 'text-sm'}: {className?: string}) => (
+    <span className="inline-block whitespace-nowrap">
+      <span className={`${className} text-ritewipe-secondary`}>Rite</span>
+      <span className={`${className} text-ritewipe-primary`}>Wipe</span>
+    </span>
+  );
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="py-4">
-            <img
-              src="https://ritewipe.com/wp-content/uploads/2018/03/RiteWipe-Logo-02.png"
-              alt="RiteWipe Logo"
-              className="h-16 w-auto mx-auto mb-4"
-            />
-            <h1 className="text-4xl text-center font-bold text-gray-900">
+      <div className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center">
+          <div className="inline">
+            <span className="text-3xl text-ritewipe-secondary">Rite</span>
+            <span className="text-3xl text-ritewipe-primary">Wipe</span>
+            <span className="ml-2 text-3xl text-ritewipe-secondary">
               ROI Calculator
-            </h1>
+            </span>
           </div>
         </div>
       </div>
 
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-4 py-8">
+      <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-4 pb-8">
         <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8">
           {/* Left Column - Settings (appears second on mobile) */}
           <div className="space-y-8 order-2 lg:order-1">
@@ -385,15 +390,7 @@ export default function ROICalculator() {
                       htmlFor="ritewipe-cost"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      <div className="inline">
-                        <span className="text-sm text-ritewipe-secondary">
-                          Rite
-                        </span>
-                        <span className="text-sm text-ritewipe-primary">
-                          Wipe
-                        </span>
-                      </div>{' '}
-                      Pouch Cost
+                      <RiteWipeText /> Pouch Cost
                     </label>
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
@@ -495,14 +492,7 @@ export default function ROICalculator() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center py-2">
-                    <div className="inline">
-                      <span className="text-sm text-ritewipe-secondary">
-                        Rite
-                      </span>
-                      <span className="text-sm text-ritewipe-primary">
-                        Wipe
-                      </span>
-                    </div>
+                    <RiteWipeText />
                     <span className="text-sm font-medium">
                       {formatCurrency(calculations.riteWipeAnnualCost)}
                     </span>
@@ -541,14 +531,7 @@ export default function ROICalculator() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center py-2">
-                    <div className="inline">
-                      <span className="text-sm text-ritewipe-secondary">
-                        Rite
-                      </span>
-                      <span className="text-sm text-ritewipe-primary">
-                        Wipe
-                      </span>
-                    </div>
+                    <RiteWipeText />
                     <span className="text-sm font-medium">
                       {formatCurrency(calculations.riteWipeRepairCost)}
                     </span>
@@ -609,6 +592,12 @@ export default function ROICalculator() {
                 </div>
               </div>
             </div>
+
+            <img
+              src="https://ritewipe.com/wp-content/uploads/2025/06/ritewipe-pouch-transparent-cropped.png"
+              alt="Pouch"
+              className="h-140"
+            />
           </div>
         </div>
       </div>
