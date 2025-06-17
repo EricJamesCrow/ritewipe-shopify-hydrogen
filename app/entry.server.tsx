@@ -48,6 +48,7 @@ export default async function handleRequest(
       'https://www.googleadservices.com',
       `https://${context.env.PUBLIC_STORE_DOMAIN}/`,
       'https://calendly.com/',
+      'https://player.vimeo.com',
     ],
     scriptSrc: [
       "'self'",
