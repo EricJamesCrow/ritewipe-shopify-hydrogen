@@ -170,11 +170,11 @@ export async function loader({context, request}: LoaderFunctionArgs) {
 export default function App() {
   const nonce = useNonce();
   const data = useLoaderData<typeof loader>();
-  const matches = useMatches();
 
   return (
     <html lang="en">
       <head>
+        <GoogleGTM id={data.googleGtmID} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Seo />
@@ -196,8 +196,17 @@ export default function App() {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        <GoogleGTM id={data.googleGtmID} metricsDomain={data.metricsDomain} />
+        {/* <GoogleGTM id={data.googleGtmID} /> */}
       </body>
+      {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${data.googleGtmID}`}
+          height="0"
+          width="0"
+          style={{display: 'none', visibility: 'hidden'}}
+        />
+      </noscript>
     </html>
   );
 }
