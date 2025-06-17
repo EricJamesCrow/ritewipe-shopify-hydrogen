@@ -365,7 +365,7 @@ function NewAddressForm() {
             disabled={stateForMethod('POST') !== 'idle'}
             formMethod="POST"
             type="submit"
-            className="flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+            className="flex items-center justify-center rounded-md border border-transparent bg-ritewipe-primary px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-ritewipe-secondary focus:outline-none focus:ring-2 focus:ring-ritewipe-secondary focus:ring-offset-2"
           >
             {stateForMethod('POST') !== 'idle' ? 'Creating' : 'Create'}
           </button>

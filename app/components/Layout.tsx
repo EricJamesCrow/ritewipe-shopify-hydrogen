@@ -39,7 +39,7 @@ export function Layout({
     {name: 'About', href: '/about'},
     {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
     {name: 'Resources', href: '/resources'},
-    {name: 'ROI Calculator', href: '/roi-calculator'},
+    {name: 'ROI Calculator', href: '/roi'},
     {name: 'Distributors', href: '/distributors'},
     {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
     {name: 'Contact', href: '/contact'},
