@@ -75,7 +75,7 @@ function AccountMenu() {
                 <select
                   id="selected-tab"
                   name="selected-tab"
-                  className="mt-1 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-pink-500 sm:text-sm sm:leading-6 focus:outline-none"
+                  className="mt-1 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-ritewipe-primary sm:text-sm sm:leading-6 focus:outline-none"
                   onChange={handleSelectChange}
                   value={currentTab}
                 >
@@ -95,7 +95,7 @@ function AccountMenu() {
                         to={tab.href}
                         className={({isActive}) =>
                           isActive
-                            ? 'border-pink-500 text-pink-600 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium'
+                            ? 'border-[#CBD5E1] text-ritewipe-primarywhitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium'
                             : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium'
                         }
                       >
@@ -119,7 +119,7 @@ function Logout() {
       &nbsp;
       <button
         type="submit"
-        className="inline-flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+        className="inline-flex items-center justify-center rounded-md border border-transparent bg-ritewipe-primary px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-ritewipe-secondary focus:outline-none focus:ring-2 focus:ring-ritewipe-secondary focus:ring-offset-2"
       >
         Sign out
       </button>
