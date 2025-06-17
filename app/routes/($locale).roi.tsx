@@ -198,7 +198,7 @@ export default function ROICalculator() {
               >
                 Office Information
               </h2>
-              <div className="bg-white rounded-lg shadow-sm p-6">
+              <div className="bg-white rounded-lg p-6 border-2 border-ritewipe-primary">
                 <div className="space-y-4">
                   <div>
                     <label
@@ -294,7 +294,7 @@ export default function ROICalculator() {
               >
                 Handpiece Information
               </h2>
-              <div className="bg-white rounded-lg shadow-sm p-6">
+              <div className="bg-white rounded-lg shadow-sm p-6 border-2 border-ritewipe-primary">
                 <div className="space-y-4">
                   <div>
                     <label
@@ -352,7 +352,7 @@ export default function ROICalculator() {
               >
                 Wipe Information
               </h2>
-              <div className="bg-white rounded-lg shadow-sm p-6">
+              <div className="bg-white rounded-lg shadow-sm p-6 border-2 border-ritewipe-primary">
                 <div className="space-y-4">
                   <div>
                     <label
@@ -385,7 +385,15 @@ export default function ROICalculator() {
                       htmlFor="ritewipe-cost"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      RiteWipe Pouch Cost
+                      <div className="inline">
+                        <span className="text-sm text-ritewipe-secondary">
+                          Rite
+                        </span>
+                        <span className="text-sm text-ritewipe-primary">
+                          Wipe
+                        </span>
+                      </div>{' '}
+                      Pouch Cost
                     </label>
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
@@ -420,7 +428,7 @@ export default function ROICalculator() {
               >
                 DSO Information
               </h2>
-              <div className="bg-white rounded-lg shadow-sm p-6">
+              <div className="bg-white rounded-lg shadow-sm p-6 border-2 border-ritewipe-primary">
                 <div className="space-y-4">
                   <div>
                     <label
@@ -475,7 +483,7 @@ export default function ROICalculator() {
             >
               Results Summary
             </h2>
-            <div className="bg-white rounded-lg shadow-sm p-6">
+            <div className="bg-white rounded-lg shadow-sm p-6 border-2 border-ritewipe-primary">
               {/* Annual Wipe Costs */}
               <div className="mb-6">
                 <h3 className="text-sm font-semibold text-gray-900 mb-1">
@@ -487,7 +495,14 @@ export default function ROICalculator() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-gray-700">RiteWipe</span>
+                    <div className="inline">
+                      <span className="text-sm text-ritewipe-secondary">
+                        Rite
+                      </span>
+                      <span className="text-sm text-ritewipe-primary">
+                        Wipe
+                      </span>
+                    </div>
                     <span className="text-sm font-medium">
                       {formatCurrency(calculations.riteWipeAnnualCost)}
                     </span>
@@ -526,7 +541,14 @@ export default function ROICalculator() {
 
                 <div className="space-y-2">
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-gray-700">RiteWipe</span>
+                    <div className="inline">
+                      <span className="text-sm text-ritewipe-secondary">
+                        Rite
+                      </span>
+                      <span className="text-sm text-ritewipe-primary">
+                        Wipe
+                      </span>
+                    </div>
                     <span className="text-sm font-medium">
                       {formatCurrency(calculations.riteWipeRepairCost)}
                     </span>
