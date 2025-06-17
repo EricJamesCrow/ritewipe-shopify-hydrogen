@@ -7,26 +7,34 @@ import TitleContentSection from '~/components/TitleContentSection';
 import OnlySafeSolution from '~/components/OnlySafeSolution';
 import Spacer from '~/components/Spacer';
 
-// export const meta: MetaFunction<typeof loader> = ({data}) => {
-//   if (!data?.sanityContent) {
-//     return undefined;
-//   }
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  // if (!data?.sanityContent) {
+  //   return undefined;
+  // }
 
-//   const preloadImages = [
-//     ...data.sanityContent.data.home.hero.media.map(
-//       (media: any) => media.asset.url,
-//     ),
-//   ].filter((url) => url && !url.endsWith('.mp4'));
+  // const preloadImages = [
+  //   ...data.sanityContent.data.home.hero.media.map(
+  //     (media: any) => media.asset.url,
+  //   ),
+  // ].filter((url) => url && !url.endsWith('.mp4'));
 
-//   const preloadLinks = preloadImages.map((url) => ({
-//     tagName: 'link',
-//     rel: 'preload',
-//     as: 'image',
-//     href: url,
-//   }));
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Mobile-Mockup-2-sleeved.webp',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Tablet-Mockup-2-sleeved.webp',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
+  ];
 
-//   return [...preloadLinks];
-// };
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
+  return [...preloadLinks];
+};
 
 export async function loader({
   context: {env, withCache, storefront},

@@ -5,7 +5,7 @@ export default function OnlySafeSolution() {
     <a href="/purchase-options">
       <img
         className="w-full max-w-lg mx-auto lg:mx-0"
-        src="https://ritewipe.com/wp-content/uploads/2024/08/RiteWipe-Handpiece-Images-3840_90.webp"
+        src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp"
         alt="RiteWipe handpiece cleaning wipes package, featuring the product branding 'Enhanced Cleaning with Blue Dot Technology.' The package displays 100 wipes, each measuring 5x7 inches, with one wipe partially pulled out of the pack."
       />
     </a>

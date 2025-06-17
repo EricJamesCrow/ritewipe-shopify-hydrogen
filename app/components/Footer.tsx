@@ -48,15 +48,18 @@ export function Footer({
 }: FooterProps) {
   // Default navigation links if none provided
   const defaultNavigation = [
-    { name: 'About', href: '/about' },
-    { name: 'Blue Dot Technology', href: '/blue-dot-technology' },
-    { name: 'Resources', href: '/resources' },
-    { name: 'Distributors', href: '/distributors' },
-    { name: 'Purchase Now', href: '/products/the-handpiece-wipe' },
-    { name: 'Contact', href: '/contact' },
+    {name: 'About', href: '/about'},
+    {name: 'Blue Dot Technology', href: '/blue-dot-technology'},
+    {name: 'Resources', href: '/resources'},
+    {name: 'Distributors', href: '/distributors'},
+    {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
+    {name: 'Contact', href: '/contact'},
   ];
 
-  const navLinks = footerNavigation && footerNavigation.length > 0 ? footerNavigation : defaultNavigation;
+  const navLinks =
+    footerNavigation && footerNavigation.length > 0
+      ? footerNavigation
+      : defaultNavigation;
 
   return (
     <footer aria-labelledby="footer-heading" className="w-full">
@@ -157,7 +160,7 @@ function FacebookIcon() {
       className="w-[30px] h-[30px] bg-cover bg-center"
       style={{
         backgroundImage:
-          "url('https://ritewipe.com/wp-content/uploads/2024/07/FB-Icon.png')",
+          "url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/FB-Icon.png')",
       }}
       aria-hidden="true"
     />
@@ -170,7 +173,7 @@ function InstagramIcon() {
       className="w-[30px] h-[30px] bg-cover bg-center"
       style={{
         backgroundImage:
-          "url('https://ritewipe.com/wp-content/uploads/2024/07/insta-icon.png')",
+          "url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/insta-icon.png')",
       }}
       aria-hidden="true"
     />
@@ -183,7 +186,7 @@ function LinkedInIcon() {
       className="w-[30px] h-[30px] bg-cover bg-center"
       style={{
         backgroundImage:
-          "url('https://ritewipe.com/wp-content/uploads/2024/07/linkedin-icon.png')",
+          "url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/linkedin-icon.png')",
       }}
       aria-hidden="true"
     />
@@ -196,7 +199,7 @@ function TwitterIcon() {
       className="w-[30px] h-[30px] bg-cover bg-center"
       style={{
         backgroundImage:
-          "url('https://ritewipe.com/wp-content/uploads/2024/07/twitter-icon.png')",
+          "url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/twitter-icon.png')",
       }}
       aria-hidden="true"
     />
