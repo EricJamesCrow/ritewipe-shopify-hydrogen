@@ -248,10 +248,12 @@ function ProductMain({
 
           {/* Product info */}
           <div className="sm:px-0 mt-6 lg:mt-0">
-            <h1 className="text-3xl font-helvetica font-bold tracking-tight text-gray-900">
+            <h1 className="text-3xl font-helvetica font-bold tracking-tight text-ritewipe-secondary">
               {title}
             </h1>
-            <span className="text-xl text-gray-500">{product.vendor}</span>
+            <span className="text-xl text-ritewipe-secondary">
+              {product.vendor}
+            </span>
             <div className="mt-3">
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
@@ -286,9 +288,18 @@ function ProductMain({
               <h3 className="sr-only">Description</h3>
 
               <div
-                className="space-y-6 text-base font-montserrat text-gray-700"
+                className="space-y-6 text-base font-montserrat text-ritewipe-secondary"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
+            </div>
+
+            {/* Free Shipping */}
+            <div className="mt-4">
+              <h3 className="sr-only">Free Shipping</h3>
+
+              <div className="space-y-6 text-base font-montserrat text-ritewipe-secondary">
+                <p>Free shipping on all orders!</p>
+              </div>
             </div>
 
             <Suspense
