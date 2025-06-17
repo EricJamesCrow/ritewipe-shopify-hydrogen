@@ -28,9 +28,10 @@ import type {
 } from '@shopify/hydrogen/storefront-api-types';
 import {getVariantUrl} from '~/lib/variants';
 import {classNames} from '~/lib/tailwind';
-import {Tab} from '@headlessui/react';
-import {StarIcon} from '@heroicons/react/20/solid';
 import {seoPayload} from '~/lib/seo.server';
+import {Disclosure, Tab} from '@headlessui/react';
+import {StarIcon} from '@heroicons/react/20/solid';
+import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
 // state management
 import useStore from '~/store/useStore';
@@ -227,6 +228,116 @@ function ProductMain({
   const {title, descriptionHtml, metafields} = product;
   const [reviews, setReviews] = useState([] as Review[]);
   const reviewsSummary = getReviewsSummary(reviews);
+  const productSpecifications = [
+    {
+      label: 'Use Case',
+      value: 'Pre-Sterilization Cleaning (Not for Disinfection)',
+    },
+    {label: 'Product Type', value: 'Dental Handpiece Cleaning Wipes'},
+    {label: 'Form', value: 'Pre-moistened wipe'},
+    {label: 'Size', value: '5" × 7" wipes'},
+    {label: 'Count', value: '100 wipes per pouch'},
+    {label: 'Wipe Material', value: 'Durable, low-lint, non-abrasive fabric'},
+    {
+      label: 'Formula',
+      value: 'Alcohol-free, chloride-free, pH-neutral surfactant',
+    },
+    {label: 'Technology', value: 'Blue Dot Technology™ for enhanced scrubbing'},
+    {label: 'Shelf Life', value: '3 Years'},
+    {
+      label: 'Dimensions',
+      value: '8 in x 6 in x 2 in (20.3 cm x 15.2 cm x 5.1 cm) — L × W × H',
+    },
+    {label: 'Weight', value: '0.8 lbs (0.36 kg)'},
+  ];
+  const productFeatures = {
+    details: [
+      {
+        name: 'Description',
+        content: `
+          <div>
+            RiteWipe is revolutionizing dental instrument care with a
+            first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
+            solution that addresses critical gaps in pre-sterilization
+            practices. Developed by a team with over 200 years of collective
+            dental industry experience, RiteWipe ensures compliance, safety,
+            and longevity for dental handpieces by removing 99.99% of blood
+            and bacterial contaminants without harsh chemicals, protecting
+            them from corrosion.
+          </div>
+          <br />
+          <div>
+            RiteWipe is revolutionizing dental instrument care with a
+            first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
+            solution that addresses critical gaps in pre-sterilization
+            practices. Developed by a team with over 200 years of collective
+            dental industry experience, RiteWipe ensures compliance, safety,
+            and longevity for dental handpieces by removing 99.99% of blood
+            and bacterial contaminants without harsh chemicals, protecting
+            them from corrosion.
+          </div>
+        `,
+        type: 'html',
+      },
+      {
+        name: 'Key Benefits',
+        content: productSpecifications,
+        type: 'specifications',
+      },
+      {
+        name: 'Why RiteWipe?',
+        content: (
+          <>
+            <div className="mb-4">
+              <p className="font-semibold text-base mb-3">
+                Treat your handpieces the Rite Way and enjoy these benefits:
+              </p>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h4 className="font-semibold text-sm mb-2">
+                  Cost Savings & Reduced Repairs
+                </h4>
+                <p className="text-sm text-gray-700">
+                  By avoiding harsh chemicals that corrode delicate handpieces,
+                  RiteWipe reduces repair frequency and costs by over 65%*.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-sm mb-2">Enhanced Safety</h4>
+                <p className="text-sm text-gray-700">
+                  Our wipes are up to 400 times safer than disinfectants*, and
+                  over 40 times safer than soap* reducing unnecessary exposure
+                  to harsh chemicals for patients and staff.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-sm mb-2">
+                  Regulatory Compliance
+                </h4>
+                <p className="text-sm text-gray-700">
+                  RiteWipe is the ONLY regulatory compliant handpiece cleaning
+                  wipe in the world.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-gray-200">
+              <p className="text-sm font-medium text-gray-900">
+                Elevate your practice with RiteWipe—the only solution for dental
+                practices who prioritize patient safety, cost efficiency, and
+                doing things Rite.
+              </p>
+            </div>
+          </>
+        ),
+        type: 'react',
+      },
+    ],
+  };
 
   // useEffect is a workaround so that reviews are updated when the product changes
   useEffect(() => {
@@ -248,10 +359,12 @@ function ProductMain({
 
           {/* Product info */}
           <div className="sm:px-0 mt-6 lg:mt-0">
-            <h1 className="text-3xl font-helvetica font-bold tracking-tight text-gray-900">
+            <h1 className="text-3xl font-helvetica font-bold tracking-tight text-ritewipe-secondary">
               {title}
             </h1>
-            <span className="text-xl text-gray-500">{product.vendor}</span>
+            <span className="text-xl text-ritewipe-secondary">
+              {product.vendor}
+            </span>
             <div className="mt-3">
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
@@ -286,9 +399,18 @@ function ProductMain({
               <h3 className="sr-only">Description</h3>
 
               <div
-                className="space-y-6 text-base font-montserrat text-gray-700"
+                className="space-y-6 text-base font-montserrat text-ritewipe-secondary"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
+            </div>
+
+            {/* Free Shipping */}
+            <div className="mt-4">
+              <h3 className="sr-only">Free Shipping</h3>
+
+              <div className="space-y-6 text-base font-montserrat text-ritewipe-secondary">
+                <p>Free shipping on all orders!</p>
+              </div>
             </div>
 
             <Suspense
@@ -314,6 +436,61 @@ function ProductMain({
               </Await>
             </Suspense>
           </div>
+
+          {/* Product Features */}
+          <section aria-labelledby="details-heading" className="mt-12">
+            <h2 id="details-heading" className="sr-only">
+              Additional details
+            </h2>
+
+            <div className="divide-y divide-gray-200 border-t border-gray-200">
+              {productFeatures.details.map((detail) => (
+                <Disclosure key={detail.name} as="div">
+                  <h3>
+                    <Disclosure.Button className="group relative flex w-full items-center justify-between py-6 text-left">
+                      <span className="text-xl font-medium text-gray-900 group-data-open:text-indigo-600">
+                        {detail.name}
+                      </span>
+                      <span className="ml-6 flex items-center">
+                        <PlusIcon
+                          aria-hidden="true"
+                          className="block size-6 text-gray-400 group-hover:text-gray-500 group-data-open:hidden"
+                        />
+                        <MinusIcon
+                          aria-hidden="true"
+                          className="hidden size-6 text-indigo-400 group-hover:text-indigo-500 group-data-open:block"
+                        />
+                      </span>
+                    </Disclosure.Button>
+                  </h3>
+                  <Disclosure.Panel className="pb-6">
+                    {detail.type === 'html' ? (
+                      <div
+                        dangerouslySetInnerHTML={{__html: detail.content}}
+                        className="px-6 space-y-4 text-sm text-gray-700"
+                      />
+                    ) : detail.type === 'react' ? (
+                      <div className="px-6">{detail.content}</div>
+                    ) : (
+                      <dl className="px-6 space-y-2">
+                        {detail.content.map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="grid grid-cols-2 gap-x-4 text-sm"
+                          >
+                            <dt className="font-medium text-gray-900">
+                              {spec.label}
+                            </dt>
+                            <dd className="text-gray-700">{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </Disclosure.Panel>
+                </Disclosure>
+              ))}
+            </div>
+          </section>
         </div>
         <div className="flex flex-col mt-16 gap-8">
           <Reviews
