@@ -435,61 +435,62 @@ function ProductMain({
                 )}
               </Await>
             </Suspense>
-
-            <section aria-labelledby="details-heading" className="mt-12">
-              <h2 id="details-heading" className="sr-only">
-                Additional details
-              </h2>
-
-              <div className="divide-y divide-gray-200 border-t border-gray-200">
-                {productFeatures.details.map((detail) => (
-                  <Disclosure key={detail.name} as="div">
-                    <h3>
-                      <Disclosure.Button className="group relative flex w-full items-center justify-between py-6 text-left">
-                        <span className="text-xl font-medium text-gray-900 group-data-open:text-indigo-600">
-                          {detail.name}
-                        </span>
-                        <span className="ml-6 flex items-center">
-                          <PlusIcon
-                            aria-hidden="true"
-                            className="block size-6 text-gray-400 group-hover:text-gray-500 group-data-open:hidden"
-                          />
-                          <MinusIcon
-                            aria-hidden="true"
-                            className="hidden size-6 text-indigo-400 group-hover:text-indigo-500 group-data-open:block"
-                          />
-                        </span>
-                      </Disclosure.Button>
-                    </h3>
-                    <Disclosure.Panel className="pb-6">
-                      {detail.type === 'html' ? (
-                        <div
-                          dangerouslySetInnerHTML={{__html: detail.content}}
-                          className="px-6 space-y-4 text-sm text-gray-700"
-                        />
-                      ) : detail.type === 'react' ? (
-                        <div className="px-6">{detail.content}</div>
-                      ) : (
-                        <dl className="px-6 space-y-2">
-                          {detail.content.map((spec) => (
-                            <div
-                              key={spec.label}
-                              className="grid grid-cols-2 gap-x-4 text-sm"
-                            >
-                              <dt className="font-medium text-gray-900">
-                                {spec.label}
-                              </dt>
-                              <dd className="text-gray-700">{spec.value}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      )}
-                    </Disclosure.Panel>
-                  </Disclosure>
-                ))}
-              </div>
-            </section>
           </div>
+
+          {/* Product Features */}
+          <section aria-labelledby="details-heading" className="mt-12">
+            <h2 id="details-heading" className="sr-only">
+              Additional details
+            </h2>
+
+            <div className="divide-y divide-gray-200 border-t border-gray-200">
+              {productFeatures.details.map((detail) => (
+                <Disclosure key={detail.name} as="div">
+                  <h3>
+                    <Disclosure.Button className="group relative flex w-full items-center justify-between py-6 text-left">
+                      <span className="text-xl font-medium text-gray-900 group-data-open:text-indigo-600">
+                        {detail.name}
+                      </span>
+                      <span className="ml-6 flex items-center">
+                        <PlusIcon
+                          aria-hidden="true"
+                          className="block size-6 text-gray-400 group-hover:text-gray-500 group-data-open:hidden"
+                        />
+                        <MinusIcon
+                          aria-hidden="true"
+                          className="hidden size-6 text-indigo-400 group-hover:text-indigo-500 group-data-open:block"
+                        />
+                      </span>
+                    </Disclosure.Button>
+                  </h3>
+                  <Disclosure.Panel className="pb-6">
+                    {detail.type === 'html' ? (
+                      <div
+                        dangerouslySetInnerHTML={{__html: detail.content}}
+                        className="px-6 space-y-4 text-sm text-gray-700"
+                      />
+                    ) : detail.type === 'react' ? (
+                      <div className="px-6">{detail.content}</div>
+                    ) : (
+                      <dl className="px-6 space-y-2">
+                        {detail.content.map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="grid grid-cols-2 gap-x-4 text-sm"
+                          >
+                            <dt className="font-medium text-gray-900">
+                              {spec.label}
+                            </dt>
+                            <dd className="text-gray-700">{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </Disclosure.Panel>
+                </Disclosure>
+              ))}
+            </div>
+          </section>
         </div>
         <div className="flex flex-col mt-16 gap-8">
           <Reviews
