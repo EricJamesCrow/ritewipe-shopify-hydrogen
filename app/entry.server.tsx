@@ -102,6 +102,22 @@ export default async function handleRequest(
       'https://cdn-static.okendo.io',
       'https://surveys.okendo.io',
     ],
+    imgSrc: [
+      "'self'",
+      'data:',
+      'https://cdn-static.okendo.io',
+      'https://surveys.okendo.io',
+      'https://d3hw6dc1ow8pp2.cloudfront.net',
+      'https://d3g5hqndtiniji.cloudfront.net',
+      'https://dov7r31oq5dkj.cloudfront.net',
+    ],
+    mediaSrc: [
+      "'self'",
+      'https://cdn-static.okendo.io',
+      'https://d3hw6dc1ow8pp2.cloudfront.net',
+      'https://d3g5hqndtiniji.cloudfront.net',
+      'https://dov7r31oq5dkj.cloudfront.net',
+    ],
     connectSrc: [
       "'self'",
       `https://${context.env.PUBLIC_STORE_DOMAIN}/`,

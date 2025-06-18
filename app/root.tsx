@@ -264,6 +264,10 @@ export function ErrorBoundary() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta
+          name="oke:subscriber_id"
+          content="dc46f674-27d2-4977-8543-68d7d2545af5"
+        />
         <Meta />
         <Links />
       </head>
