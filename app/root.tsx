@@ -162,7 +162,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
       okendoProviderData: getOkendoProviderData({
         context,
-        subscriberId: '<your-okendo-subscriber-id>',
+        subscriberId: 'dc46f674-27d2-4977-8543-68d7d2545af5',
       }),
     },
     {
@@ -187,21 +187,30 @@ export default function App() {
         <GoogleGTM id={data.googleGtmID} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="oke:subscriber_id"
+          content="dc46f674-27d2-4977-8543-68d7d2545af5"
+        />
         <Seo />
         <Meta />
         <Links />
       </head>
       <body suppressHydrationWarning>
-        <Analytics.Provider
-          cart={data.cart}
-          shop={data.shop}
-          consent={data.consent}
+        <OkendoProvider
+          nonce={nonce}
+          okendoProviderData={data.okendoProviderData}
         >
-          <Layout {...data}>
-            <Outlet />
-          </Layout>
-          <CustomAnalytics />
-        </Analytics.Provider>
+          <Analytics.Provider
+            cart={data.cart}
+            shop={data.shop}
+            consent={data.consent}
+          >
+            <Layout {...data}>
+              <Outlet />
+            </Layout>
+            <CustomAnalytics />
+          </Analytics.Provider>
+        </OkendoProvider>
         {/* {data.preview ? <VisualEditing /> : null} */}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
