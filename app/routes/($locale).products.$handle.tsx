@@ -308,8 +308,8 @@ function ProductMain({
               <div>
                 <h4 className="font-semibold text-sm mb-2">Enhanced Safety</h4>
                 <p className="text-sm text-gray-700">
-                  Our wipes are up to 400 times safer than disinfectants*, and
-                  over 40 times safer than soap* reducing unnecessary exposure
+                  Our wipes are over 100 times safer than disinfectants*, and
+                  over 50 times safer than soap* reducing unnecessary exposure
                   to harsh chemicals for patients and staff.
                 </p>
               </div>
