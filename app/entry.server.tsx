@@ -74,6 +74,11 @@ export default async function handleRequest(
       'https://www.googleadservices.com',
       'https://*.pinterest.com',
       'https://cdn.hextom.com/*',
+      'https://*.hubspot.com',
+      'https://js.hscollectedforms.net',
+      'https://js.hs-analytics.net',
+      'https://js.hubspot.com',
+      'https://js.hs-banner.com',
     ],
     styleSrc: [
       "'self'",
