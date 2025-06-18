@@ -31,6 +31,7 @@ import resetStyles from './styles/reset.css';
 import appStyles from './styles/app.css';
 import {Layout} from '~/components/Layout';
 import NotFound from '~/components/NotFound';
+import {ShopifyInbox} from '~/components/ShopifyInbox';
 import {CustomAnalytics} from '~/components/CustomAnalytics';
 
 // Analytics
@@ -175,6 +176,10 @@ export async function loader({context, request}: LoaderFunctionArgs) {
 export default function App() {
   const nonce = useNonce();
   const data = useLoaderData<typeof loader>();
+  const matches = useMatches();
+  const isStudioRoute = matches.some((match) =>
+    match.pathname.startsWith('/studio'),
+  );
 
   return (
     <html lang="en">
@@ -201,7 +206,22 @@ export default function App() {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        {/* <GoogleGTM id={data.googleGtmID} /> */}
+        {!isStudioRoute && (
+          <ShopifyInbox
+            button={{
+              color: '#0047BB',
+              style: 'icon',
+              horizontalPosition: 'button_right',
+              verticalPosition: 'lowest',
+              text: 'chat_with_us',
+              icon: 'chat_bubble',
+            }}
+            shop={{
+              domain: data.publicStoreDomain,
+              id: data.shopifyInboxShopId,
+            }}
+          />
+        )}
       </body>
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
