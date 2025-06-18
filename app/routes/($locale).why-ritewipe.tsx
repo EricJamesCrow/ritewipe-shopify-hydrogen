@@ -42,7 +42,7 @@ export default function BlueDotTechnology() {
           <li className="marker:text-ritewipe-primary">
             <b>Enhanced Safety</b>
             <br />
-            Our wipes are up to 400 times safer than disinfectants*, and 40
+            Our wipes are over 100 times safer than disinfectants*, and over 50
             times safer than soap* reducing unnecessary exposure to harsh
             chemicals for patients and staff.
           </li>
