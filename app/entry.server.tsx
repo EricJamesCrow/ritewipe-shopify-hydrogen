@@ -53,7 +53,6 @@ export default async function handleRequest(
     scriptSrc: [
       "'self'",
       'localhost:*',
-      "'sha256-F9MH3mjypcG5VPe73+xVADXxYG5extO+Fe66skxJ6vI='", // Add the hash value here
       'https://cdn.shopify.com',
       'https://js.hcaptcha.com',
       'https://config.gorgias.chat/gorgias-chat-bundle.js',
