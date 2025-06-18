@@ -470,7 +470,7 @@ export default function ROICalculator() {
           </div>
 
           {/* Right Column - Results (appears first on mobile) */}
-          <div className="lg:sticky lg:top-8 h-fit order-1 lg:order-2">
+          <div className="lg:sticky lg:top-8 h-fit order-2">
             <h2
               className="text-lg font-light text-gray-900 mb-3"
               style={{
