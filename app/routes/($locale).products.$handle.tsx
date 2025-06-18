@@ -608,7 +608,7 @@ function ProductImageGallery({
       <Tab.Group as="div" className="flex flex-col-reverse">
         {/* Image selector */}
         <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
-          <Tab.List className={'grid grid-cols-4 gap-6'}>
+          <Tab.List className="grid grid-cols-4 gap-6">
             {images.map((image, index) => (
               <SmallProductImage key={image?.id} image={image} />
             ))}
