@@ -537,19 +537,41 @@ function ProductPrice({
 }: {
   selectedVariant: ProductFragment['selectedVariant'];
 }) {
+  // Calculate discount percentage
+  const calculateDiscountPercentage = () => {
+    if (!selectedVariant?.compareAtPrice || !selectedVariant?.price) {
+      return 0;
+    }
+    const comparePrice = parseFloat(selectedVariant.compareAtPrice.amount);
+    const currentPrice = parseFloat(selectedVariant.price.amount);
+    const discount = ((comparePrice - currentPrice) / comparePrice) * 100;
+    return Math.round(discount);
+  };
+
+  const discountPercentage = calculateDiscountPercentage();
+
   return (
-    <div className="text-3xl tracking-tight text-gray-900">
+    <div className="flex items-baseline gap-2">
       {selectedVariant?.compareAtPrice ? (
         <>
-          <div className="flex gap-2 text-red-600">
-            {selectedVariant ? <Money data={selectedVariant.price} /> : null}
-            <s className="text-gray-900 opacity-50">
-              <Money data={selectedVariant.compareAtPrice} />
-            </s>
-          </div>
+          <Money
+            data={selectedVariant.price}
+            className="text-3xl font-bold text-gray-900"
+          />
+          <s className="text-lg text-gray-500">
+            <Money data={selectedVariant.compareAtPrice} />
+          </s>
+          {discountPercentage > 0 && (
+            <span className="text-lg text-green-600">
+              Save {discountPercentage}%
+            </span>
+          )}
         </>
       ) : (
-        selectedVariant?.price && <Money data={selectedVariant?.price} />
+        <Money
+          data={selectedVariant?.price}
+          className="text-3xl font-bold text-gray-900"
+        />
       )}
     </div>
   );
