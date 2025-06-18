@@ -24,10 +24,10 @@ const dealers = [
     url: 'https://www.pattersondental.com/Supplies/ItemDetail/071502152',
   },
   {
-    name: 'Dental City',
+    name: 'Benco Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/09/Dental-City-Logo.png',
-    url: 'https://www.dentalcity.com/product/22322/ritewipe-handpiece-cleaning-wipes',
+      'https://ritewipe.com/wp-content/uploads/2024/09/Benco-Dental-Logo.webp',
+    url: 'https://shop.benco.com/Product/6663-345/ritewipe-the-handpiece-wipe-with-blue-dot-technolo',
   },
   {
     name: 'Henry Schein',
@@ -35,10 +35,9 @@ const dealers = [
     url: 'https://www.henryschein.com/us-en/dental/p/handpieces/cleaners-lubricants/ritewipe-the-handpiece-wipe/1475173',
   },
   {
-    name: 'Benco Dental',
-    image:
-      'https://ritewipe.com/wp-content/uploads/2024/09/Benco-Dental-Logo.webp',
-    url: 'https://shop.benco.com/Product/6663-345/ritewipe-the-handpiece-wipe-with-blue-dot-technolo',
+    name: 'Atlanta Dental',
+    image: 'https://ritewipe.com/wp-content/uploads/2024/11/atlanta-dental.svg',
+    url: 'https://atlantadental.com/dental-supplies/product/5505121100',
   },
   {
     name: 'Burkhart Dental',
@@ -53,21 +52,21 @@ const dealers = [
     url: 'https://midwestdental.com/rite-wipe-handpiece-cleaning-wipe-pouch',
   },
   {
-    name: 'Atlanta Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2024/11/atlanta-dental.svg',
-    url: 'https://atlantadental.com/dental-supplies/product/5505121100',
-  },
-  {
-    name: 'Optimus Dental',
-    image:
-      'https://ritewipe.com/wp-content/uploads/2024/11/optimus-dental.webp',
-    url: 'https://optimusdentalsupply.com/handpieces/ritewipe-handpiece-wipes-pre-sterilization-removes-99-99-of-blood-and-bacteria-5x7-100-pk/',
+    name: 'Darby Dental',
+    image: 'https://ritewipe.com/wp-content/uploads/2025/06/Darby.svg',
+    url: 'https://www.darbydental.com/categories/Cleaning-and-Care/Wipes/RiteWipe-Handpiece-Wipes/5258503',
   },
   {
     name: 'DHP Supply',
     image:
       'https://ritewipe.com/wp-content/uploads/2024/12/DHP-Logo-Phone-Web_-Blue-@-Bottom.png',
     url: 'https://www.dhpsupply.com/item/280-121100/RiteWipe-Handpiece-Cleaning/',
+  },
+  {
+    name: 'Dental City',
+    image:
+      'https://ritewipe.com/wp-content/uploads/2024/09/Dental-City-Logo.png',
+    url: 'https://www.dentalcity.com/product/22322/ritewipe-handpiece-cleaning-wipes',
   },
   {
     name: 'DC Dental',
@@ -87,9 +86,9 @@ const dealers = [
     url: 'https://www.safcodental.com/catalog/handpieces/handpiece-lubricants/ritewipe-handpiece-wipe',
   },
   {
-    name: 'Nashville Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/02/ndi-logo.png',
-    url: 'https://shop.nashvilledental.com/default.aspx?page=item%20detail&itemcode=5887-121100',
+    name: 'Crazy Dental Prices',
+    image: 'https://ritewipe.com/wp-content/uploads/2025/02/CDPlogo-1.png',
+    url: 'https://www.crazydentalprices.com/RiteWipe-Handpiece-Wipe-121100_2',
   },
   {
     name: 'PureLife',
@@ -97,14 +96,15 @@ const dealers = [
     url: 'https://www.purelifedental.com/product/ritewipe-llc/ritewipe-handpiece-wipes.html',
   },
   {
-    name: 'Crazy Dental Prices',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/02/CDPlogo-1.png',
-    url: 'https://www.crazydentalprices.com/RiteWipe-Handpiece-Wipe-121100_2',
+    name: 'Nashville Dental',
+    image: 'https://ritewipe.com/wp-content/uploads/2025/02/ndi-logo.png',
+    url: 'https://shop.nashvilledental.com/default.aspx?page=item%20detail&itemcode=5887-121100',
   },
   {
-    name: 'Darby Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/06/Darby.svg',
-    url: 'https://www.darbydental.com/categories/Cleaning-and-Care/Wipes/RiteWipe-Handpiece-Wipes/5258503',
+    name: 'Optimus Dental',
+    image:
+      'https://ritewipe.com/wp-content/uploads/2024/11/optimus-dental.webp',
+    url: 'https://optimusdentalsupply.com/handpieces/ritewipe-handpiece-wipes-pre-sterilization-removes-99-99-of-blood-and-bacteria-5x7-100-pk/',
   },
 ];
 
