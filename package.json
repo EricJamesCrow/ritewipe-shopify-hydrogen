@@ -16,6 +16,7 @@
     "@graphql-codegen/cli": "^5.0.2",
     "@headlessui/react": "^1.7.19",
     "@heroicons/react": "^2.1.1",
+    "@okendo/shopify-hydrogen": "^2.5.0",
     "@portabletext/react": "^3.1.0",
     "@radix-ui/react-checkbox": "^1.0.4",
     "@radix-ui/react-scroll-area": "^1.0.5",

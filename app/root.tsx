@@ -6,6 +6,7 @@ import {
   getShopAnalytics,
   Script,
 } from '@shopify/hydrogen';
+import {OkendoProvider, getOkendoProviderData} from '@okendo/shopify-hydrogen';
 import {
   defer,
   type SerializeFrom,
@@ -158,6 +159,10 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       metricsDomain: env.PUBLIC_METRICS_DOMAIN,
       mobileLogo: env.PUBLIC_MOBILE_LOGO_URL,
       desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
+      okendoProviderData: getOkendoProviderData({
+        context,
+        subscriberId: '<your-okendo-subscriber-id>',
+      }),
     },
     {
       headers: {
