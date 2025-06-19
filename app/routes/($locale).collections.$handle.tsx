@@ -1,4 +1,5 @@
 import {json, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {OKENDO_PRODUCT_STAR_RATING_FRAGMENT} from '~/lib/fragments';
 import {
   useLoaderData,
   Link,
@@ -69,7 +70,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const sortParam = url.searchParams.get('sort_by');
 
-  if(sortParam) {
+  if (sortParam) {
     const {sortKey, sortReverse} = sortKeyMap[sortParam.toLowerCase()];
 
     var {collection} = await storefront.query(COLLECTION_QUERY, {
@@ -90,7 +91,6 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
       },
     });
   }
-
 
   if (!collection) {
     throw new Response(`Collection ${handle} not found`, {
@@ -322,7 +322,11 @@ function ProductCardItem({
       </div>
       <div className="flex flex-1 flex-col space-y-2 p-4">
         <h3 className="text-sm font-helvetica font-semibold text-gray-900">
-          <Link to={variantUrl} prefetch="intent" className="group-hover:underline">
+          <Link
+            to={variantUrl}
+            prefetch="intent"
+            className="group-hover:underline"
+          >
             <span aria-hidden="true" className="absolute inset-0" />
             {product.title}
           </Link>
@@ -438,6 +442,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
         ...MoneyProductItem
       }
     }
+    ...OkendoStarRatingSnippet
     options(first: 10) {
       name
       values

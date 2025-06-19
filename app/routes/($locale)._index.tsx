@@ -6,6 +6,7 @@ import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
 import OnlySafeSolution from '~/components/OnlySafeSolution';
 import Spacer from '~/components/Spacer';
+import {OKENDO_PRODUCT_STAR_RATING_FRAGMENT} from '~/lib/fragments';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // if (!data?.sanityContent) {

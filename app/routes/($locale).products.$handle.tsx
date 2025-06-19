@@ -1,4 +1,5 @@
 import {defer, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {OkendoStarRating} from '@okendo/shopify-hydrogen';
 import {
   Link,
   Await,
@@ -393,6 +394,12 @@ function ProductMain({
                 </p>
               </div>
             </div>
+            {/* Okendo Star Rating */}
+            {/* <OkendoStarRating
+              className="mb-2"
+              productId={product.id}
+              okendoStarRatingSnippet={product.okendoStarRatingSnippet}
+            /> */}
 
             {/* Description and details */}
             <div className="mt-4">
@@ -1249,6 +1256,39 @@ const VARIANTS_QUERY = `#graphql
   ) @inContext(country: $country, language: $language) {
     product(handle: $handle) {
       ...ProductVariants
+    }
+  }
+` as const;
+
+const RECOMMENDED_PRODUCTS_QUERY = `#graphql
+  ${OKENDO_PRODUCT_STAR_RATING_FRAGMENT}
+  fragment RecommendedProduct on Product {
+    id
+    title
+    handle
+    priceRange {
+      minVariantPrice {
+        amount
+        currencyCode
+      }
+    }
+    images(first: 1) {
+      nodes {
+        id
+        url
+        altText
+        width
+        height
+      }
+    }
+    ...OkendoStarRatingSnippet
+  }
+  query RecommendedProducts ($country: CountryCode, $language: LanguageCode)
+    @inContext(country: $country, language: $language) {
+    products(first: 4, sortKey: UPDATED_AT, reverse: true) {
+      nodes {
+        ...RecommendedProduct
+      }
     }
   }
 ` as const;
