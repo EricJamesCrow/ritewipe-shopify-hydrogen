@@ -658,12 +658,14 @@ function ProductImageGallery({
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
                 ) : item.__typename === 'Video' ? (
-                  <Video
-                    data={item}
-                    previewImageOptions={{width: 800, height: 800}}
-                    sourceProps={{type: 'video/mp4'}}
-                    className="w-full h-auto"
-                  />
+                  <div className="aspect-[1/1] w-full">
+                    <Video
+                      data={item}
+                      previewImageOptions={{width: 800, height: 800}}
+                      sourceProps={{type: 'video/mp4'}}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                 ) : null}
               </div>
             </Tab.Panel>
