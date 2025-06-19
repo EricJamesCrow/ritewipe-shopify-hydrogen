@@ -35,52 +35,11 @@ function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(' ');
 }
 
-const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP'];
 const navigation = {
   categories: [
     {
-      name: 'Products',
-      featured: [
-        {
-          name: 'The Handpiece Wipe',
-          href: '/products/the-handpiece-wipe',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Pouch-Open-Blue-1.jpg',
-          imageAlt: 'RiteWipe Handpiece Wipe Product',
-        },
-        {
-          name: 'Blue Dot Technology',
-          href: '/blue-dot-technology',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
-          imageAlt: 'Blue Dot Technology Feature',
-        },
-        {
-          name: 'Why RiteWipe',
-          href: '/why-ritewipe',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Wipe-Blue.webp',
-          imageAlt: 'Why Choose RiteWipe',
-        },
-        {
-          name: 'Purchase Now',
-          href: '/products/the-handpiece-wipe',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840.webp',
-          imageAlt: 'Purchase RiteWipe Products',
-        },
-      ],
-    },
-    {
       name: 'Resources',
       featured: [
-        {
-          name: 'About',
-          href: '/about',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp',
-          imageAlt: 'About RiteWipe',
-        },
         {
           name: 'Resources',
           href: '/resources',
@@ -89,26 +48,63 @@ const navigation = {
           imageAlt: 'RiteWipe Resources',
         },
         {
+          name: 'News',
+          href: '/blog',
+          imageSrc:
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
+          imageAlt: 'RiteWipe News',
+        },
+        {
+          name: 'Quality Assurance',
+          href: '/quality-assurance',
+          imageSrc:
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
+          imageAlt: 'RiteWipe Quality Assurance',
+        },
+        {
+          name: 'FAQ',
+          href: '/faq',
+          imageSrc:
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
+          imageAlt: 'RiteWipe FAQ',
+        },
+      ],
+    },
+    {
+      name: 'Product',
+      featured: [
+        {
+          name: 'Purchase Now',
+          href: '/products/the-handpiece-wipe',
+          imageSrc:
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Pouch-Open-Blue-1.jpg',
+          imageAlt: '',
+        },
+        {
           name: 'Distributors',
           href: '/distributors',
           imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Mobile-Mockup-2-sleeved.webp',
-          imageAlt: 'Find RiteWipe Distributors',
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
+          imageAlt: '',
         },
         {
-          name: 'Contact',
-          href: '/contact',
+          name: 'Request a Sample',
+          href: '/sample',
           imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
-          imageAlt: 'Contact RiteWipe',
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Wipe-Blue.webp',
+          imageAlt: '',
+        },
+        {
+          name: 'Promotion Redemption',
+          href: '/promotion-redemption',
+          imageSrc:
+            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840.webp',
+          imageAlt: '',
         },
       ],
     },
   ],
-  pages: [
-    {name: 'Why RiteWipe', href: '/why-ritewipe'},
-    {name: 'Distributors', href: '/distributors'},
-  ],
+  pages: [{name: 'Why RiteWipe', href: '/why-ritewipe'}],
 };
 
 export default function Header({
