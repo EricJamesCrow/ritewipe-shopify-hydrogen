@@ -269,11 +269,6 @@ function ProductMain({
         type: 'html',
       },
       {
-        name: 'Key Benefits',
-        content: productSpecifications,
-        type: 'specifications',
-      },
-      {
         name: 'Why RiteWipe?',
         content: (
           <>
@@ -324,6 +319,11 @@ function ProductMain({
           </>
         ),
         type: 'react',
+      },
+      {
+        name: 'Key Benefits',
+        content: productSpecifications,
+        type: 'specifications',
       },
     ],
   };
