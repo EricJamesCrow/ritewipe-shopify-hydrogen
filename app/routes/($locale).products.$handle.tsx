@@ -236,9 +236,15 @@ function ProductMain({
     },
     {
       label: 'Formula',
-      value: 'Alcohol-free, chloride-free, pH-neutral',
+      value:
+        '100% free from chlorides, alcohols and hydrogen peroxide; pH-neutral',
     },
     {label: 'Technology', value: 'Blue Dot Technology™ for enhanced scrubbing'},
+    {
+      label: 'Savings',
+      value: 'Proven to reduce repair costs by over 65% annually',
+    },
+    {label: 'Safety', value: 'No harsh chemicals or stronge odors'},
     {label: 'Shelf Life', value: '3 Years'},
   ];
   const productFeatures = {
