@@ -398,7 +398,7 @@ function ProductMain({
               <h3 className="sr-only">Free Shipping</h3>
 
               <div className="space-y-6 text-base font-montserrat text-ritewipe-secondary">
-                <p>Free shipping on all orders!</p>
+                <p>Free shipping on all orders of 3 or more!</p>
               </div>
             </div>
 
