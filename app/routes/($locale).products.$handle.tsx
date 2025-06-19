@@ -21,7 +21,6 @@ import {
   Analytics,
   type VariantOption,
 } from '@shopify/hydrogen';
-import {Video} from '@shopify/hydrogen';
 import {ShopPayButton} from '@shopify/hydrogen-react';
 import type {
   CartLineInput,
@@ -230,26 +229,19 @@ function ProductMain({
   const [reviews, setReviews] = useState([] as Review[]);
   const reviewsSummary = getReviewsSummary(reviews);
   const productSpecifications = [
-    {
-      label: 'Use Case',
-      value: 'Pre-Sterilization Cleaning (Not for Disinfection)',
-    },
-    {label: 'Product Type', value: 'Dental Handpiece Cleaning Wipes'},
-    {label: 'Form', value: 'Pre-moistened wipe'},
+    {label: 'Form', value: 'Ready to use pre-moistened wipe'},
     {label: 'Size', value: '5" × 7" wipes'},
     {label: 'Count', value: '100 wipes per pouch'},
-    {label: 'Wipe Material', value: 'Durable, low-lint, non-abrasive fabric'},
+    {
+      label: 'Wipe Material',
+      value: 'Durable, low-linting, non-abrasive fabric',
+    },
     {
       label: 'Formula',
-      value: 'Alcohol-free, chloride-free, pH-neutral surfactant',
+      value: 'Alcohol-free, chloride-free, pH-neutral',
     },
     {label: 'Technology', value: 'Blue Dot Technology™ for enhanced scrubbing'},
     {label: 'Shelf Life', value: '3 Years'},
-    {
-      label: 'Dimensions',
-      value: '8 in x 6 in x 2 in (20.3 cm x 15.2 cm x 5.1 cm) — L × W × H',
-    },
-    {label: 'Weight', value: '0.8 lbs (0.36 kg)'},
   ];
   const productFeatures = {
     details: [
@@ -587,92 +579,48 @@ function ProductImageGallery({
   selectedVariant: ProductFragment['selectedVariant'];
   publicUrl: string;
 }) {
-  const media = product.media?.edges.map((edge) => edge.node) || [];
+  const images: ProductVariantFragment['image'][] =
+    selectedVariant?.image &&
+    selectedVariant.selectedOptions[0].name === 'Color'
+      ? [selectedVariant.image]
+      : product.images.edges.map((edge) => {
+          return {
+            __typename: 'Image',
+            id: edge.node.id,
+            altText: edge.node.altText,
+            url: edge.node.url,
+            height: edge.node.height,
+            width: edge.node.width,
+          };
+        });
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
 
   return (
-    <Tab.Group as="div" className="flex flex-col-reverse">
-      {/* Media selector (thumbnails) */}
-      <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
-        <Tab.List className="grid grid-cols-4 gap-6">
-          {media.map((item, index) => (
-            <Tab
-              key={item.id}
-              className="relative flex h-16 sm:h-24 items-center justify-center bg-white hover:bg-gray-50 focus:outline-none"
-            >
-              {({selected}) => (
-                <>
-                  <span className="absolute inset-0 overflow-hidden">
-                    {item.__typename === 'MediaImage' ? (
-                      <img
-                        src={item.image.url}
-                        alt={item.image.altText || 'Product Image'}
-                        className="h-full w-full object-cover object-center"
-                        width={130}
-                        height={96}
-                      />
-                    ) : item.__typename === 'Video' ? (
-                      <img
-                        src={item.previewImage?.url}
-                        alt="Video Preview"
-                        className="h-full w-full object-cover object-center"
-                        width={130}
-                        height={96}
-                      />
-                    ) : null}
-                  </span>
-                  <span
-                    className={classNames(
-                      selected ? 'ring-blue-500' : 'ring-transparent',
-                      'pointer-events-none absolute inset-0 ring-2 ring-offset-2',
-                    )}
-                    aria-hidden="true"
-                  />
-                </>
-              )}
-            </Tab>
-          ))}
-        </Tab.List>
-      </div>
-
-      {/* Media viewer (main display) */}
-      <Tab.Panels>
-        <MotionWrapper>
-          {media.map((item) => (
-            <Tab.Panel key={item.id}>
-              <div className="relative">
-                {isNew && (
-                  <div className="absolute top-0 right-0 m-2 sm:m-4">
-                    <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs sm:text-base font-medium text-blue-700 shadow-md">
-                      New
-                    </span>
-                  </div>
-                )}
-
-                {item.__typename === 'MediaImage' ? (
-                  <Image
-                    data={item.image}
-                    loading="eager"
-                    aspectRatio="1/1"
-                    className="h-full w-full object-contain object-center"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
-                ) : item.__typename === 'Video' ? (
-                  <div className="aspect-[1/1] w-full">
-                    <Video
-                      data={item}
-                      previewImageOptions={{width: 800, height: 800}}
-                      sourceProps={{type: 'video/mp4'}}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                ) : null}
-              </div>
-            </Tab.Panel>
-          ))}
-        </MotionWrapper>
-      </Tab.Panels>
-    </Tab.Group>
+    <>
+      {/* Image gallery */}
+      <Tab.Group as="div" className="flex flex-col-reverse">
+        {/* Image selector */}
+        <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
+          <Tab.List className="grid grid-cols-4 gap-6">
+            {images.map((image, index) => (
+              <SmallProductImage key={image?.id} image={image} />
+            ))}
+          </Tab.List>
+        </div>
+        <Tab.Panels>
+          <MotionWrapper>
+            {images.map((image) => (
+              <ProductImage
+                key={image?.id}
+                image={image}
+                isNew={isNew}
+                product={product}
+              />
+            ))}
+          </MotionWrapper>
+        </Tab.Panels>
+      </Tab.Group>
+    </>
   );
 }
 
@@ -1189,49 +1137,49 @@ const PRODUCT_FRAGMENT = `#graphql
     metafields(identifiers: [
       {namespace: "custom", key: "reviews"},
       {namespace: "custom", key: "complete_the_look"}
-    ]) {
-      id
-      key
-      namespace
-      value
-      reference {
-        ... on Product {
-          id
-          title
-          vendor
-          handle
-          createdAt
-          descriptionHtml
-          description
-          options {
-            name
-            values
-          }
-          images(first: 1) {
-            edges {
-              node {
-                id
-                altText
-                url
-                height
-                width
+      ]) {
+        id
+        key
+        namespace
+        value
+        reference {
+          ... on Product {
+            id
+            title
+            vendor
+            handle
+            createdAt
+            descriptionHtml
+            description
+            options {
+              name
+              values
+            }
+            images(first: 1) {
+              edges {
+                node {
+                  id
+                  altText
+                  url
+                  height
+                  width
+                }
               }
             }
-          }
-          selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
-            ...ProductVariant
-          }
-          variants(first: 250) {
-            nodes {
+            selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
               ...ProductVariant
             }
-          }
-          seo {
-            description
-            title
+            variants(first: 250) {
+              nodes {
+                ...ProductVariant
+              }
+            }
+            seo {
+              description
+              title
+            }
           }
         }
-      }
     }
     images(first: 4) {
       edges {
@@ -1241,34 +1189,6 @@ const PRODUCT_FRAGMENT = `#graphql
           url
           height
           width
-        }
-      }
-    }
-    media(first: 10) {
-      edges {
-        node {
-          __typename
-          ... on MediaImage {
-            id
-            image {
-              id
-              url
-              altText
-              width
-              height
-            }
-          }
-          ... on Video {
-            id
-            mediaContentType
-            sources {
-              mimeType
-              url
-            }
-            previewImage {
-              url
-            }
-          }
         }
       }
     }
