@@ -258,7 +258,7 @@ function ProductMain({
             solution that addresses critical gaps in pre-sterilization
             practices. Developed by a team with over 200 years of collective
             dental industry experience, RiteWipe ensures compliance, safety,
-            and longevity for dental handpieces by removing 99.99% of blood
+            and longevity for dental handpieces by removing over 99.99% of blood
             and bacterial contaminants without harsh chemicals, protecting
             them from corrosion.
           </div>
