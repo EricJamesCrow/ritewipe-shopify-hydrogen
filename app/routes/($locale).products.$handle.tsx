@@ -770,7 +770,7 @@ function ProductForm({
       </AddToCartButton>
 
       {/* Shop Pay Button */}
-      {selectedVariant && selectedVariant.availableForSale && (
+      {/* {selectedVariant && selectedVariant.availableForSale && (
         <div className="h-[42px]">
           <ShopPayButton
             className="mt-2 rounded-md"
@@ -779,7 +779,7 @@ function ProductForm({
             storeDomain="https://shopify.ritewipe.com/"
           />
         </div>
-      )}
+      )} */}
     </div>
   );
 }
