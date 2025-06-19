@@ -230,8 +230,6 @@ function ProductMain({
   const reviewsSummary = getReviewsSummary(reviews);
   const productSpecifications = [
     {label: 'Form', value: 'Ready to use pre-moistened wipe'},
-    {label: 'Size', value: '5" × 7" wipes'},
-    {label: 'Count', value: '100 wipes per pouch'},
     {
       label: 'Wipe Material',
       value: 'Durable, low-linting, non-abrasive fabric',
