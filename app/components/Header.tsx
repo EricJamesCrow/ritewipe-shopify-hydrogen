@@ -1,15 +1,13 @@
 import {NavLink, Await} from '@remix-run/react';
-import {Fragment, Suspense, useState} from 'react';
-import {Dialog, Popover, Tab, Transition} from '@headlessui/react';
+import {Fragment, Suspense} from 'react';
+import {Dialog, Popover, Transition} from '@headlessui/react';
 import {
   Bars3Icon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
   XMarkIcon,
   UserIcon,
-  QuestionMarkCircleIcon,
 } from '@heroicons/react/24/outline';
-import {ChevronDownIcon} from '@heroicons/react/20/solid';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {THeader} from '~/lib/header';
 
@@ -24,6 +22,8 @@ import {
   PredictiveSearchResults,
 } from '~/components/Search';
 
+// Logo data will be provided via props from environment variables
+
 type LayoutProps = {
   cart: Promise<CartApiQueryFragment | null>;
   children?: React.ReactNode;
@@ -31,81 +31,9 @@ type LayoutProps = {
   isLoggedIn: Promise<boolean>;
 };
 
-function classNames(...classes: string[]) {
+function classNames(...classes: string[]): string {
   return classes.filter(Boolean).join(' ');
 }
-
-const navigation = {
-  categories: [
-    {
-      name: 'Resources',
-      featured: [
-        {
-          name: 'Resources',
-          href: '/resources',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
-          imageAlt: 'RiteWipe Resources',
-        },
-        {
-          name: 'News',
-          href: '/blog',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
-          imageAlt: 'RiteWipe News',
-        },
-        {
-          name: 'Quality Assurance',
-          href: '/quality-assurance',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
-          imageAlt: 'RiteWipe Quality Assurance',
-        },
-        {
-          name: 'FAQ',
-          href: '/faq',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
-          imageAlt: 'RiteWipe FAQ',
-        },
-      ],
-    },
-    {
-      name: 'Product',
-      featured: [
-        {
-          name: 'Purchase Now',
-          href: '/products/the-handpiece-wipe',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Pouch-Open-Blue-1.jpg',
-          imageAlt: '',
-        },
-        {
-          name: 'Distributors',
-          href: '/distributors',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
-          imageAlt: '',
-        },
-        {
-          name: 'Request a Sample',
-          href: '/sample',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Wipe-Blue.webp',
-          imageAlt: '',
-        },
-        {
-          name: 'Promotion Redemption',
-          href: '/promotion-redemption',
-          imageSrc:
-            'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840.webp',
-          imageAlt: '',
-        },
-      ],
-    },
-  ],
-  pages: [{name: 'Why RiteWipe', href: '/why-ritewipe'}],
-};
 
 export default function Header({
   cart,
@@ -148,216 +76,146 @@ export default function Header({
       <SearchAside open={searchOpen} setOpen={setSearchOpen} />
       <CartAside open={cartOpen} setOpen={setCartOpen} cart={cart} />
 
-      <header className="relative">
-        <nav aria-label="Top">
-          {/* Main navigation */}
-          <div className="bg-white">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="border-b border-gray-200">
-                <div className="flex h-16 items-center justify-between">
-                  {/* Logo (lg+) */}
-                  <div className="hidden lg:flex lg:flex-1 lg:items-center">
-                    <NavLink prefetch="intent" to="/">
-                      <span className="sr-only">{brandName || 'RiteWipe'}</span>
-                      <img
-                        alt=""
-                        src={
-                          desktopLogo ||
-                          'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
-                        }
-                        className="h-8 w-auto"
-                      />
-                    </NavLink>
-                  </div>
-
-                  <div className="hidden h-full lg:flex">
-                    {/* Flyout menus */}
-                    <Popover.Group className="inset-x-0 bottom-0 px-4">
-                      <div className="flex h-full justify-center space-x-8">
-                        {navigation.pages.map((page) => (
-                          <NavLink
-                            key={page.name}
-                            prefetch="intent"
-                            to={page.href}
-                            className="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800"
-                          >
-                            {page.name}
-                          </NavLink>
-                        ))}
-
-                        {navigation.categories.map((category) => (
-                          <Popover key={category.name} className="flex">
-                            {({open}) => (
-                              <>
-                                <div className="relative flex">
-                                  <Popover.Button
-                                    className={classNames(
-                                      open
-                                        ? 'border-indigo-600 text-indigo-600'
-                                        : 'border-transparent text-gray-700 hover:text-gray-800',
-                                      'relative z-10 -mb-px flex items-center border-b-2 pt-px text-sm font-medium transition-colors duration-200 ease-out',
-                                    )}
-                                  >
-                                    {category.name}
-                                  </Popover.Button>
-                                </div>
-
-                                <Transition
-                                  as={Fragment}
-                                  enter="transition ease-out duration-200"
-                                  enterFrom="opacity-0"
-                                  enterTo="opacity-100"
-                                  leave="transition ease-in duration-150"
-                                  leaveFrom="opacity-100"
-                                  leaveTo="opacity-0"
-                                >
-                                  <Popover.Panel className="absolute inset-x-0 top-full text-sm text-gray-500">
-                                    {/* Presentational element used to render the bottom shadow, if we put the shadow on the actual panel it pokes out the top, so we use this shorter element to hide the top of the shadow */}
-                                    <div
-                                      aria-hidden="true"
-                                      className="absolute inset-0 top-1/2 bg-white shadow-sm"
-                                    />
-
-                                    <div className="relative bg-white">
-                                      <div className="mx-auto max-w-7xl px-8">
-                                        <div className="grid grid-cols-4 gap-x-8 gap-y-10 py-16">
-                                          {category.featured.map((item) => (
-                                            <div
-                                              key={item.name}
-                                              className="group relative"
-                                            >
-                                              <img
-                                                alt={item.imageAlt}
-                                                src={item.imageSrc}
-                                                className="aspect-square w-full rounded-md bg-gray-100 object-cover group-hover:opacity-75"
-                                              />
-                                              <NavLink
-                                                prefetch="intent"
-                                                to={item.href}
-                                                className="mt-4 block font-medium text-gray-900"
-                                              >
-                                                <span
-                                                  aria-hidden="true"
-                                                  className="absolute inset-0 z-10"
-                                                />
-                                                {item.name}
-                                              </NavLink>
-                                              <p
-                                                aria-hidden="true"
-                                                className="mt-1"
-                                              >
-                                                Shop now
-                                              </p>
-                                            </div>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </Popover.Panel>
-                                </Transition>
-                              </>
-                            )}
-                          </Popover>
-                        ))}
-                      </div>
-                    </Popover.Group>
-                  </div>
-
-                  {/* Mobile menu and search (lg-) */}
-                  <div className="flex flex-1 items-center lg:hidden">
-                    <button
-                      type="button"
-                      onClick={() => setMobileOpen(true)}
-                      className="-ml-2 rounded-md bg-white p-2 text-gray-400"
-                    >
-                      <span className="sr-only">Open menu</span>
-                      <Bars3Icon aria-hidden="true" className="h-6 w-6" />
-                    </button>
-
-                    {/* Search */}
-                    <button
-                      onClick={() => setSearchOpen(true)}
-                      className="ml-2 p-2 text-gray-400 hover:text-gray-500"
-                    >
-                      <span className="sr-only">Search</span>
-                      <MagnifyingGlassIcon
-                        aria-hidden="true"
-                        className="h-6 w-6"
-                      />
-                    </button>
-                  </div>
-
-                  {/* Logo (lg-) */}
-                  <NavLink prefetch="intent" to="/" className="lg:hidden">
-                    <span className="sr-only">{brandName || 'RiteWipe'}</span>
-                    <img
-                      alt=""
-                      src={
-                        mobileLogo ||
-                        'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
-                      }
-                      className="h-8 w-auto"
-                    />
+      <header className="relative bg-white">
+        <nav
+          aria-label="Top"
+          className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8"
+        >
+          <div className="border-b border-gray-200">
+            <div className="h-16 flex items-center justify-between lg:grid lg:grid-cols-3">
+              <button
+                type="button"
+                className="relative rounded-md bg-white p-2 text-gray-400 lg:hidden"
+                onClick={() => setMobileOpen(true)}
+              >
+                <span className="absolute -inset-0.5" />
+                <span className="sr-only">Open menu</span>
+                <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+              </button>
+              {/* Flyout menus */}
+              <Popover.Group className="hidden lg:ml-4 lg:block lg:self-stretch">
+                <div className="flex h-full space-x-8">
+                  <NavLink
+                    prefetch="intent"
+                    to="/why-ritewipe"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Why RiteWipe
+                  </NavLink>
+                  <NavLink
+                    prefetch="intent"
+                    to="/resources"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Resources
                   </NavLink>
 
-                  <div className="flex flex-1 items-center justify-end">
-                    {/* User */}
-                    <NavLink
-                      prefetch="intent"
-                      to="/account"
-                      className="hidden lg:flex lg:ml-6"
-                    >
-                      <div className="p-1 text-gray-400 hover:text-gray-500">
-                        <span className="sr-only">Account</span>
-                        <UserIcon className="h-6 w-6" aria-hidden="true" />
-                      </div>
-                    </NavLink>
+                  <NavLink
+                    prefetch="intent"
+                    to="/distributors"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Distributors
+                  </NavLink>
+                  <NavLink
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
+                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                  >
+                    Purchase Now
+                  </NavLink>
+                </div>
+              </Popover.Group>
 
-                    {/* Search */}
-                    <div className="hidden lg:flex lg:ml-6">
-                      <button
-                        className="p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-0"
-                        onClick={() => setSearchOpen(true)}
-                      >
-                        <span className="sr-only">Search</span>
-                        <MagnifyingGlassIcon
-                          className="h-6 w-6"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
+              <NavLink
+                prefetch="intent"
+                to="/"
+                className="lg:hidden absolute left-1/2 transform -translate-x-1/2 focus:ring-0 hover:no-underline"
+              >
+                <img
+                  src={
+                    mobileLogo ||
+                    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
+                  }
+                  alt={`${brandName || 'RiteWipe'} Logo`}
+                  className="h-11 w-auto"
+                />
+              </NavLink>
 
-                    {/* Cart */}
-                    <div className="ml-4 flow-root lg:ml-6">
-                      <button
-                        onClick={() => setCartOpen(true)}
-                        className="group -m-2 flex items-center p-2"
-                      >
-                        <ShoppingBagIcon
-                          aria-hidden="true"
-                          className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-gray-500"
-                        />
-                        <Suspense
-                          fallback={
-                            <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
-                              0
-                            </span>
-                          }
-                        >
-                          <Await resolve={cart}>
-                            {(cart) => {
-                              return (
-                                <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
-                                  {cart?.lines.nodes.length || 0}
-                                </span>
-                              );
-                            }}
-                          </Await>
-                        </Suspense>
-                        <span className="sr-only">items in cart, view bag</span>
-                      </button>
-                    </div>
+              <NavLink
+                prefetch="intent"
+                to="/"
+                className="hidden lg:block mx-auto focus:ring-0 hover:no-underline"
+              >
+                <img
+                  src={
+                    desktopLogo ||
+                    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png'
+                  }
+                  // height={44}
+                  // width={99}
+                  alt={`${brandName || 'RiteWipe'} Logo`}
+                  className="h-11 w-auto"
+                  loading="eager"
+                />
+              </NavLink>
+
+              <div className="ml-auto flex items-center lg:ml-auto">
+                {/* User*/}
+                <NavLink
+                  prefetch="intent"
+                  to="/account"
+                  className="hidden lg:flex lg:ml-6"
+                >
+                  <div className="p-1 text-gray-400 hover:text-gray-500">
+                    <span className="sr-only">Sign in</span>
+                    <UserIcon className="h-6 w-6" aria-hidden="true" />
                   </div>
+                </NavLink>
+
+                {/* Search */}
+                <div className="hidden lg:flex lg:ml-6">
+                  <button
+                    className="p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-0"
+                    onClick={() => setSearchOpen(true)}
+                  >
+                    <span className="sr-only">Search</span>
+                    <MagnifyingGlassIcon
+                      className="h-6 w-6"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+
+                {/* Cart */}
+                <div className="flow-root lg:ml-6">
+                  <button
+                    className="group flex items-center p-1 focus:outline-none focus:ring-0 relative"
+                    onClick={() => setCartOpen(true)}
+                  >
+                    <span className="sr-only">View cart</span>
+                    <ShoppingBagIcon
+                      className="h-6 w-6 text-gray-400 group-hover:text-gray-500"
+                      aria-hidden="true"
+                    />
+                    <Suspense
+                      fallback={
+                        <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800 lg:inline hidden">
+                          0
+                        </span>
+                      }
+                    >
+                      <Await resolve={cart}>
+                        {(cart) => {
+                          return (
+                            <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800 lg:inline hidden">
+                              {cart?.lines.nodes.length}
+                            </span>
+                          );
+                        }}
+                      </Await>
+                    </Suspense>
+                  </button>
                 </div>
               </div>
             </div>
@@ -400,113 +258,96 @@ function MobileMenuAside({
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <Dialog.Panel className="relative flex w-full max-w-xs flex-col overflow-y-auto bg-white pb-12 shadow-xl">
-              <div className="flex px-4 pt-5 pb-2">
+            <Dialog.Panel className="relative flex w-full max-w-xs flex-col overflow-y-auto bg-white pb-12 shadow-xl focus:ring-0 hover:no-underline">
+              <div className="flex px-4 pb-2 pt-5">
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
                   className="relative -m-2 inline-flex items-center justify-center rounded-md p-2 text-gray-400"
+                  onClick={() => setOpen(false)}
                 >
                   <span className="absolute -inset-0.5" />
                   <span className="sr-only">Close menu</span>
-                  <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+                  <XMarkIcon
+                    className="h-6 w-6 focus:ring-0 hover:no-underline "
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
 
               {/* Links */}
               <div className="space-y-6 border-t border-gray-200 px-4 py-6 mt-2">
-                {navigation.pages.map((page) => (
-                  <div key={page.name} className="flow-root">
-                    <NavLink
-                      onClick={() => setOpen(false)}
-                      prefetch="intent"
-                      to={page.href}
-                      className="-m-2 block p-2 font-medium text-gray-900"
-                    >
-                      {page.name}
-                    </NavLink>
-                  </div>
-                ))}
-              </div>
-
-              <Tab.Group as="div" className="mt-2">
-                <div className="border-b border-gray-200">
-                  <Tab.List className="-mb-px flex space-x-8 px-4">
-                    {navigation.categories.map((category) => (
-                      <Tab
-                        key={category.name}
-                        className={({selected}) =>
-                          classNames(
-                            selected
-                              ? 'border-indigo-600 text-indigo-600'
-                              : 'border-transparent text-gray-900',
-                            'flex-1 whitespace-nowrap border-b-2 px-1 py-4 text-base font-medium',
-                          )
-                        }
-                      >
-                        {category.name}
-                      </Tab>
-                    ))}
-                  </Tab.List>
-                </div>
-                <Tab.Panels as={Fragment}>
-                  {navigation.categories.map((category) => (
-                    <Tab.Panel
-                      key={category.name}
-                      className="space-y-12 px-4 py-6"
-                    >
-                      <div className="grid grid-cols-2 gap-x-4 gap-y-10">
-                        {category.featured.map((item) => (
-                          <div key={item.name} className="group relative">
-                            <img
-                              alt={item.imageAlt}
-                              src={item.imageSrc}
-                              className="aspect-square w-full rounded-md bg-gray-100 object-cover group-hover:opacity-75"
-                            />
-                            <NavLink
-                              prefetch="intent"
-                              to={item.href}
-                              className="mt-6 block text-sm font-medium text-gray-900"
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-0 z-10"
-                              />
-                              {item.name}
-                            </NavLink>
-                            <p
-                              aria-hidden="true"
-                              className="mt-1 text-sm text-gray-500"
-                            >
-                              Shop now
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </Tab.Panel>
-                  ))}
-                </Tab.Panels>
-              </Tab.Group>
-
-              <div className="space-y-6 border-t border-gray-200 px-4 py-6">
                 <div className="flow-root">
                   <NavLink
                     onClick={() => setOpen(false)}
                     prefetch="intent"
-                    to="/account/register"
-                    className="-m-2 block p-2 font-medium text-gray-900"
+                    to="/about"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
                   >
-                    Create an account
+                    About
                   </NavLink>
                 </div>
                 <div className="flow-root">
                   <NavLink
                     onClick={() => setOpen(false)}
                     prefetch="intent"
+                    to="/blue-dot-technology"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Blue Dot Technology
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/resources"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Resources
+                  </NavLink>
+                </div>
+
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/distributors"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Distributors
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/products/the-handpiece-wipe"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Purchase Now
+                  </NavLink>
+                </div>
+              </div>
+
+              <div className="space-y-6 border-t border-gray-200 px-4 py-6">
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
                     to="/account/login"
-                    className="-m-2 block p-2 font-medium text-gray-900"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
                   >
                     Sign in
+                  </NavLink>
+                </div>
+                <div className="flow-root">
+                  <NavLink
+                    onClick={() => setOpen(false)}
+                    prefetch="intent"
+                    to="/account/register"
+                    className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                  >
+                    Create account
                   </NavLink>
                 </div>
               </div>
@@ -527,81 +368,94 @@ function SearchAside({
 }) {
   return (
     <Transition.Root show={open} as={Fragment}>
-      <Dialog
-        as="div"
-        className="relative z-40"
-        onClose={() => {
-          setOpen(false);
-        }}
-      >
+      <Dialog as="div" className="relative z-40" onClose={setOpen}>
         <Transition.Child
           as={Fragment}
-          enter="transition-opacity ease-linear duration-300"
+          enter="ease-in-out duration-300"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="transition-opacity ease-linear duration-300"
+          leave="ease-in-out duration-300"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black bg-opacity-25" />
+          <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
         </Transition.Child>
 
-        <div className="fixed inset-0 z-40 flex">
-          <Transition.Child
-            as={Fragment}
-            enter="transition ease-in-out duration-300 transform"
-            enterFrom="translate-x-full"
-            enterTo="translate-x-0"
-            leave="transition ease-in-out duration-300 transform"
-            leaveFrom="translate-x-0"
-            leaveTo="translate-x-full"
-          >
-            <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl">
-              <div className="flex items-center justify-between px-4">
-                <h2 className="text-lg font-medium text-gray-900">Search</h2>
-                <button
-                  type="button"
-                  className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-md bg-white p-2 text-gray-400"
-                  onClick={() => setOpen(false)}
-                >
-                  <span className="absolute -inset-0.5" />
-                  <span className="sr-only">Close panel</span>
-                  <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* Search */}
-              <div className="mt-4 border-t border-gray-200">
-                <div className="p-4">
-                  <PredictiveSearchForm>
-                    {({fetchResults, inputRef}) => (
-                      <div className="relative">
-                        <input
-                          name="q"
-                          type="search"
-                          autoComplete="off"
-                          placeholder="Search products..."
-                          ref={inputRef}
-                          onChange={fetchResults}
-                          className="block w-full rounded-md border-0 py-2 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
-                        />
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                          <MagnifyingGlassIcon
-                            className="h-5 w-5 text-gray-400"
-                            aria-hidden="true"
-                          />
+        <div className="fixed inset-0 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+              <Transition.Child
+                as={Fragment}
+                enter="transform transition ease-in-out duration-500"
+                enterFrom="translate-x-full"
+                enterTo="translate-x-0"
+                leave="transform transition ease-in-out duration-500"
+                leaveFrom="translate-x-0"
+                leaveTo="translate-x-full"
+              >
+                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
+                  <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
+                    <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+                      <div className="flex items-start justify-between">
+                        <Dialog.Title className="text-lg font-medium text-gray-900 sm:text-xl">
+                          Search
+                        </Dialog.Title>
+                        <div className="ml-3 flex h-7 items-center">
+                          <button
+                            type="button"
+                            className="relative -m-2 p-2 text-gray-400 hover:text-gray-500"
+                            onClick={() => setOpen(false)}
+                          >
+                            <span className="absolute -inset-0.5" />
+                            <span className="sr-only">Close panel</span>
+                            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+                          </button>
                         </div>
                       </div>
-                    )}
-                  </PredictiveSearchForm>
-                </div>
-              </div>
-
-              <div className="px-4">
-                <PredictiveSearchResults />
-              </div>
-            </Dialog.Panel>
-          </Transition.Child>
+                      <div className="mt-4 text-center">
+                        <PredictiveSearchForm>
+                          {({fetchResults, inputRef}) => (
+                            <>
+                              <div className="py-2 flex items-center gap-1">
+                                <label
+                                  htmlFor="search-field"
+                                  className="sr-only"
+                                >
+                                  Search
+                                </label>
+                                <MagnifyingGlassIcon
+                                  className="w-5 h-5 text-gray-400"
+                                  aria-hidden="true"
+                                />
+                                <input
+                                  id="search-field"
+                                  className="block h-full w-full border-0 py-0 pr-0 text-gray-900 placeholder:text-gray-400 bg-transparent focus:bg-white focus:outline-none sm:text-sm"
+                                  placeholder="Search our store..."
+                                  type="search"
+                                  name="q"
+                                  onChange={fetchResults}
+                                  onFocus={fetchResults}
+                                  ref={inputRef}
+                                  spellCheck="false"
+                                  autoComplete="off"
+                                  autoCorrect="off"
+                                />
+                                <button type="submit" className="sr-only">
+                                  Search
+                                </button>
+                              </div>
+                              <hr />
+                            </>
+                          )}
+                        </PredictiveSearchForm>
+                        <PredictiveSearchResults />
+                      </div>
+                    </div>
+                  </div>
+                </Dialog.Panel>
+              </Transition.Child>
+            </div>
+          </div>
         </div>
       </Dialog>
     </Transition.Root>
@@ -618,63 +472,10 @@ function CartAside({
   cart: LayoutProps['cart'];
 }) {
   return (
-    <Transition.Root show={open} as={Fragment}>
-      <Dialog as="div" className="relative z-40" onClose={setOpen}>
-        <Transition.Child
-          as={Fragment}
-          enter="transition-opacity ease-linear duration-300"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="transition-opacity ease-linear duration-300"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <div className="fixed inset-0 bg-black bg-opacity-25" />
-        </Transition.Child>
-
-        <div className="fixed inset-0 z-40 flex">
-          <Transition.Child
-            as={Fragment}
-            enter="transition ease-in-out duration-300 transform"
-            enterFrom="translate-x-full"
-            enterTo="translate-x-0"
-            leave="transition ease-in-out duration-300 transform"
-            leaveFrom="translate-x-0"
-            leaveTo="translate-x-full"
-          >
-            <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-md flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl">
-              <div className="flex items-center justify-between px-4">
-                <h2 className="text-lg font-medium text-gray-900">
-                  Shopping cart
-                </h2>
-                <button
-                  type="button"
-                  className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-md bg-white p-2 text-gray-400"
-                  onClick={() => setOpen(false)}
-                >
-                  <span className="absolute -inset-0.5" />
-                  <span className="sr-only">Close panel</span>
-                  <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="mt-8">
-                <div className="flow-root">
-                  <Suspense fallback={<p>Loading cart...</p>}>
-                    <Await resolve={cart}>
-                      {(cart) => {
-                        return (
-                          <CartMain cart={cart} open={open} setOpen={setOpen} />
-                        );
-                      }}
-                    </Await>
-                  </Suspense>
-                </div>
-              </div>
-            </Dialog.Panel>
-          </Transition.Child>
-        </div>
-      </Dialog>
-    </Transition.Root>
+    <Await resolve={cart}>
+      {(cart) => {
+        return <CartMain cart={cart} open={open} setOpen={setOpen} />;
+      }}
+    </Await>
   );
 }
