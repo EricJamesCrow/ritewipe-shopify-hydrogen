@@ -262,16 +262,8 @@ function ProductMain({
             and bacterial contaminants without harsh chemicals, protecting
             them from corrosion.
           </div>
-          <br />
           <div>
-            RiteWipe is revolutionizing dental instrument care with a
-            first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
-            solution that addresses critical gaps in pre-sterilization
-            practices. Developed by a team with over 200 years of collective
-            dental industry experience, RiteWipe ensures compliance, safety,
-            and longevity for dental handpieces by removing 99.99% of blood
-            and bacterial contaminants without harsh chemicals, protecting
-            them from corrosion.
+          Unlike traditional disinfectants that damage sensitive internal components, RiteWipe helps preserve device integrity, reducing costly repairs and improving operational efficiency. Through rigorous testing and validation, RiteWipe has earned the trust of industry leaders, providing dental professionals with peace of mind and a reliable path to safer, more efficient patient care.
           </div>
         `,
         type: 'html',
