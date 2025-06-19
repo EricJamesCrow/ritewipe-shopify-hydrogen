@@ -388,7 +388,7 @@ function ProductMain({
               <h3 className="sr-only">Description</h3>
 
               <div
-                className="space-y-6 text-base font-montserrat text-ritewipe-secondary [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
+                className="space-y-6 font-montserrat [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
             </div>
@@ -397,7 +397,7 @@ function ProductMain({
             <div className="mt-4">
               <h3 className="sr-only">Free Shipping</h3>
 
-              <div className="space-y-6 text-base font-montserrat text-ritewipe-secondary">
+              <div className="space-y-6 font-bold font-montserrat text-ritewipe-primary text-lg">
                 <p>Free shipping on all orders of 3 or more!</p>
               </div>
             </div>
@@ -1026,7 +1026,7 @@ function AddToCartButton({
   disabled,
   lines,
   className,
-  showBuyNow = true,
+  showBuyNow = false,
 }: {
   analytics?: unknown;
   children: React.ReactNode;
