@@ -388,7 +388,7 @@ function ProductMain({
               <h3 className="sr-only">Description</h3>
 
               <div
-                className="space-y-6 text-base font-montserrat text-ritewipe-secondary"
+                className="space-y-6 text-base font-montserrat text-ritewipe-secondary [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
             </div>
