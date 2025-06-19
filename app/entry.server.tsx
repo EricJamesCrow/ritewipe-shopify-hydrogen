@@ -49,6 +49,13 @@ export default async function handleRequest(
       `https://${context.env.PUBLIC_STORE_DOMAIN}/`,
       'https://calendly.com/',
       'https://player.vimeo.com',
+      'https://*.hubspot.com',
+      'https://js.hscollectedforms.net',
+      'https://js.hs-scripts.com',
+      'https://js.hs-analytics.net',
+      'https://js.hubspot.com',
+      'https://js.hs-banner.com',
+      'https://*.hsforms.com',
     ],
     scriptSrc: [
       "'self'",
