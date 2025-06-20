@@ -150,7 +150,7 @@ function CartMain({cart}: CartMainProps) {
             <NavLink
               to="/collections/gifts-under-50"
               prefetch="intent"
-              className="mt-4 font-medium text-pink-600 hover:text-pink-500"
+              className="mt-4 font-medium text-blue-600 hover:text-blue-500"
             >
               Click here to continue shopping
               <span aria-hidden="true"> &rarr;</span>
@@ -377,7 +377,7 @@ function CartSummary({cart}: {cart: CartApiQueryFragment}) {
         <form onSubmit={handleCheckout}>
           <button
             type="submit"
-            className="w-full rounded-md border border-transparent bg-pink-600 px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring--500 focus:ring-offset-2 focus:ring-offset-gray-50"
+            className="w-full rounded-md border border-transparent bg-blue-600 px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring--500 focus:ring-offset-2 focus:ring-offset-gray-50"
           >
             Checkout
           </button>
@@ -389,7 +389,7 @@ function CartSummary({cart}: {cart: CartApiQueryFragment}) {
           <NavLink
             prefetch="intent"
             to="/collections/gifts-under-50"
-            className="font-medium text-pink-600 hover:text-pink-500"
+            className="font-medium text-ritewipe-primary hover:text-ritewipe-secondary"
           >
             Continue Shopping
             <span aria-hidden="true"> &rarr;</span>
