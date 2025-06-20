@@ -395,7 +395,7 @@ function ProductMain({
           </div>
 
           {/* Key Benefits Section */}
-          <div className="mt-10 border-t border-gray-200 pt-10 lg:col-span-2">
+          <div className="my-10 border-t border-gray-200 pt-10 lg:col-span-2">
             <h3 className="text-lg font-semibold font-montserrat text-ritewipe-secondary mb-4">
               Key Benefits
             </h3>
