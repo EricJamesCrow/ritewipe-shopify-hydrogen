@@ -293,73 +293,105 @@ function CartSummary({
     window.location.href = checkoutUrl;
   };
 
+  // Calculate promotion savings
+  const calculatePromotionDetails = () => {
+    let originalSubtotal = 0;
+    let promotionalItems = 0;
+    let hasBuy3Get2Free = false;
+
+    cart.lines?.nodes?.forEach((line) => {
+      const unitPrice = parseFloat(line.merchandise.price?.amount || '0');
+      const quantity = line.quantity || 0;
+      originalSubtotal += unitPrice * quantity;
+
+      // Check for Buy 3, Get 2 Free promotion
+      const product = line.merchandise.product as any;
+      const promotionMetafield = product.metafields?.find(
+        (m: any) => m.key === 'promo_auto_discount',
+      );
+
+      if (promotionMetafield?.value === 'Buy 3, Get 2 Free!') {
+        hasBuy3Get2Free = true;
+        // For Buy 3, Get 2 Free: customer pays for 3 out of every 5 items
+        const setsOf5 = Math.floor(quantity / 5);
+        const remainder = quantity % 5;
+
+        // Calculate what customer actually pays
+        const paidItems = setsOf5 * 3 + Math.min(remainder, 3);
+        promotionalItems += quantity - paidItems;
+      }
+    });
+
+    const actualSubtotal = parseFloat(cart.cost?.subtotalAmount?.amount || '0');
+    const savings = originalSubtotal - actualSubtotal;
+
+    return {
+      originalSubtotal,
+      actualSubtotal,
+      savings,
+      promotionalItems,
+      hasBuy3Get2Free,
+      hasDiscount: savings > 0.01, // Account for floating point
+    };
+  };
+
+  const promotionDetails = calculatePromotionDetails();
+
   return (
     <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
       <div className="flex justify-between text-base font-medium text-gray-900">
         <p>Subtotal</p>
-        <div>
-          {cart.cost?.subtotalAmount?.amount ? (
-            <Money data={cart.cost.subtotalAmount} />
+        <div className="text-right">
+          {promotionDetails.hasDiscount ? (
+            <>
+              <s className="text-sm text-gray-500 block">
+                ${promotionDetails.originalSubtotal.toFixed(2)}
+              </s>
+              <div className="text-lg font-semibold">
+                {cart.cost?.subtotalAmount?.amount ? (
+                  <Money data={cart.cost.subtotalAmount} />
+                ) : (
+                  '-'
+                )}
+              </div>
+            </>
           ) : (
-            '-'
+            <div>
+              {cart.cost?.subtotalAmount?.amount ? (
+                <Money data={cart.cost.subtotalAmount} />
+              ) : (
+                '-'
+              )}
+            </div>
           )}
         </div>
       </div>
 
-      {/* Automatic Discounts Notice - Show if products have promotions */}
-      {(() => {
-        // Calculate expected subtotal based on quantity * price
-        let expectedSubtotal = 0;
-        cart.lines?.nodes?.forEach((line) => {
-          const unitPrice = parseFloat(line.merchandise.price?.amount || '0');
-          const quantity = line.quantity || 0;
-          expectedSubtotal += unitPrice * quantity;
-        });
-
-        // Get actual subtotal from cart
-        const actualSubtotal = parseFloat(
-          cart.cost?.subtotalAmount?.amount || '0',
-        );
-
-        // Check if expected is greater than actual (indicating discount applied)
-        const hasDiscount = expectedSubtotal > actualSubtotal;
-
-        // Collect all unique promotions from cart items
-        const promotions = new Set<string>();
-
-        cart.lines?.nodes?.forEach((line) => {
-          const product = line.merchandise.product as any;
-          const promotionMetafield = product.metafields?.find(
-            (m: any) => m.key === 'promo_auto_discount',
-          );
-          if (promotionMetafield?.value) {
-            promotions.add(promotionMetafield.value);
-          }
-        });
-
-        const uniquePromotions = Array.from(promotions);
-        const hasDiscountCodes =
-          cart.discountCodes && cart.discountCodes.length > 0;
-
-        if (uniquePromotions.length > 0 && !hasDiscountCodes && hasDiscount) {
-          return (
-            <div className="mt-3 bg-blue-50 border border-blue-200 rounded-md p-3">
-              <p className="text-sm font-semibold text-blue-800 mb-1">
-                Active Promotions:
+      {/* Promotion Savings Display */}
+      {promotionDetails.hasDiscount && promotionDetails.hasBuy3Get2Free && (
+        <div className="mt-3 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg p-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-semibold text-green-800">
+                🎉 Buy 3, Get 2 Free Applied!
               </p>
-              <ul className="text-sm text-blue-700 space-y-1">
-                {uniquePromotions.map((promotion, index) => (
-                  <li key={index} className="flex items-start">
-                    <span className="mr-2">•</span>
-                    <span>{promotion}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          );
-        }
-        return null;
-      })()}
+            <div className="text-right">
+              <p className="text-lg font-bold text-green-700">
+                Save ${promotionDetails.savings.toFixed(2)}
+              </p>
+              <p className="text-xs text-green-600">
+                {Math.round(
+                  (promotionDetails.savings /
+                    promotionDetails.originalSubtotal) *
+                    100,
+                )}
+                % off
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Discount Code Section */}
       <div className="mt-4 space-y-3">
