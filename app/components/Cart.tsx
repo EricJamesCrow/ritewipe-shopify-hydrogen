@@ -269,6 +269,7 @@ function CartSummary({
   setOpen: (open: boolean) => void;
 }) {
   const {publish} = useAnalytics();
+
   function publishCheckoutInitiated() {
     publish('checkout_initiated' as any, {cart});
   }
@@ -298,12 +299,149 @@ function CartSummary({
         <p>Subtotal</p>
         <div>
           {cart.cost?.subtotalAmount?.amount ? (
-            <Money data={cart.cost?.subtotalAmount} />
+            <Money data={cart.cost.subtotalAmount} />
           ) : (
             '-'
           )}
         </div>
       </div>
+
+      {/* Automatic Discounts Notice - Show if products have promotions */}
+      {(() => {
+        // Calculate expected subtotal based on quantity * price
+        let expectedSubtotal = 0;
+        cart.lines?.nodes?.forEach((line) => {
+          const unitPrice = parseFloat(line.merchandise.price?.amount || '0');
+          const quantity = line.quantity || 0;
+          expectedSubtotal += unitPrice * quantity;
+        });
+
+        // Get actual subtotal from cart
+        const actualSubtotal = parseFloat(
+          cart.cost?.subtotalAmount?.amount || '0',
+        );
+
+        // Check if expected is greater than actual (indicating discount applied)
+        const hasDiscount = expectedSubtotal > actualSubtotal;
+
+        // Collect all unique promotions from cart items
+        const promotions = new Set<string>();
+
+        cart.lines?.nodes?.forEach((line) => {
+          const product = line.merchandise.product as any;
+          const promotionMetafield = product.metafields?.find(
+            (m: any) => m.key === 'promo_auto_discount',
+          );
+          if (promotionMetafield?.value) {
+            promotions.add(promotionMetafield.value);
+          }
+        });
+
+        const uniquePromotions = Array.from(promotions);
+        const hasDiscountCodes =
+          cart.discountCodes && cart.discountCodes.length > 0;
+
+        if (uniquePromotions.length > 0 && !hasDiscountCodes && hasDiscount) {
+          return (
+            <div className="mt-3 bg-blue-50 border border-blue-200 rounded-md p-3">
+              <p className="text-sm font-semibold text-blue-800 mb-1">
+                Active Promotions:
+              </p>
+              <ul className="text-sm text-blue-700 space-y-1">
+                {uniquePromotions.map((promotion, index) => (
+                  <li key={index} className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>{promotion}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+        return null;
+      })()}
+
+      {/* Discount Code Section */}
+      <div className="mt-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-sm font-medium text-gray-900">Discount code</p>
+          {cart.discountCodes && cart.discountCodes.length > 0 && (
+            <span className="text-xs text-green-600">
+              {cart.discountCodes.length} active
+            </span>
+          )}
+        </div>
+
+        {cart.discountCodes && cart.discountCodes.length > 0 && (
+          <div className="border border-green-200 bg-green-50 rounded-md p-3">
+            <ul className="text-sm text-green-700 space-y-1">
+              {cart.discountCodes.map((discount) => (
+                <li
+                  key={discount.code}
+                  className="flex items-center justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-medium">
+                      {discount.code}
+                    </span>
+                    {discount.applicable === false && (
+                      <span className="text-xs text-red-600">
+                        (Not applicable)
+                      </span>
+                    )}
+                  </div>
+                  <CartForm
+                    route="/cart"
+                    action={CartForm.ACTIONS.DiscountCodesUpdate}
+                    inputs={{
+                      discountCodes:
+                        cart.discountCodes
+                          ?.filter((d) => d.code !== discount.code)
+                          .map((d) => d.code) || [],
+                    }}
+                  >
+                    <button
+                      type="submit"
+                      className="text-xs text-red-600 hover:text-red-700"
+                    >
+                      Remove
+                    </button>
+                  </CartForm>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <CartForm
+          route="/cart"
+          action={CartForm.ACTIONS.DiscountCodesUpdate}
+          inputs={{
+            discountCodes:
+              cart.discountCodes?.map((discount) => discount.code) || [],
+          }}
+        >
+          <div className="flex gap-2">
+            <input
+              type="text"
+              name="discountCode"
+              placeholder={
+                cart.discountCodes && cart.discountCodes.length > 0
+                  ? 'Add another code'
+                  : 'Enter discount code'
+              }
+              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            />
+            <button
+              type="submit"
+              className="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Apply
+            </button>
+          </div>
+        </CartForm>
+      </div>
+
       <p className="mt-0.5 text-sm text-gray-500">
         Shipping and taxes calculated at checkout.
       </p>
@@ -315,6 +453,7 @@ function CartSummary({
           Checkout
         </button>
       </form>
+
       <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
         <p>
           or{' '}

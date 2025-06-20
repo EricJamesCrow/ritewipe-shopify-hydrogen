@@ -120,7 +120,7 @@ export function Reviews({
                     <StarIcon
                       key={rating}
                       className={classNames(
-                        reviews.average > rating
+                        reviews.totalCount === 0 || reviews.average > rating
                           ? 'text-blue-400'
                           : 'text-gray-300',
                         'h-5 w-5 flex-shrink-0',

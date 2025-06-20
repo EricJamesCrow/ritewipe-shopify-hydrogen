@@ -30,7 +30,6 @@ import {getVariantUrl} from '~/lib/variants';
 import {classNames} from '~/lib/tailwind';
 import {seoPayload} from '~/lib/seo.server';
 import {Disclosure, Tab} from '@headlessui/react';
-import {StarIcon} from '@heroicons/react/20/solid';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
 // state management
@@ -38,7 +37,6 @@ import useStore from '~/store/useStore';
 import {useShallow} from 'zustand/react/shallow';
 
 // components
-import {Reviews, getReviewsSummary, type Review} from '~/components/Reviews';
 import MotionWrapper from '~/components/MotionWrapper';
 import Spinner from '~/components/Spinner';
 
@@ -60,8 +58,8 @@ const riteWipeColors = {
     bgClass: 'bg-[#001489]',
   },
   accent3: {
-    ringClass: 'ring-[#FF3EB5]',
-    bgClass: 'bg-[#FF3EB5]',
+    ringClass: 'ring-ritewipe-accent-3',
+    bgClass: 'bg-ritewipe-accent-3',
   },
   black: {
     ringClass: 'ring-[#101820]',
@@ -225,9 +223,7 @@ function ProductMain({
   variants: ProductVariantsQuery;
   publicUrl: string;
 }) {
-  const {title, descriptionHtml, metafields} = product;
-  const [reviews, setReviews] = useState([] as Review[]);
-  const reviewsSummary = getReviewsSummary(reviews);
+  const {title, descriptionHtml} = product;
   const productSpecifications = [
     {label: 'Form', value: 'Ready to use pre-moistened wipe'},
     {
@@ -328,13 +324,6 @@ function ProductMain({
     ],
   };
 
-  // useEffect is a workaround so that reviews are updated when the product changes
-  useEffect(() => {
-    setReviews(
-      JSON.parse((metafields[0]?.value as string) ?? '[]') as Review[],
-    );
-  }, [product.handle, metafields]);
-  // TODO: move any other review related code into Reviews.tsx component folder
   return (
     <div className="bg-white">
       <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6 sm:py-12 lg:max-w-[1440px] lg:px-8">
@@ -359,29 +348,44 @@ function ProductMain({
               <ProductPrice selectedVariant={selectedVariant} />
             </div>
 
-            {/* Reviews Summary */}
-            <div className="mt-3">
-              <h3 className="sr-only">Reviews</h3>
-              <div className="flex items-center">
-                <div className="flex items-center">
-                  {[0, 1, 2, 3, 4].map((rating) => (
-                    <StarIcon
-                      key={rating}
-                      className={classNames(
-                        reviewsSummary.average > rating
-                          ? 'text-blue-500'
-                          : 'text-gray-300',
-                        'h-5 w-5 flex-shrink-0',
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="sr-only">
-                  {reviewsSummary.average} out of 5 stars
-                </p>
-              </div>
-            </div>
+            {/* Promotion Display */}
+            {(() => {
+              const promotionMetafield = product.metafields?.find(
+                (m) => m.key === 'promo_auto_discount',
+              );
+
+              if (
+                promotionMetafield?.value === 'Buy 3, Get 2 Free!' &&
+                selectedVariant
+              ) {
+                const regularPrice = parseFloat(selectedVariant.price.amount);
+                const pricePerPouch = (regularPrice * 3) / 5;
+                const savings = regularPrice * 2;
+
+                return (
+                  <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-blue-900 font-bold text-lg">
+                          🎉 Buy 3, Get 2 Free!
+                        </p>
+                        <p className="text-blue-700 text-sm mt-1">
+                          Only ${pricePerPouch.toFixed(2)} per pouch when you
+                          buy 3
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-green-600 font-semibold">
+                          Save ${savings.toFixed(2)}
+                        </p>
+                        <p className="text-xs text-gray-600">on 5 pouches</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })()}
 
             {/* Description and details */}
             <div className="mt-4">
@@ -480,13 +484,6 @@ function ProductMain({
               ))}
             </div>
           </section>
-        </div>
-        <div className="flex flex-col mt-16 gap-8">
-          <Reviews
-            reviews={reviewsSummary}
-            productId={product.id}
-            setReviews={setReviews}
-          />
         </div>
       </div>
     </div>
@@ -795,6 +792,22 @@ function ProductForm({
           />
         )}
       </VariantSelector>
+      {/* 3 + 2 Promotion */}
+      <PromotionButton
+        disabled={!selectedVariant || !selectedVariant.availableForSale}
+        lines={
+          selectedVariant
+            ? [
+                {
+                  merchandiseId: selectedVariant.id,
+                  quantity: 5,
+                },
+              ]
+            : []
+        }
+      >
+        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
+      </PromotionButton>
 
       {/* Add to Cart */}
       <AddToCartButton
@@ -1067,7 +1080,7 @@ function AddToCartButton({
                 type="submit"
                 onClick={() => setClicked(true)}
                 className={cn(
-                  `add-to-cart mt-8 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                  `add-to-cart mt-2 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
                     disabled || fetcher.state === 'submitting'
                       ? 'bg-blue-400 cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-700'
@@ -1117,6 +1130,70 @@ function AddToCartButton({
           }}
         </CartForm>
       )}
+    </>
+  );
+}
+
+function PromotionButton({
+  analytics,
+  children,
+  disabled,
+  lines,
+  className,
+}: {
+  analytics?: unknown;
+  children: React.ReactNode;
+  disabled?: boolean;
+  lines: CartLineInput[];
+  className?: string;
+}) {
+  const {setCartOpen} = useStore(
+    useShallow((state) => ({
+      setCartOpen: state.setCartOpen,
+    })),
+  );
+  const [clicked, setClicked] = useState(false);
+  return (
+    <>
+      <CartForm
+        route="/cart"
+        inputs={{lines}}
+        action={CartForm.ACTIONS.LinesAdd}
+      >
+        {(fetcher: FetcherWithComponents<any>) => {
+          useEffect(() => {
+            if (clicked && fetcher.state === 'idle') {
+              setCartOpen(true);
+              setClicked(false);
+            }
+          }, [clicked, fetcher.state]);
+
+          return (
+            <>
+              <input
+                name="analytics"
+                type="hidden"
+                value={JSON.stringify(analytics)}
+              />
+              <button
+                type="submit"
+                onClick={() => setClicked(true)}
+                className={cn(
+                  `add-to-cart mt-8 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-ritewipe-accent-3 focus:ring-offset-2 ${
+                    disabled || fetcher.state === 'submitting'
+                      ? 'bg-ritewipe-accent-3/60 cursor-not-allowed'
+                      : 'bg-ritewipe-accent-3 hover:bg-ritewipe-accent-3/80 transition-colors duration-200'
+                  }`,
+                  className,
+                )}
+                disabled={disabled ?? fetcher.state === 'submitting'}
+              >
+                {fetcher.state === 'submitting' ? <Spinner /> : children}
+              </button>
+            </>
+          );
+        }}
+      </CartForm>
     </>
   );
 }
@@ -1175,51 +1252,12 @@ const PRODUCT_FRAGMENT = `#graphql
       values
     }
     metafields(identifiers: [
-      {namespace: "custom", key: "reviews"},
-      {namespace: "custom", key: "complete_the_look"}
+      {namespace: "custom", key: "promo_auto_discount"}
     ]) {
       id
       key
       namespace
       value
-      reference {
-        ... on Product {
-          id
-          title
-          vendor
-          handle
-          createdAt
-          descriptionHtml
-          description
-          options {
-            name
-            values
-          }
-          images(first: 1) {
-            edges {
-              node {
-                id
-                altText
-                url
-                height
-                width
-              }
-            }
-          }
-          selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
-            ...ProductVariant
-          }
-          variants(first: 250) {
-            nodes {
-              ...ProductVariant
-            }
-          }
-          seo {
-            description
-            title
-          }
-        }
-      }
     }
     images(first: 4) {
       edges {

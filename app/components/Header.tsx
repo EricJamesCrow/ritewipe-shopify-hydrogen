@@ -209,7 +209,7 @@ export default function Header({
                         {(cart) => {
                           return (
                             <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800 lg:inline hidden">
-                              {cart?.lines.nodes.length}
+                              {cart?.lines?.nodes?.length || 0}
                             </span>
                           );
                         }}
