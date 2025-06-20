@@ -348,6 +348,45 @@ function ProductMain({
               <ProductPrice selectedVariant={selectedVariant} />
             </div>
 
+            {/* Promotion Display */}
+            {(() => {
+              const promotionMetafield = product.metafields?.find(
+                (m) => m.key === 'promo_auto_discount',
+              );
+
+              if (
+                promotionMetafield?.value === 'Buy 3, Get 2 Free!' &&
+                selectedVariant
+              ) {
+                const regularPrice = parseFloat(selectedVariant.price.amount);
+                const pricePerPouch = (regularPrice * 3) / 5;
+                const savings = regularPrice * 2;
+
+                return (
+                  <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-blue-900 font-bold text-lg">
+                          🎉 Buy 3, Get 2 Free!
+                        </p>
+                        <p className="text-blue-700 text-sm mt-1">
+                          Only ${pricePerPouch.toFixed(2)} per pouch when you
+                          buy 3
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-green-600 font-semibold">
+                          Save ${savings.toFixed(2)}
+                        </p>
+                        <p className="text-xs text-gray-600">on 5 pouches</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })()}
+
             {/* Description and details */}
             <div className="mt-4">
               <h3 className="sr-only">Description</h3>
