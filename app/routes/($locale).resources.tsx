@@ -42,23 +42,23 @@ export default function Resources() {
         </h3>
         <ul className="space-y-2 list-none">
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
               href="https://ritewipe.com/wp-content/uploads/2024/12/RiteWipe-Quick-Guide-REV-1.8.pdf"
               target="_blank"
               rel="noopener"
-              className="text-ritewipe-primary hover:underline"
+              className="text-ritewipe-accent-1 hover:underline"
             >
               RiteWipe Quick Guide
             </a>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
               href="https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-IFU-Full-Version.pdf"
               target="_blank"
               rel="noopener"
-              className="text-ritewipe-primary hover:underline"
+              className="text-ritewipe-accent-1 hover:underline"
             >
               RiteWipe IFU Full Version
             </a>
@@ -75,34 +75,34 @@ export default function Resources() {
         </h3>
         <ul className="space-y-2 list-none">
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
               href="https://ritewipe.com/wp-content/uploads/2024/07/SDS-English.pdf"
               target="_blank"
               rel="noopener"
-              className="text-ritewipe-primary hover:underline"
+              className="text-ritewipe-accent-1 hover:underline"
             >
               RiteWipe SDS English
             </a>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
               href="https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-SDS-French-Canadian.pdf"
               target="_blank"
               rel="noopener"
-              className="text-ritewipe-primary hover:underline"
+              className="text-ritewipe-accent-1 hover:underline"
             >
               RiteWipe SDS French-Canadian
             </a>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
               href="https://ritewipe.com/wp-content/uploads/2024/07/SDS-Spanish.pdf"
               target="_blank"
               rel="noopener"
-              className="text-ritewipe-primary hover:underline"
+              className="text-ritewipe-accent-1 hover:underline"
             >
               RiteWipe SDS Spanish
             </a>
@@ -119,13 +119,13 @@ export default function Resources() {
         </h3>
         <ul className="space-y-2 list-none">
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="/wp-content/uploads/2024/08/Compatibility_Study_0019-8.12.24.pdf"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 Handpiece Compatibility Study:
               </a>{' '}
@@ -134,11 +134,11 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="/wp-content/uploads/2024/08/Efficacy_Study_0018-7.30.24.pdf"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 Cleaning Efficacy Summary:
               </a>{' '}
@@ -151,7 +151,7 @@ export default function Resources() {
             <div>
               <a
                 href="/wp-content/uploads/2024/08/Toxicology_Study_0017-7.30.24.pdf"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 Toxicology and Safety Study:
               </a>{' '}
@@ -170,13 +170,13 @@ export default function Resources() {
         </h3>
         <ul className="space-y-4 list-none">
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="https://www.aami.org/standards/featured-standards/aami-st98"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 AAMI ST98:
               </a>{' '}
@@ -186,13 +186,13 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="https://blog.ansi.org/aami-tir12-2020-r2023-medical-device-manufacturers/"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 AAMI TIR12:
               </a>{' '}
@@ -202,23 +202,23 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="https://stacks.cdc.gov/view/cdc/40077"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 CDC Guidelines:
               </a>
               <br />
-              <span className="text-ritewipe-primary">•</span> "Cleaning to
+              <span className="text-ritewipe-accent-1">•</span> "Cleaning to
               remove debris and organic contamination from instruments should
               always occur before disinfection or sterilization."{' '}
               <strong>CDC Summary, page 14</strong>
               <br />
-              <span className="text-ritewipe-primary">•</span> "If blood,
+              <span className="text-ritewipe-accent-1">•</span> "If blood,
               saliva, and other contamination are not removed, these materials
               can shield microorganisms and potentially compromise the
               disinfection or sterilization process."{' '}
@@ -226,13 +226,13 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="/wp-content/uploads/2024/09/cdc-best-practices-for-dental-handpieces.pdf"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 CDC Best Practices for Dental Handpieces:
               </a>{' '}
@@ -241,13 +241,13 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="https://www.youtube.com/watch?v=68MBFYMjTe4"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 OSAP (Now ADS) If Saliva Were Red:
               </a>{' '}
@@ -259,13 +259,13 @@ export default function Resources() {
             </div>
           </li>
           <li className="flex items-start">
-            <span className="text-ritewipe-primary mr-2">•</span>
+            <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
                 href="https://drive.google.com/file/d/1UXm7bKYU0_XL3mkk2TQxIgtl2JAvVfyQ/view?usp=sharing"
                 target="_blank"
                 rel="noopener"
-                className="text-ritewipe-primary hover:underline"
+                className="text-ritewipe-accent-1 hover:underline"
               >
                 OSAP (Now ADS) Instrument Cleaning Checklist
               </a>

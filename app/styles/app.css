@@ -90,6 +90,7 @@
 /* Responsive base font sizes to match WordPress */
 html {
   font-size: 14px; /* Mobile base */
+  font-weight: 500;
 }
 
 /* Tablet - 600px and up */

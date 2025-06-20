@@ -472,12 +472,10 @@ function CartAside({
   cart: LayoutProps['cart'];
 }) {
   return (
-    <Suspense fallback={<p>Loading cart...</p>}>
-      <Await resolve={cart}>
-        {(cart) => {
-          return <CartMain cart={cart} open={open} setOpen={setOpen} />;
-        }}
-      </Await>
-    </Suspense>
+    <Await resolve={cart}>
+      {(cart) => {
+        return <CartMain cart={cart} open={open} setOpen={setOpen} />;
+      }}
+    </Await>
   );
 }
