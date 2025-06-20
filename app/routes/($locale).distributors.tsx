@@ -4,18 +4,6 @@ import {seoPayload} from '~/lib/seo.server';
 import Spacer from '~/components/Spacer';
 import Button from '~/components/Button';
 
-export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [];
-};
-
-export async function loader({
-  context: {env, withCache, storefront},
-}: LoaderFunctionArgs) {
-  const seo = seoPayload.purchaseOptions();
-
-  return defer({seo});
-}
-
 const dealers = [
   {
     name: 'Patterson Dental',
@@ -113,6 +101,33 @@ const dealers = [
     url: 'https://optimusdentalsupply.com/handpieces/ritewipe-handpiece-wipes-pre-sterilization-removes-99-99-of-blood-and-bacteria-5x7-100-pk/',
   },
 ];
+
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  // Create preload links for all dealer images
+  const imagePreloads = dealers.map((dealer) => ({
+    tagName: 'link' as const,
+    rel: 'preload',
+    as: 'image',
+    href: dealer.image,
+    type: dealer.image.endsWith('.webp')
+      ? 'image/webp'
+      : dealer.image.endsWith('.svg')
+      ? 'image/svg+xml'
+      : dealer.image.endsWith('.png')
+      ? 'image/png'
+      : 'image/jpeg',
+  }));
+
+  return imagePreloads;
+};
+
+export async function loader({
+  context: {env, withCache, storefront},
+}: LoaderFunctionArgs) {
+  const seo = seoPayload.purchaseOptions();
+
+  return defer({seo});
+}
 
 interface PartnerCardProps {
   name: string;
