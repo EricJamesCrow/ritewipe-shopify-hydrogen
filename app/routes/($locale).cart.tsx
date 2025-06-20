@@ -87,7 +87,7 @@ export async function action({request, context}: ActionFunctionArgs) {
         errors: errors || [
           {
             message:
-              'Unable to add item to cart. You may have reached the maximum quantity limit.',
+              'Unable to add item to cart. You may have reached the maximum quantity limit of 12 items.',
           },
         ],
       },
