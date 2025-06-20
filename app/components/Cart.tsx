@@ -378,7 +378,7 @@ function CartSummary({
             </div>
             <div className="text-right">
               <p className="text-lg font-bold text-green-700">
-                Save ${promotionDetails.savings.toFixed(2)}
+                Saving ${promotionDetails.savings.toFixed(2)}
               </p>
               <p className="text-xs text-green-600">
                 {Math.round(

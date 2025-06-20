@@ -632,6 +632,71 @@ function ProductForm({
           />
         )}
       </VariantSelector>
+
+      {/* Quantity Selector */}
+      <div className="mt-4">
+        <label htmlFor="quantity" className="text-sm font-medium text-gray-700">
+          Quantity
+        </label>
+        <Listbox value={quantity} onChange={setQuantity}>
+          <div className="relative mt-1">
+            <Listbox.Button className="relative w-full cursor-pointer rounded-md bg-white border border-gray-300 py-2 pl-3 pr-10 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm">
+              <span className="block truncate">{quantity}</span>
+              <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                <ChevronUpDownIcon
+                  className="h-5 w-5 text-gray-400"
+                  aria-hidden="true"
+                />
+              </span>
+            </Listbox.Button>
+            <Transition
+              as={Fragment}
+              leave="transition ease-in duration-100"
+              leaveFrom="opacity-100"
+              leaveTo="opacity-0"
+            >
+              <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                {quantityOptions.map((option) => (
+                  <Listbox.Option
+                    key={option}
+                    className={({active}) =>
+                      classNames(
+                        active ? 'bg-blue-600 text-white' : 'text-gray-900',
+                        'relative cursor-pointer select-none py-2 pl-3 pr-9',
+                      )
+                    }
+                    value={option}
+                  >
+                    {({selected, active}) => (
+                      <>
+                        <span
+                          className={classNames(
+                            selected ? 'font-medium' : 'font-normal',
+                            'block truncate',
+                          )}
+                        >
+                          {option}
+                        </span>
+                        {selected ? (
+                          <span
+                            className={classNames(
+                              active ? 'text-white' : 'text-blue-600',
+                              'absolute inset-y-0 right-0 flex items-center pr-3',
+                            )}
+                          >
+                            <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                        ) : null}
+                      </>
+                    )}
+                  </Listbox.Option>
+                ))}
+              </Listbox.Options>
+            </Transition>
+          </div>
+        </Listbox>
+      </div>
+
       {/* 3 + 2 Promotion */}
       <PromotionButton
         disabled={!selectedVariant || !selectedVariant.availableForSale}
@@ -649,75 +714,9 @@ function ProductForm({
         {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
       </PromotionButton>
 
-      {/* Quantity and Add to Cart */}
-      <div className="flex gap-3 items-stretch">
-        {/* Quantity Selector */}
-        <div className="w-24">
-          <Listbox value={quantity} onChange={setQuantity}>
-            <div className="relative">
-              <Listbox.Button className="relative w-full h-full cursor-pointer rounded-md bg-gray-50 border border-gray-300 py-3 pl-3 pr-8 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm">
-                <span className="block truncate font-medium">{quantity}</span>
-                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                  <ChevronUpDownIcon
-                    className="h-4 w-4 text-gray-400"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Listbox.Button>
-              <Transition
-                as={Fragment}
-                leave="transition ease-in duration-100"
-                leaveFrom="opacity-100"
-                leaveTo="opacity-0"
-              >
-                <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                  {quantityOptions.map((option) => (
-                    <Listbox.Option
-                      key={option}
-                      className={({active}) =>
-                        classNames(
-                          active ? 'bg-blue-600 text-white' : 'text-gray-900',
-                          'relative cursor-pointer select-none py-2 pl-3 pr-9',
-                        )
-                      }
-                      value={option}
-                    >
-                      {({selected, active}) => (
-                        <>
-                          <span
-                            className={classNames(
-                              selected ? 'font-medium' : 'font-normal',
-                              'block truncate',
-                            )}
-                          >
-                            {option}
-                          </span>
-                          {selected ? (
-                            <span
-                              className={classNames(
-                                active ? 'text-white' : 'text-blue-600',
-                                'absolute inset-y-0 right-0 flex items-center pr-3',
-                              )}
-                            >
-                              <CheckIcon
-                                className="h-4 w-4"
-                                aria-hidden="true"
-                              />
-                            </span>
-                          ) : null}
-                        </>
-                      )}
-                    </Listbox.Option>
-                  ))}
-                </Listbox.Options>
-              </Transition>
-            </div>
-          </Listbox>
-        </div>
-
-        {/* Add to Cart Button */}
+      {/* Add to Cart Button */}
+      <div className="mt-4">
         <AddToCartButton
-          className="flex-1"
           disabled={!selectedVariant || !selectedVariant.availableForSale}
           lines={
             selectedVariant
