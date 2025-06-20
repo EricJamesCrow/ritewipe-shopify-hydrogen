@@ -6,7 +6,9 @@ import {
   type MetaFunction,
   type FetcherWithComponents,
 } from '@remix-run/react';
-import {Suspense, useEffect, useState} from 'react';
+import {Suspense, useEffect, useState, Fragment} from 'react';
+import {Listbox, Transition} from '@headlessui/react';
+import {CheckIcon, ChevronUpDownIcon} from '@heroicons/react/20/solid';
 import type {
   ProductFragment,
   ProductVariantsQuery,
@@ -42,38 +44,6 @@ import Spinner from '~/components/Spinner';
 
 // utils
 import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
-
-// RiteWipe brand colors for product options
-const riteWipeColors = {
-  primary: {
-    ringClass: 'ring-[#0047BB]',
-    bgClass: 'bg-[#0047BB]',
-  },
-  secondary: {
-    ringClass: 'ring-[#3F4444]',
-    bgClass: 'bg-[#3F4444]',
-  },
-  accent1: {
-    ringClass: 'ring-[#001489]',
-    bgClass: 'bg-[#001489]',
-  },
-  accent3: {
-    ringClass: 'ring-ritewipe-accent-3',
-    bgClass: 'bg-ritewipe-accent-3',
-  },
-  black: {
-    ringClass: 'ring-[#101820]',
-    bgClass: 'bg-[#101820]',
-  },
-  white: {
-    ringClass: 'ring-[#FFFFFF]',
-    bgClass: 'bg-[#FFFFFF]',
-  },
-  Default: {
-    ringClass: 'ring-gray-300',
-    bgClass: 'bg-gray-300',
-  },
-};
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadLinks =
@@ -351,7 +321,7 @@ function ProductMain({
             {/* Promotion Display */}
             {(() => {
               const promotionMetafield = product.metafields?.find(
-                (m) => m.key === 'promo_auto_discount',
+                (m) => m?.key === 'promo_auto_discount',
               );
 
               if (
@@ -490,34 +460,6 @@ function ProductMain({
   );
 }
 
-// function DisplayStock({
-//   selectedVariant,
-// }: {
-//   selectedVariant: ProductFragment['selectedVariant'];
-// }) {
-//   if (selectedVariant && selectedVariant?.product.isGiftCard)
-//     return <StockBadge />;
-//   return (
-//     <>
-//       {selectedVariant && selectedVariant.quantityAvailable ? (
-//         selectedVariant.quantityAvailable > 0 ? (
-//           selectedVariant.quantityAvailable < 5 ? (
-//             <p className="text-red-600 font-semibold">
-//               Only {selectedVariant.quantityAvailable} left in stock
-//             </p>
-//           ) : (
-//             <StockBadge />
-//           )
-//         ) : (
-//           <StockBadge inStock={false} />
-//         )
-//       ) : (
-//         <StockBadge inStock={false} />
-//       )}
-//     </>
-//   );
-// }
-
 function ProductPrice({
   selectedVariant,
 }: {
@@ -572,7 +514,7 @@ function ProductImageGallery({
   selectedVariant: ProductFragment['selectedVariant'];
   publicUrl: string;
 }) {
-  const media = product.media?.edges.map((edge) => edge.node) || [];
+  const media = product.media?.edges.map((edge: any) => edge.node) || [];
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
 
   return (
@@ -580,7 +522,7 @@ function ProductImageGallery({
       {/* Media selector (thumbnails) */}
       <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
         <Tab.List className="grid grid-cols-4 gap-6">
-          {media.map((item, index) => (
+          {media.map((item: any, index: number) => (
             <Tab
               key={item.id}
               className="relative flex h-16 sm:h-24 items-center justify-center bg-white hover:bg-gray-50 focus:outline-none"
@@ -623,7 +565,7 @@ function ProductImageGallery({
       {/* Media viewer (main display) */}
       <Tab.Panels>
         <MotionWrapper>
-          {media.map((item) => (
+          {media.map((item: any) => (
             <Tab.Panel key={item.id}>
               <div className="relative">
                 {isNew && (
@@ -661,112 +603,6 @@ function ProductImageGallery({
   );
 }
 
-function SmallProductImage({image}: {image: ProductVariantFragment['image']}) {
-  if (!image) {
-    return <div className="product-image" />;
-  }
-  return (
-    <Tab
-      key={image.id}
-      className="relative flex h-16 sm:h-24 cursor-pointer items-center justify-center bg-white text-sm font-medium uppercase text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-opacity-50 focus:ring-offset-4 focus:ring-0 hover:no-underline"
-    >
-      {({selected}) => (
-        <>
-          <span className="absolute inset-0 overflow-hidden">
-            <img
-              src={image.url}
-              key={image.id}
-              alt={image.altText || 'Product Image'}
-              style={{aspectRatio: '1/1'}}
-              width={130}
-              height={96}
-              loading="eager"
-              className="h-full w-full object-cover object-center"
-            />
-          </span>
-          <span
-            className={classNames(
-              selected ? 'ring-blue-500' : 'ring-transparent',
-              'pointer-events-none absolute inset-0 ring-2 ring-offset-2',
-            )}
-            aria-hidden="true"
-          />
-        </>
-      )}
-    </Tab>
-  );
-}
-
-function ProductImage({
-  image,
-  loading,
-  isNew = false,
-  onImageLoad,
-  product,
-}: {
-  image: ProductVariantFragment['image'];
-  loading?: 'eager' | 'lazy';
-  isNew?: boolean;
-  onImageLoad?: () => void;
-  product: ProductFragment;
-}) {
-  const [loaded, setLoaded] = useState(false);
-  const isSquare =
-    product.productType === 'hat' ||
-    product.productType === 'sunglasses' ||
-    product.productType === 'Sandals';
-
-  useEffect(() => {
-    if (loaded && onImageLoad) {
-      onImageLoad();
-    }
-  }, [loaded, onImageLoad]);
-
-  return (
-    <Tab.Panel key={image?.id ?? null}>
-      {image && (
-        <div className="relative">
-          {isNew && (
-            <div className="absolute top-0 right-0 m-2 sm:m-4">
-              <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs sm:text-base font-medium text-blue-700 shadow-md">
-                New
-              </span>
-            </div>
-          )}
-
-          {isSquare ? (
-            <img
-              src={image.url}
-              key={image?.id}
-              alt={image.altText || 'Product Image'}
-              width={400}
-              height={400}
-              onLoad={() => setLoaded(true)}
-              style={{aspectRatio: '1/1'}}
-              className="h-full w-full object-cover object-center"
-              loading={loading}
-              sizes="(min-width: px) -64px, (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)"
-            />
-          ) : (
-            <img
-              src={image.url}
-              key={image?.id}
-              alt={image.altText || 'Product Image'}
-              width={400}
-              height={400}
-              onLoad={() => setLoaded(true)}
-              style={{aspectRatio: '1/1'}}
-              className="h-full w-full object-contain object-center"
-              loading={loading}
-              sizes="(min-width: px) -64px, (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)"
-            />
-          )}
-        </div>
-      )}
-    </Tab.Panel>
-  );
-}
-
 function ProductForm({
   product,
   selectedVariant,
@@ -774,14 +610,18 @@ function ProductForm({
 }: {
   product: ProductFragment;
   selectedVariant: ProductFragment['selectedVariant'];
-  variants: Array<ProductVariantFragment>;
+  variants: ProductVariantsQuery;
 }) {
+  const [quantity, setQuantity] = useState(1);
+  const quantityOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
   return (
-    <div className="mt-6 min-w-full">
+    <div className="mt-6 min-w-full space-y-4">
+      {/* Variant Selector */}
       <VariantSelector
         handle={product.handle}
         options={product.options}
-        variants={variants}
+        variants={variants.product?.variants.nodes || []}
       >
         {({option}) => (
           <ProductOptions
@@ -809,22 +649,103 @@ function ProductForm({
         {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
       </PromotionButton>
 
-      {/* Add to Cart */}
-      <AddToCartButton
-        disabled={!selectedVariant || !selectedVariant.availableForSale}
-        lines={
-          selectedVariant
-            ? [
-                {
-                  merchandiseId: selectedVariant.id,
-                  quantity: 1,
-                },
-              ]
-            : []
-        }
-      >
-        {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
-      </AddToCartButton>
+      {/* Quantity and Add to Cart */}
+      <div className="flex gap-3 items-stretch">
+        {/* Quantity Selector */}
+        <div className="w-24">
+          <Listbox value={quantity} onChange={setQuantity}>
+            <div className="relative">
+              <Listbox.Button className="relative w-full h-full cursor-pointer rounded-md bg-gray-50 border border-gray-300 py-3 pl-3 pr-8 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm">
+                <span className="block truncate font-medium">{quantity}</span>
+                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                  <ChevronUpDownIcon
+                    className="h-4 w-4 text-gray-400"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Listbox.Button>
+              <Transition
+                as={Fragment}
+                leave="transition ease-in duration-100"
+                leaveFrom="opacity-100"
+                leaveTo="opacity-0"
+              >
+                <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                  {quantityOptions.map((option) => (
+                    <Listbox.Option
+                      key={option}
+                      className={({active}) =>
+                        classNames(
+                          active ? 'bg-blue-600 text-white' : 'text-gray-900',
+                          'relative cursor-pointer select-none py-2 pl-3 pr-9',
+                        )
+                      }
+                      value={option}
+                    >
+                      {({selected, active}) => (
+                        <>
+                          <span
+                            className={classNames(
+                              selected ? 'font-medium' : 'font-normal',
+                              'block truncate',
+                            )}
+                          >
+                            {option}
+                          </span>
+                          {selected ? (
+                            <span
+                              className={classNames(
+                                active ? 'text-white' : 'text-blue-600',
+                                'absolute inset-y-0 right-0 flex items-center pr-3',
+                              )}
+                            >
+                              <CheckIcon
+                                className="h-4 w-4"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          ) : null}
+                        </>
+                      )}
+                    </Listbox.Option>
+                  ))}
+                </Listbox.Options>
+              </Transition>
+            </div>
+          </Listbox>
+        </div>
+
+        {/* Add to Cart Button */}
+        <AddToCartButton
+          className="flex-1"
+          disabled={!selectedVariant || !selectedVariant.availableForSale}
+          lines={
+            selectedVariant
+              ? [
+                  {
+                    merchandiseId: selectedVariant.id,
+                    quantity: quantity,
+                  },
+                ]
+              : []
+          }
+          analytics={{
+            products: [
+              {
+                productGid: product.id,
+                variantGid: selectedVariant?.id || '',
+                name: product.title,
+                variantName: selectedVariant?.title || '',
+                brand: product.vendor,
+                price: selectedVariant?.price.amount || '0',
+                quantity: quantity,
+              },
+            ],
+          }}
+        >
+          {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
+        </AddToCartButton>
+      </div>
 
       {/* Shop Pay Button */}
       {/* {selectedVariant && selectedVariant.availableForSale && (
@@ -859,176 +780,38 @@ function ProductOptions({
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-medium text-gray-900">{option.name}</h2>
       </div>
-
-      {option.name === 'Color' && (
-        <div className="mt-2 flex items-center space-x-3">
-          {option.values.map(({value, isAvailable, isActive, to}) => {
-            const {ringClass, bgClass} =
-              riteWipeColors[value.toLowerCase().replace(/[\s\/-]/g, '')] ||
-              riteWipeColors['Default'];
-            return (
-              <div
-                key={option.name}
-                className="flex flex-col gap-2 h-16 min-w-16"
-              >
-                <Link
-                  onClick={(e) => {
-                    if (!isAvailable) {
-                      e.preventDefault();
-                    }
-                  }}
-                  className={classNames(
-                    isAvailable
-                      ? 'cursor-pointer focus:outline-none'
-                      : 'cursor-not-allowed opacity-5',
-                    'relative -m-0.5 flex items-center justify-center rounded-full p-0.5',
-                  )}
-                  key={option.name + value}
-                  prefetch="intent"
-                  preventScrollReset
-                  replace
-                  to={to}
-                >
-                  <div className="flex flex-col items-center gap-2">
-                    <span className="sr-only">{value}</span>
-                    <span
-                      aria-hidden="true"
-                      className={classNames(
-                        ringClass,
-                        bgClass,
-                        isActive ? 'ring-offset-1 ring-2 p-0.5' : '',
-                        'h-8 w-8 rounded-full border border-black border-opacity-10',
-                      )}
-                    />
-                    <p className="text-xs text-center">{value}</p>
-                  </div>
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {option.name === 'Size' && (
-        <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {option.values.map(({value, isAvailable, isActive, to}) => {
-            return (
-              <Link
-                onClick={(e) => {
-                  if (!isAvailable) {
-                    e.preventDefault();
-                  }
-                }}
-                className={classNames(
-                  isAvailable
-                    ? 'cursor-pointer focus:outline-none'
-                    : 'cursor-not-allowed opacity-25',
-                  isActive
-                    ? 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-                    : '',
-                  isActive
-                    ? 'border-transparent bg-blue-600 text-white hover:bg-blue-700'
-                    : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
-                  'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
-                )}
-                key={option.name + value}
-                prefetch="intent"
-                preventScrollReset
-                replace
-                to={to}
-              >
-                {value}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-
-      {option.name === 'Amount' && (
-        <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {option.values.map(({value, isAvailable, isActive, to}) => {
-            return (
-              <Link
-                onClick={(e) => {
-                  if (!isAvailable) {
-                    e.preventDefault();
-                  }
-                }}
-                className={classNames(
-                  isAvailable
-                    ? 'cursor-pointer focus:outline-none'
-                    : 'cursor-not-allowed opacity-25',
-                  isActive
-                    ? 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-                    : '',
-                  isActive
-                    ? 'border-transparent bg-blue-600 text-white hover:bg-blue-700'
-                    : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
-                  'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
-                )}
-                key={option.name + value}
-                prefetch="intent"
-                preventScrollReset
-                replace
-                to={to}
-              >
-                {value}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-
-      {option.name === 'Style' && (
-        <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {option.values.map(({value, isAvailable, isActive, to}) => {
-            const variantImage = getVariantImageByTitle(value);
-            return (
-              <Link
-                onClick={(e) => {
-                  if (!isAvailable) {
-                    e.preventDefault();
-                  }
-                }}
-                className={classNames(
-                  isAvailable
-                    ? 'cursor-pointer focus:outline-none'
-                    : 'cursor-not-allowed opacity-25',
-                  isActive ? 'ring-2 ring-blue-500 ring-offset-2' : '',
-                  'm-1', // Adjust margin as needed
-                  'flex flex-col outline-none items-center justify-center rounded-md overflow-hidden duration-300 ease-in-out transform hover:scale-105', // Ensuring that we are using flex-col for vertical stacking
-                )}
-                key={`${option.name}-${value}`}
-                prefetch="intent"
-                preventScrollReset
-                replace
-                to={to}
-              >
-                <div
-                  className={classNames(
-                    'w-full',
-                    'flex justify-center items-center',
-                    'rounded-md overflow-hidden',
-                  )}
-                >
-                  {variantImage ? (
-                    <Image
-                      src={variantImage.url}
-                      alt={variantImage.altText || 'Style Image'}
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="h-16 w-16 bg-gray-200 rounded-full flex items-center justify-center">
-                      <span>{value}</span>
-                    </div>
-                  )}
-                </div>
-                <div className="mt-2 text-xs text-center">{value}</div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+      <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-6">
+        {option.values.map(({value, isAvailable, isActive, to}) => {
+          return (
+            <Link
+              onClick={(e) => {
+                if (!isAvailable) {
+                  e.preventDefault();
+                }
+              }}
+              className={classNames(
+                isAvailable
+                  ? 'cursor-pointer focus:outline-none'
+                  : 'cursor-not-allowed opacity-25',
+                isActive
+                  ? 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+                  : '',
+                isActive
+                  ? 'border-transparent bg-blue-600 text-white hover:bg-blue-700'
+                  : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
+                'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
+              )}
+              key={option.name + value}
+              prefetch="intent"
+              preventScrollReset
+              replace
+              to={to}
+            >
+              {value}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }
