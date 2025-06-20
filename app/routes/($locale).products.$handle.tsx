@@ -230,7 +230,7 @@ function ProductMain({
             <h1 className="text-3xl font-helvetica font-bold tracking-tight text-ritewipe-secondary">
               {title}
             </h1>
-            <span className="text-xl text-ritewipe-secondary">
+            <span className="text-xl text-ritewipe-secondary font-helvetica">
               {product.vendor}
             </span>
             <div className="mt-3">
@@ -256,19 +256,21 @@ function ProductMain({
                   <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-blue-900 font-bold text-lg">
+                        <p className="text-blue-900 font-bold text-lg font-montserrat">
                           Buy 3, Get 2 Free!
                         </p>
-                        <p className="text-blue-700 text-sm mt-1">
+                        <p className="text-blue-700 text-sm mt-1 font-helvetica">
                           Only ${pricePerPouch.toFixed(2)} per pouch when you
                           buy 3
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-green-600 font-semibold">
+                        <p className="text-green-600 font-semibold font-helvetica">
                           Save ${savings.toFixed(2)}
                         </p>
-                        <p className="text-xs text-gray-600">on 5 pouches</p>
+                        <p className="text-xs text-gray-600 font-helvetica">
+                          on 5 pouches
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -282,7 +284,7 @@ function ProductMain({
               <h3 className="sr-only">Description</h3>
 
               <div
-                className="space-y-6 font-montserrat [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
+                className="space-y-6 font-helvetica text-base text-ritewipe-secondary [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
                 dangerouslySetInnerHTML={{__html: descriptionHtml}}
               />
             </div>
@@ -321,9 +323,11 @@ function ProductMain({
           </div>
 
           {/* Description Section */}
-          <div className="mt-10 border-t border-gray-200 pt-10">
-            <h3 className="text-sm font-medium text-gray-900">Description</h3>
-            <div className="mt-4 space-y-4 text-sm text-gray-500">
+          <div className="mt-10 border-t border-gray-200 pt-10 lg:col-span-2">
+            <h3 className="text-lg font-semibold font-montserrat text-ritewipe-secondary mb-4">
+              Description
+            </h3>
+            <div className="mt-4 space-y-4 text-base font-helvetica text-ritewipe-secondary leading-relaxed">
               <p>
                 RiteWipe is revolutionizing dental instrument care with a
                 first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
@@ -347,18 +351,20 @@ function ProductMain({
           </div>
 
           {/* Why RiteWipe Section */}
-          <div className="mt-10 border-t border-gray-200 pt-10">
-            <h3 className="text-sm font-medium text-gray-900">Why RiteWipe?</h3>
+          <div className="mt-10 border-t border-gray-200 pt-10 lg:col-span-2">
+            <h3 className="text-lg font-semibold font-montserrat text-ritewipe-secondary mb-4">
+              Why RiteWipe?
+            </h3>
             <div className="mt-4">
-              <p className="text-sm font-medium text-gray-900 mb-4">
+              <p className="text-base font-helvetica text-ritewipe-secondary mb-4">
                 Treat your handpieces the Rite Way and enjoy these benefits:
               </p>
               <ul
                 role="list"
-                className="list-disc space-y-2 pl-5 text-sm/6 text-gray-500 marker:text-gray-300"
+                className="list-disc space-y-3 pl-5 text-base font-helvetica text-ritewipe-secondary marker:text-ritewipe-primary"
               >
-                <li className="pl-2">
-                  <span className="font-medium text-gray-700">
+                <li className="pl-2 leading-relaxed">
+                  <span className="font-semibold">
                     Cost Savings & Reduced Repairs:
                   </span>{' '}
                   By avoiding harsh chemicals that corrode delicate handpieces,
@@ -380,7 +386,7 @@ function ProductMain({
                   wipe in the world.
                 </li>
               </ul>
-              <p className="mt-6 text-sm font-medium text-gray-900">
+              <p className="mt-6 text-base font-helvetica text-ritewipe-secondary">
                 Elevate your practice with RiteWipe—the only solution for dental
                 practices who prioritize patient safety, cost efficiency, and
                 doing things Rite.
@@ -389,17 +395,21 @@ function ProductMain({
           </div>
 
           {/* Key Benefits Section */}
-          <div className="mt-10 border-t border-gray-200 pt-10">
-            <h3 className="text-sm font-medium text-gray-900">Key Benefits</h3>
+          <div className="mt-10 border-t border-gray-200 pt-10 lg:col-span-2">
+            <h3 className="text-lg font-semibold font-montserrat text-ritewipe-secondary mb-4">
+              Key Benefits
+            </h3>
             <div className="mt-4">
-              <dl className="space-y-2">
+              <dl className="space-y-3">
                 {productSpecifications.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-2 gap-x-4 text-sm"
+                    className="grid grid-cols-2 gap-x-4 text-base font-helvetica"
                   >
-                    <dt className="font-medium text-gray-900">{spec.label}</dt>
-                    <dd className="text-gray-500">{spec.value}</dd>
+                    <dt className="font-semibold text-ritewipe-secondary">
+                      {spec.label}
+                    </dt>
+                    <dd className="text-ritewipe-secondary">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
