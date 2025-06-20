@@ -47,7 +47,7 @@ import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadLinks =
-    data?.product.images.edges?.map((edge) => ({
+    data?.product.images.edges?.map((edge: any) => ({
       tagName: 'link',
       rel: 'preload',
       href: edge.node.url,
@@ -213,86 +213,6 @@ function ProductMain({
     {label: 'Safety', value: 'No harsh chemicals or stronge odors'},
     {label: 'Shelf Life', value: '3 Years'},
   ];
-  const productFeatures = {
-    details: [
-      {
-        name: 'Description',
-        content: `
-          <div>
-            RiteWipe is revolutionizing dental instrument care with a
-            first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
-            solution that addresses critical gaps in pre-sterilization
-            practices. Developed by a team with over 200 years of collective
-            dental industry experience, RiteWipe ensures compliance, safety,
-            and longevity for dental handpieces by removing over 99.99% of blood
-            and bacterial contaminants without harsh chemicals, protecting
-            them from corrosion.
-          </div>
-          <div>
-          Unlike traditional disinfectants that damage sensitive internal components, RiteWipe helps preserve device integrity, reducing costly repairs and improving operational efficiency. Through rigorous testing and validation, RiteWipe has earned the trust of industry leaders, providing dental professionals with peace of mind and a reliable path to safer, more efficient patient care.
-          </div>
-        `,
-        type: 'html',
-      },
-      {
-        name: 'Why RiteWipe?',
-        content: (
-          <>
-            <div className="mb-4">
-              <p className="font-semibold text-base mb-3">
-                Treat your handpieces the Rite Way and enjoy these benefits:
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <div>
-                <h4 className="font-semibold text-sm mb-2">
-                  Cost Savings & Reduced Repairs
-                </h4>
-                <p className="text-sm text-gray-700">
-                  By avoiding harsh chemicals that corrode delicate handpieces,
-                  RiteWipe reduces repair frequency and costs by over 65%*.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-semibold text-sm mb-2">Enhanced Safety</h4>
-                <p className="text-sm text-gray-700">
-                  Our wipes are over 100 times safer than disinfectants*, and
-                  over 50 times safer than soap* reducing unnecessary exposure
-                  to harsh chemicals for patients and staff.
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-semibold text-sm mb-2">
-                  Regulatory Compliance
-                </h4>
-                <p className="text-sm text-gray-700">
-                  RiteWipe is the ONLY regulatory compliant handpiece cleaning
-                  wipe in the world.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-gray-200">
-              <p className="text-sm font-medium text-gray-900">
-                Elevate your practice with RiteWipe—the only solution for dental
-                practices who prioritize patient safety, cost efficiency, and
-                doing things Rite.
-              </p>
-            </div>
-          </>
-        ),
-        type: 'react',
-      },
-      {
-        name: 'Key Benefits',
-        content: productSpecifications,
-        type: 'specifications',
-      },
-    ],
-  };
 
   return (
     <div className="bg-white">
@@ -381,7 +301,7 @@ function ProductMain({
                 <ProductForm
                   product={product}
                   selectedVariant={selectedVariant}
-                  variants={[]}
+                  variants={{} as ProductVariantsQuery}
                 />
               }
             >
@@ -393,67 +313,98 @@ function ProductMain({
                   <ProductForm
                     product={product}
                     selectedVariant={selectedVariant}
-                    variants={data.product?.variants.nodes || []}
+                    variants={data}
                   />
                 )}
               </Await>
             </Suspense>
           </div>
 
-          {/* Product Features */}
-          <section aria-labelledby="details-heading" className="mt-12">
-            <h2 id="details-heading" className="sr-only">
-              Additional details
-            </h2>
-
-            <div className="divide-y divide-gray-200 border-t border-gray-200">
-              {productFeatures.details.map((detail) => (
-                <Disclosure key={detail.name} as="div">
-                  <h3>
-                    <Disclosure.Button className="group relative flex w-full items-center justify-between py-6 text-left">
-                      <span className="text-xl font-medium text-gray-900 group-data-open:text-indigo-600">
-                        {detail.name}
-                      </span>
-                      <span className="ml-6 flex items-center">
-                        <PlusIcon
-                          aria-hidden="true"
-                          className="block size-6 text-gray-400 group-hover:text-gray-500 group-data-open:hidden"
-                        />
-                        <MinusIcon
-                          aria-hidden="true"
-                          className="hidden size-6 text-indigo-400 group-hover:text-indigo-500 group-data-open:block"
-                        />
-                      </span>
-                    </Disclosure.Button>
-                  </h3>
-                  <Disclosure.Panel className="pb-6">
-                    {detail.type === 'html' ? (
-                      <div
-                        dangerouslySetInnerHTML={{__html: detail.content}}
-                        className="px-6 space-y-4 text-sm text-gray-700"
-                      />
-                    ) : detail.type === 'react' ? (
-                      <div className="px-6">{detail.content}</div>
-                    ) : (
-                      <dl className="px-6 space-y-2">
-                        {detail.content.map((spec) => (
-                          <div
-                            key={spec.label}
-                            className="grid grid-cols-2 gap-x-4 text-sm"
-                          >
-                            <dt className="font-medium text-gray-900">
-                              {spec.label}
-                            </dt>
-                            <dd className="text-gray-700">{spec.value}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-                  </Disclosure.Panel>
-                </Disclosure>
-              ))}
+          {/* Description Section */}
+          <div className="mt-10 border-t border-gray-200 pt-10">
+            <h3 className="text-sm font-medium text-gray-900">Description</h3>
+            <div className="mt-4 space-y-4 text-sm text-gray-500">
+              <p>
+                RiteWipe is revolutionizing dental instrument care with a
+                first-to-market CDC, AAMI/ANSI, and ADS compliant cleaning
+                solution that addresses critical gaps in pre-sterilization
+                practices. Developed by a team with over 200 years of collective
+                dental industry experience, RiteWipe ensures compliance, safety,
+                and longevity for dental handpieces by removing over 99.99% of
+                blood and bacterial contaminants without harsh chemicals,
+                protecting them from corrosion.
+              </p>
+              <p>
+                Unlike traditional disinfectants that damage sensitive internal
+                components, RiteWipe helps preserve device integrity, reducing
+                costly repairs and improving operational efficiency. Through
+                rigorous testing and validation, RiteWipe has earned the trust
+                of industry leaders, providing dental professionals with peace
+                of mind and a reliable path to safer, more efficient patient
+                care.
+              </p>
             </div>
-          </section>
+          </div>
+
+          {/* Why RiteWipe Section */}
+          <div className="mt-10 border-t border-gray-200 pt-10">
+            <h3 className="text-sm font-medium text-gray-900">Why RiteWipe?</h3>
+            <div className="mt-4">
+              <p className="text-sm font-medium text-gray-900 mb-4">
+                Treat your handpieces the Rite Way and enjoy these benefits:
+              </p>
+              <ul
+                role="list"
+                className="list-disc space-y-2 pl-5 text-sm/6 text-gray-500 marker:text-gray-300"
+              >
+                <li className="pl-2">
+                  <span className="font-medium text-gray-700">
+                    Cost Savings & Reduced Repairs:
+                  </span>{' '}
+                  By avoiding harsh chemicals that corrode delicate handpieces,
+                  RiteWipe reduces repair frequency and costs by over 65%*.
+                </li>
+                <li className="pl-2">
+                  <span className="font-medium text-gray-700">
+                    Enhanced Safety:
+                  </span>{' '}
+                  Our wipes are over 100 times safer than disinfectants*, and
+                  over 50 times safer than soap* reducing unnecessary exposure
+                  to harsh chemicals for patients and staff.
+                </li>
+                <li className="pl-2">
+                  <span className="font-medium text-gray-700">
+                    Regulatory Compliance:
+                  </span>{' '}
+                  RiteWipe is the ONLY regulatory compliant handpiece cleaning
+                  wipe in the world.
+                </li>
+              </ul>
+              <p className="mt-6 text-sm font-medium text-gray-900">
+                Elevate your practice with RiteWipe—the only solution for dental
+                practices who prioritize patient safety, cost efficiency, and
+                doing things Rite.
+              </p>
+            </div>
+          </div>
+
+          {/* Key Benefits Section */}
+          <div className="mt-10 border-t border-gray-200 pt-10">
+            <h3 className="text-sm font-medium text-gray-900">Key Benefits</h3>
+            <div className="mt-4">
+              <dl className="space-y-2">
+                {productSpecifications.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="grid grid-cols-2 gap-x-4 text-sm"
+                  >
+                    <dt className="font-medium text-gray-900">{spec.label}</dt>
+                    <dd className="text-gray-500">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -495,12 +446,12 @@ function ProductPrice({
             </span>
           )}
         </>
-      ) : (
+      ) : selectedVariant?.price ? (
         <Money
-          data={selectedVariant?.price}
+          data={selectedVariant.price}
           className="text-3xl font-bold text-gray-900"
         />
-      )}
+      ) : null}
     </div>
   );
 }
@@ -514,7 +465,8 @@ function ProductImageGallery({
   selectedVariant: ProductFragment['selectedVariant'];
   publicUrl: string;
 }) {
-  const media = product.media?.edges.map((edge: any) => edge.node) || [];
+  const media =
+    (product as any).media?.edges.map((edge: any) => edge.node) || [];
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
 
   return (
@@ -589,7 +541,6 @@ function ProductImageGallery({
                     <Video
                       data={item}
                       previewImageOptions={{width: 800, height: 800}}
-                      sourceProps={{type: 'video/mp4'}}
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -628,7 +579,7 @@ function ProductForm({
             key={option.name}
             option={option}
             brand={product.vendor}
-            variants={variants}
+            variants={variants.product?.variants.nodes || []}
           />
         )}
       </VariantSelector>
