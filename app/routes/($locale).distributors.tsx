@@ -61,7 +61,7 @@ const dealers = [
   {
     name: 'DHP Supply',
     image:
-      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/DHP-Logo-Phone-Web_-Blue-@-Bottom.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/DHP-Logo.png',
     url: 'https://www.dhpsupply.com/item/280-121100/RiteWipe-Handpiece-Cleaning/',
   },
   {
