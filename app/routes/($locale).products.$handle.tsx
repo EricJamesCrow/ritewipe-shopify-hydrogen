@@ -567,7 +567,7 @@ function ProductForm({
   const quantityOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   return (
-    <div className="mt-6 min-w-full space-y-4">
+    <div className="mt-6 min-w-full space-y-2">
       {/* Variant Selector */}
       <VariantSelector
         handle={product.handle}
