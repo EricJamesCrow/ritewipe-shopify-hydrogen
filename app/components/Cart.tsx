@@ -373,7 +373,7 @@ function CartSummary({
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-green-800">
-                🎉 Buy 3, Get 2 Free Applied!
+                Buy 3, Get 2 Free Applied!
               </p>
             </div>
             <div className="text-right">

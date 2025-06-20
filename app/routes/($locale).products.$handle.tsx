@@ -337,7 +337,7 @@ function ProductMain({
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-blue-900 font-bold text-lg">
-                          🎉 Buy 3, Get 2 Free!
+                          Buy 3, Get 2 Free!
                         </p>
                         <p className="text-blue-700 text-sm mt-1">
                           Only ${pricePerPouch.toFixed(2)} per pouch when you
