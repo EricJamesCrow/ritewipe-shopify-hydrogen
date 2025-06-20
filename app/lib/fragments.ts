@@ -47,6 +47,14 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          metafields(identifiers: [
+            {namespace: "custom", key: "promo_auto_discount"}
+          ]) {
+            id
+            key
+            namespace
+            value
+          }
         }
         selectedOptions {
           name

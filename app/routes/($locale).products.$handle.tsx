@@ -30,7 +30,6 @@ import {getVariantUrl} from '~/lib/variants';
 import {classNames} from '~/lib/tailwind';
 import {seoPayload} from '~/lib/seo.server';
 import {Disclosure, Tab} from '@headlessui/react';
-import {StarIcon} from '@heroicons/react/20/solid';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
 // state management
@@ -38,7 +37,6 @@ import useStore from '~/store/useStore';
 import {useShallow} from 'zustand/react/shallow';
 
 // components
-import {Reviews, getReviewsSummary, type Review} from '~/components/Reviews';
 import MotionWrapper from '~/components/MotionWrapper';
 import Spinner from '~/components/Spinner';
 
@@ -225,9 +223,7 @@ function ProductMain({
   variants: ProductVariantsQuery;
   publicUrl: string;
 }) {
-  const {title, descriptionHtml, metafields} = product;
-  const [reviews, setReviews] = useState([] as Review[]);
-  const reviewsSummary = getReviewsSummary(reviews);
+  const {title, descriptionHtml} = product;
   const productSpecifications = [
     {label: 'Form', value: 'Ready to use pre-moistened wipe'},
     {
@@ -328,13 +324,6 @@ function ProductMain({
     ],
   };
 
-  // useEffect is a workaround so that reviews are updated when the product changes
-  useEffect(() => {
-    setReviews(
-      JSON.parse((metafields[0]?.value as string) ?? '[]') as Review[],
-    );
-  }, [product.handle, metafields]);
-  // TODO: move any other review related code into Reviews.tsx component folder
   return (
     <div className="bg-white">
       <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6 sm:py-12 lg:max-w-[1440px] lg:px-8">
@@ -357,30 +346,6 @@ function ProductMain({
             <div className="mt-3">
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
-            </div>
-
-            {/* Reviews Summary */}
-            <div className="mt-3">
-              <h3 className="sr-only">Reviews</h3>
-              <div className="flex items-center">
-                <div className="flex items-center">
-                  {[0, 1, 2, 3, 4].map((rating) => (
-                    <StarIcon
-                      key={rating}
-                      className={classNames(
-                        reviewsSummary.average > rating
-                          ? 'text-blue-500'
-                          : 'text-gray-300',
-                        'h-5 w-5 flex-shrink-0',
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="sr-only">
-                  {reviewsSummary.average} out of 5 stars
-                </p>
-              </div>
             </div>
 
             {/* Description and details */}
@@ -480,13 +445,6 @@ function ProductMain({
               ))}
             </div>
           </section>
-        </div>
-        <div className="flex flex-col mt-16 gap-8">
-          <Reviews
-            reviews={reviewsSummary}
-            productId={product.id}
-            setReviews={setReviews}
-          />
         </div>
       </div>
     </div>
@@ -1043,7 +1001,6 @@ function AddToCartButton({
   lines,
   className,
   showBuyNow = false,
-  showPromo = true,
 }: {
   analytics?: unknown;
   children: React.ReactNode;
@@ -1051,7 +1008,6 @@ function AddToCartButton({
   lines: CartLineInput[];
   className?: string;
   showBuyNow?: boolean;
-  showPromo?: boolean;
 }) {
   const {setCartOpen} = useStore(
     useShallow((state) => ({
@@ -1257,51 +1213,12 @@ const PRODUCT_FRAGMENT = `#graphql
       values
     }
     metafields(identifiers: [
-      {namespace: "custom", key: "reviews"},
-      {namespace: "custom", key: "complete_the_look"}
+      {namespace: "custom", key: "promo_auto_discount"}
     ]) {
       id
       key
       namespace
       value
-      reference {
-        ... on Product {
-          id
-          title
-          vendor
-          handle
-          createdAt
-          descriptionHtml
-          description
-          options {
-            name
-            values
-          }
-          images(first: 1) {
-            edges {
-              node {
-                id
-                altText
-                url
-                height
-                width
-              }
-            }
-          }
-          selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
-            ...ProductVariant
-          }
-          variants(first: 250) {
-            nodes {
-              ...ProductVariant
-            }
-          }
-          seo {
-            description
-            title
-          }
-        }
-      }
     }
     images(first: 4) {
       edges {
