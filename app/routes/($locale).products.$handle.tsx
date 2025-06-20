@@ -650,23 +650,6 @@ function ProductForm({
         </Listbox>
       </div>
 
-      {/* 3 + 2 Promotion */}
-      <PromotionButton
-        disabled={!selectedVariant || !selectedVariant.availableForSale}
-        lines={
-          selectedVariant
-            ? [
-                {
-                  merchandiseId: selectedVariant.id,
-                  quantity: 5,
-                },
-              ]
-            : []
-        }
-      >
-        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
-      </PromotionButton>
-
       {/* Add to Cart Button */}
       <div className="mt-4">
         <AddToCartButton
@@ -698,6 +681,23 @@ function ProductForm({
           {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
         </AddToCartButton>
       </div>
+
+      {/* 3 + 2 Promotion */}
+      <PromotionButton
+        disabled={!selectedVariant || !selectedVariant.availableForSale}
+        lines={
+          selectedVariant
+            ? [
+                {
+                  merchandiseId: selectedVariant.id,
+                  quantity: 5,
+                },
+              ]
+            : []
+        }
+      >
+        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
+      </PromotionButton>
 
       {/* Shop Pay Button */}
       {/* {selectedVariant && selectedVariant.availableForSale && (
@@ -914,7 +914,7 @@ function PromotionButton({
                 type="submit"
                 onClick={() => setClicked(true)}
                 className={cn(
-                  `add-to-cart mt-8 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-ritewipe-accent-3 focus:ring-offset-2 ${
+                  `add-to-cart h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-ritewipe-accent-3 focus:ring-offset-2 ${
                     disabled || fetcher.state === 'submitting'
                       ? 'bg-ritewipe-accent-3/60 cursor-not-allowed'
                       : 'bg-ritewipe-accent-3 hover:bg-ritewipe-accent-3/80 transition-colors duration-200'
