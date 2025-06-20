@@ -60,8 +60,8 @@ const riteWipeColors = {
     bgClass: 'bg-[#001489]',
   },
   accent3: {
-    ringClass: 'ring-[#FF3EB5]',
-    bgClass: 'bg-[#FF3EB5]',
+    ringClass: 'ring-ritewipe-accent-3',
+    bgClass: 'bg-ritewipe-accent-3',
   },
   black: {
     ringClass: 'ring-[#101820]',
@@ -795,6 +795,22 @@ function ProductForm({
           />
         )}
       </VariantSelector>
+      {/* 3 + 2 Promotion */}
+      <PromotionButton
+        disabled={!selectedVariant || !selectedVariant.availableForSale}
+        lines={
+          selectedVariant
+            ? [
+                {
+                  merchandiseId: selectedVariant.id,
+                  quantity: 5,
+                },
+              ]
+            : []
+        }
+      >
+        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
+      </PromotionButton>
 
       {/* Add to Cart */}
       <AddToCartButton
@@ -1027,6 +1043,7 @@ function AddToCartButton({
   lines,
   className,
   showBuyNow = false,
+  showPromo = true,
 }: {
   analytics?: unknown;
   children: React.ReactNode;
@@ -1034,6 +1051,7 @@ function AddToCartButton({
   lines: CartLineInput[];
   className?: string;
   showBuyNow?: boolean;
+  showPromo?: boolean;
 }) {
   const {setCartOpen} = useStore(
     useShallow((state) => ({
@@ -1067,7 +1085,7 @@ function AddToCartButton({
                 type="submit"
                 onClick={() => setClicked(true)}
                 className={cn(
-                  `add-to-cart mt-8 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                  `add-to-cart mt-2 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
                     disabled || fetcher.state === 'submitting'
                       ? 'bg-blue-400 cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-700'
@@ -1117,6 +1135,70 @@ function AddToCartButton({
           }}
         </CartForm>
       )}
+    </>
+  );
+}
+
+function PromotionButton({
+  analytics,
+  children,
+  disabled,
+  lines,
+  className,
+}: {
+  analytics?: unknown;
+  children: React.ReactNode;
+  disabled?: boolean;
+  lines: CartLineInput[];
+  className?: string;
+}) {
+  const {setCartOpen} = useStore(
+    useShallow((state) => ({
+      setCartOpen: state.setCartOpen,
+    })),
+  );
+  const [clicked, setClicked] = useState(false);
+  return (
+    <>
+      <CartForm
+        route="/cart"
+        inputs={{lines}}
+        action={CartForm.ACTIONS.LinesAdd}
+      >
+        {(fetcher: FetcherWithComponents<any>) => {
+          useEffect(() => {
+            if (clicked && fetcher.state === 'idle') {
+              setCartOpen(true);
+              setClicked(false);
+            }
+          }, [clicked, fetcher.state]);
+
+          return (
+            <>
+              <input
+                name="analytics"
+                type="hidden"
+                value={JSON.stringify(analytics)}
+              />
+              <button
+                type="submit"
+                onClick={() => setClicked(true)}
+                className={cn(
+                  `add-to-cart mt-8 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-ritewipe-accent-3 focus:ring-offset-2 ${
+                    disabled || fetcher.state === 'submitting'
+                      ? 'bg-ritewipe-accent-3/60 cursor-not-allowed'
+                      : 'bg-ritewipe-accent-3 hover:bg-ritewipe-accent-3/80 transition-colors duration-200'
+                  }`,
+                  className,
+                )}
+                disabled={disabled ?? fetcher.state === 'submitting'}
+              >
+                {fetcher.state === 'submitting' ? <Spinner /> : children}
+              </button>
+            </>
+          );
+        }}
+      </CartForm>
     </>
   );
 }
