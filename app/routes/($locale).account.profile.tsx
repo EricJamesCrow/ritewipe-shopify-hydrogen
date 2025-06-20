@@ -113,7 +113,10 @@ function AccountProfile() {
         <legend>Personal information</legend>
         <fieldset>
           <div className="sm:col-span-3">
-            <label htmlFor="first-name" className="block text-sm font-medium leading-6 text-black">
+            <label
+              htmlFor="first-name"
+              className="block text-sm font-medium leading-6 text-black"
+            >
               First name
             </label>
             <div className="mt-2">
@@ -126,7 +129,7 @@ function AccountProfile() {
                 aria-label="First name"
                 defaultValue={customer.firstName ?? ''}
                 minLength={2}
-                className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"
+                className="min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -151,7 +154,11 @@ function AccountProfile() {
         ) : (
           <br />
         )}
-        <button type="submit" disabled={state !== 'idle'} className="inline-flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2">
+        <button
+          type="submit"
+          disabled={state !== 'idle'}
+          className="inline-flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
           {state !== 'idle' ? 'Updating' : 'Update'}
         </button>
       </Form>
@@ -166,64 +173,73 @@ export default function TailwindAccountProfile() {
   const customer = action?.customer ?? account?.customer;
 
   return (
-      <div className="grid mx-auto max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 pb-16 sm:px-6 md:grid-cols-3 lg:px-8">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Personal Information</h2>
-          <p className="mt-2 text-sm text-gray-500">
-            Use a permanent address where you can receive mail.
-          </p>
-        </div>
-
-        <Form className="md:col-span-2" method="PUT">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
-            <div className="sm:col-span-3">
-              <label htmlFor="first-name" className="block text-sm font-medium leading-6">
-                First name
-              </label>
-              <div className="mt-2">
-                <input
-                  type="text"
-                  name="firstName"
-                  id="firstName"
-                  autoComplete="given-name"
-                  placeholder="First name"
-                  aria-label="First name"
-                  defaultValue={customer.firstName ?? ''}
-                  minLength={2}
-                  className="w-full min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"                />
-              </div>
-            </div>
-
-            <div className="sm:col-span-3">
-              <label htmlFor="last-name" className="block text-sm font-medium leading-6">
-                Last name
-              </label>
-              <div className="mt-2">
-                <input
-                  type="text"
-                  name="lastName"
-                  id="lastName"
-                  autoComplete="family-name"
-                  placeholder="Last name"
-                  aria-label="Last name"
-                  defaultValue={customer.lastName ?? ''}
-                  minLength={2}
-                  className="w-full min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-1 focus:ring-pink-500"                />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex">
-            <button
-              type="submit"
-              disabled={state !== 'idle'}
-              className="flex items-center justify-center rounded-md border border-transparent bg-pink-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
-              >
-              {state !== 'idle' ? 'Updating' : 'Update'}
-            </button>
-          </div>
-        </Form>
+    <div className="grid mx-auto max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 pb-16 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+          Personal Information
+        </h2>
+        <p className="mt-2 text-sm text-gray-500">
+          Use a permanent address where you can receive mail.
+        </p>
       </div>
 
-  )
+      <Form className="md:col-span-2" method="PUT">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
+          <div className="sm:col-span-3">
+            <label
+              htmlFor="first-name"
+              className="block text-sm font-medium leading-6"
+            >
+              First name
+            </label>
+            <div className="mt-2">
+              <input
+                type="text"
+                name="firstName"
+                id="firstName"
+                autoComplete="given-name"
+                placeholder="First name"
+                aria-label="First name"
+                defaultValue={customer.firstName ?? ''}
+                minLength={2}
+                className="w-full min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          <div className="sm:col-span-3">
+            <label
+              htmlFor="last-name"
+              className="block text-sm font-medium leading-6"
+            >
+              Last name
+            </label>
+            <div className="mt-2">
+              <input
+                type="text"
+                name="lastName"
+                id="lastName"
+                autoComplete="family-name"
+                placeholder="Last name"
+                aria-label="Last name"
+                defaultValue={customer.lastName ?? ''}
+                minLength={2}
+                className="w-full min-w-0 appearance-none rounded-md border border-gray-300 bg-white px-4 py-2 text-base text-gray-900 placeholder-gray-500 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 flex">
+          <button
+            type="submit"
+            disabled={state !== 'idle'}
+            className="flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          >
+            {state !== 'idle' ? 'Updating' : 'Update'}
+          </button>
+        </div>
+      </Form>
+    </div>
+  );
 }
