@@ -594,7 +594,7 @@ export default function ROICalculator() {
             </div>
 
             <img
-              src="https://ritewipe.com/wp-content/uploads/2025/06/ritewipe-pouch-transparent-cropped.png"
+              src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/ritewipe-pouch-transparent-cropped.png"
               alt="Pouch"
               className="h-140"
             />

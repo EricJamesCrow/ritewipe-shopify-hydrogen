@@ -20,90 +20,96 @@ const dealers = [
   {
     name: 'Patterson Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/09/patterson-dental-logo.webp',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/patterson-dental-logo.webp',
     url: 'https://www.pattersondental.com/Supplies/ItemDetail/071502152',
   },
   {
     name: 'Benco Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/09/Benco-Dental-Logo.webp',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Benco-Dental-Logo.webp',
     url: 'https://shop.benco.com/Product/6663-345/ritewipe-the-handpiece-wipe-with-blue-dot-technolo',
   },
   {
     name: 'Henry Schein',
-    image: 'https://ritewipe.com/wp-content/uploads/2024/09/henry-schein.svg',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/henry-schein.svg',
     url: 'https://www.henryschein.com/us-en/dental/p/handpieces/cleaners-lubricants/ritewipe-the-handpiece-wipe/1475173',
   },
   {
     name: 'Atlanta Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2024/11/atlanta-dental.svg',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/atlanta-dental.svg',
     url: 'https://atlantadental.com/dental-supplies/product/5505121100',
   },
   {
     name: 'Burkhart Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/10/BurkhartDentalSupply-920x460-1.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/BurkhartDentalSupply-920x460-1.png',
     url: 'https://toolkit.burkhartdental.com/#/?vendorids%5B0%5D=7055',
   },
   {
     name: 'Midwest Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/11/midwest-dental-logo.svg',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/midwest-dental-logo.svg',
     url: 'https://midwestdental.com/rite-wipe-handpiece-cleaning-wipe-pouch',
   },
   {
     name: 'Darby Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/06/Darby.svg',
+    image: 'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Darby.svg',
     url: 'https://www.darbydental.com/categories/Cleaning-and-Care/Wipes/RiteWipe-Handpiece-Wipes/5258503',
   },
   {
     name: 'DHP Supply',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/12/DHP-Logo-Phone-Web_-Blue-@-Bottom.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/DHP-Logo-Phone-Web_-Blue-@-Bottom.png',
     url: 'https://www.dhpsupply.com/item/280-121100/RiteWipe-Handpiece-Cleaning/',
   },
   {
     name: 'Dental City',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/09/Dental-City-Logo.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Dental-City-Logo.png',
     url: 'https://www.dentalcity.com/product/22322/ritewipe-handpiece-cleaning-wipes',
   },
   {
     name: 'DC Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2024/11/dcdental_logo.png',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/dcdental_logo.png',
     url: 'https://www.dcdental.com/RiteWipe-Handpiece-Wipe-121100_2?quantity=1',
   },
   {
     name: 'Goetze Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/11/Goetze-Dental-logo.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Goetze-Dental-logo.png',
     url: 'https://shop.goetzedental.com/ritewipe-the-handpiece-wipe-5x7-rw-121100-100pk',
   },
   {
     name: 'Safco Dental Supply',
     image:
-      'https://ritewipe.com/wp-content/uploads/2025/02/safco-logo-final.png',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/safco-logo-final.png',
     url: 'https://www.safcodental.com/catalog/handpieces/handpiece-lubricants/ritewipe-handpiece-wipe',
   },
   {
     name: 'Crazy Dental Prices',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/02/CDPlogo-1.png',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/CDPlogo-1.png?v=1750423537',
     url: 'https://www.crazydentalprices.com/RiteWipe-Handpiece-Wipe-121100_2',
   },
   {
     name: 'PureLife',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/02/purelife-logo.jpg',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/purelife-logo.jpg',
     url: 'https://www.purelifedental.com/product/ritewipe-llc/ritewipe-handpiece-wipes.html',
   },
   {
     name: 'Nashville Dental',
-    image: 'https://ritewipe.com/wp-content/uploads/2025/02/ndi-logo.png',
+    image:
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/ndi-logo.png',
     url: 'https://shop.nashvilledental.com/default.aspx?page=item%20detail&itemcode=5887-121100',
   },
   {
     name: 'Optimus Dental',
     image:
-      'https://ritewipe.com/wp-content/uploads/2024/11/optimus-dental.webp',
+      'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/optimus-dental.webp',
     url: 'https://optimusdentalsupply.com/handpieces/ritewipe-handpiece-wipes-pre-sterilization-removes-99-99-of-blood-and-bacteria-5x7-100-pk/',
   },
 ];

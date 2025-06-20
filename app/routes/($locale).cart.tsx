@@ -72,10 +72,36 @@ export async function action({request, context}: ActionFunctionArgs) {
       throw new Error(`${action} cart action is not defined`);
   }
 
-  const headers = cart.setCartId(result.cart.id);
   const {cart: cartResult, errors} = result;
 
+  if (errors) {
+    console.error(errors);
+  }
+
+  // Check if cart exists before trying to access its ID
+  if (!result.cart?.id) {
+    // Return early with error response when cart limit is reached
+    return json(
+      {
+        cart: null,
+        errors: errors || [
+          {
+            message:
+              'Unable to add item to cart. You may have reached the maximum quantity limit of 12 items.',
+          },
+        ],
+      },
+      {
+        status: 400,
+        headers: {
+          'Set-Cookie': await context.session.commit(),
+        },
+      },
+    );
+  }
+
   const redirectTo = formData.get('redirectTo') ?? null;
+  const headers = cart.setCartId(result.cart.id);
   if (typeof redirectTo === 'string') {
     status = 303;
     headers.set('Location', redirectTo);
