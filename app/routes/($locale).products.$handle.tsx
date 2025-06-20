@@ -641,7 +641,9 @@ function ProductForm({
         <Listbox value={quantity} onChange={setQuantity}>
           <div className="relative mt-1 max-w-[200px]">
             <Listbox.Button className="relative w-full cursor-pointer rounded-md bg-white border border-gray-300 py-2 pl-3 pr-10 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 sm:text-sm">
-              <span className="block truncate">{quantity}</span>
+              <span className="block truncate">
+                {quantity} {quantity === 1 ? 'pouch' : 'pouches'}
+              </span>
               <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                 <ChevronUpDownIcon
                   className="h-5 w-5 text-gray-400"
@@ -675,7 +677,7 @@ function ProductForm({
                             'block truncate',
                           )}
                         >
-                          {option}
+                          {option} {option === 1 ? 'pouch' : 'pouches'}
                         </span>
                         {selected ? (
                           <span
