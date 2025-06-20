@@ -364,29 +364,30 @@ function CartSummary({
       {/* Discount Code Section */}
       <div className="mt-4 space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-900">Discount code</p>
+          <p className="text-sm font-semibold text-gray-900">Discount code</p>
           {cart.discountCodes && cart.discountCodes.length > 0 && (
-            <span className="text-xs text-green-600">
+            <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
               {cart.discountCodes.length} active
             </span>
           )}
         </div>
 
         {cart.discountCodes && cart.discountCodes.length > 0 && (
-          <div className="border border-green-200 bg-green-50 rounded-md p-3">
-            <ul className="text-sm text-green-700 space-y-1">
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-3 border border-blue-100">
+            <ul className="space-y-2">
               {cart.discountCodes.map((discount) => (
                 <li
                   key={discount.code}
-                  className="flex items-center justify-between"
+                  className="flex items-center justify-between bg-white rounded-md px-3 py-2 shadow-sm"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-medium">
+                    <span className="text-blue-600">🎟️</span>
+                    <span className="font-medium text-gray-900">
                       {discount.code}
                     </span>
                     {discount.applicable === false && (
-                      <span className="text-xs text-red-600">
-                        (Not applicable)
+                      <span className="text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+                        Not applicable
                       </span>
                     )}
                   </div>
@@ -402,7 +403,7 @@ function CartSummary({
                   >
                     <button
                       type="submit"
-                      className="text-xs text-red-600 hover:text-red-700"
+                      className="text-xs text-gray-500 hover:text-red-600 transition-colors"
                     >
                       Remove
                     </button>
@@ -430,11 +431,11 @@ function CartSummary({
                   ? 'Add another code'
                   : 'Enter discount code'
               }
-              className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex-1 rounded-lg border border-gray-200 px-4 py-2.5 text-sm placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all"
             />
             <button
               type="submit"
-              className="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
             >
               Apply
             </button>
