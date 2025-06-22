@@ -144,8 +144,8 @@ export default function Header({
                               />
 
                               <div className="relative bg-white">
-                                <div className="mx-auto max-w-7xl px-8">
-                                  <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-16">
+                                <div className="max-w-7xl px-16">
+                                  <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-6">
                                     <div className="row-start-1 grid grid-cols-3 gap-x-8 gap-y-10 text-sm">
                                       {category.sections.map((section) => (
                                         <div key={section.name}>

@@ -18,10 +18,10 @@ export const navigationData: THeader = {
       name: 'Resources',
       sections: [
         {
-          id: 'resources',
-          name: 'Handpiece Care',
+          id: 'featured',
+          name: 'Featured',
           items: [
-            {name: 'Resources', href: 'resources'},
+            {name: 'Resource Center', href: 'resources'},
             {name: 'Quality Assurance', href: 'quality-assurance'},
             // {name: 'News', href: 'blogs'},
             {name: 'FAQ', href: 'faq'},
