@@ -69,7 +69,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const sortParam = url.searchParams.get('sort_by');
 
-  if(sortParam) {
+  if (sortParam) {
     const {sortKey, sortReverse} = sortKeyMap[sortParam.toLowerCase()];
 
     var {collection} = await storefront.query(COLLECTION_QUERY, {
@@ -90,7 +90,6 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
       },
     });
   }
-
 
   if (!collection) {
     throw new Response(`Collection ${handle} not found`, {
@@ -310,9 +309,9 @@ function ProductCardItem({
             alt={product.featuredImage.altText || product.title}
             src={product.featuredImage.url}
             loading={loading}
-            style={{aspectRatio: '2/3'}}
+            style={{aspectRatio: '1/1'}}
             width={200}
-            height={300}
+            height={200}
             className="h-full w-full object-cover object-center rounded-none"
             sizes="(max-width: 767px) 50vw, (min-width: 768px) and (max-width: 1023px) 50vw, (min-width: 1024px) 33vw"
           />
@@ -322,7 +321,11 @@ function ProductCardItem({
       </div>
       <div className="flex flex-1 flex-col space-y-2 p-4">
         <h3 className="text-sm font-helvetica font-semibold text-gray-900">
-          <Link to={variantUrl} prefetch="intent" className="group-hover:underline">
+          <Link
+            to={variantUrl}
+            prefetch="intent"
+            className="group-hover:underline"
+          >
             <span aria-hidden="true" className="absolute inset-0" />
             {product.title}
           </Link>
