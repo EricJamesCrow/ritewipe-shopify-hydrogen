@@ -4,7 +4,18 @@ import {useState, useMemo} from 'react';
 import {seoPayload} from '~/lib/seo.server';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return data?.seo ? [] : [];
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/ritewipe-pouch-transparent-cropped.png',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
+  return [...preloadLinks];
 };
 
 export async function loader({

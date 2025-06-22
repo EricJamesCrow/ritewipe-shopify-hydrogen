@@ -7,7 +7,20 @@ import Spacer from '~/components/Spacer';
 import Button from '~/components/Button';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [];
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Highspeed-Cutaway.jpg',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/handpiece-photos-comparison.png',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/blue-dots.webp',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
+  return [...preloadLinks];
 };
 
 export async function loader({

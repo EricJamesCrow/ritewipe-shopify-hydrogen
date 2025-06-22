@@ -674,13 +674,145 @@ function roi(): SeoConfig {
   };
 }
 
+function collectionsIndex(): SeoConfig {
+  return {
+    title: 'All Collections | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Browse all RiteWipe product collections. Find handpiece cleaning wipes and accessories organized by category for your dental practice needs.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Collections Index page',
+    },
+  };
+}
+
+function search(): SeoConfig {
+  return {
+    title: 'Search Results | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Search RiteWipe products and find the perfect handpiece cleaning solutions for your dental practice. Browse wipes, accessories, and more.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'SearchResultsPage',
+      name: 'Search Results page',
+    },
+  };
+}
+
+function accountLayout(): SeoConfig {
+  return {
+    title: 'My Account | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Manage your RiteWipe account. View orders, update profile information, and manage shipping addresses.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Account page',
+    },
+  };
+}
+
+function accountOrders(): SeoConfig {
+  return {
+    title: 'Order History | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'View your RiteWipe order history and track current orders. Access order details and reorder your favorite products.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Order History page',
+    },
+  };
+}
+
+function accountProfile(): SeoConfig {
+  return {
+    title: 'Profile Settings | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Update your RiteWipe account profile information, including contact details and preferences.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Profile Settings page',
+    },
+  };
+}
+
+function accountAddresses(): SeoConfig {
+  return {
+    title: 'Address Book | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Manage your shipping and billing addresses for faster checkout on future RiteWipe orders.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Address Book page',
+    },
+  };
+}
+
+function accountOrderDetail(): SeoConfig {
+  return {
+    title: 'Order Details | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'View detailed information about your RiteWipe order including items, shipping, and tracking information.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Order Details page',
+    },
+  };
+}
+
 export const seoPayload = {
   about,
+  accountAddresses,
+  accountLayout,
+  accountOrderDetail,
+  accountOrders,
+  accountProfile,
   article,
   blog,
   blueDotTechnology,
   cart,
   collection,
+  collectionsIndex,
   contact,
   distributors,
   faq,
@@ -696,6 +828,7 @@ export const seoPayload = {
   roi,
   root,
   sampleRequest,
+  search,
   whyRitewipe,
 };
 

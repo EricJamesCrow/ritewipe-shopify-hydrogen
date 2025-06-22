@@ -6,7 +6,21 @@ import Spacer from '~/components/Spacer';
 import ADSComponent from '~/components/ADSComponent';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [];
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/QA-Image-1.jpg?v=1750560039',
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/QA-Image-2.jpg',
+    // ADSComponent image
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipeADSSuperSponsor.png',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
+  return [...preloadLinks];
 };
 
 export async function loader({

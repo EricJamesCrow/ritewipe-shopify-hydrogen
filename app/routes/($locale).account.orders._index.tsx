@@ -4,6 +4,7 @@ import {
   useLoaderData,
   type MetaFunction,
 } from '@remix-run/react';
+import {seoPayload} from '~/lib/seo.server';
 import {Money, Pagination, getPaginationVariables} from '@shopify/hydrogen';
 import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {CUSTOMER_ORDERS_QUERY} from '~/graphql/customer-account/CustomerOrdersQuery';
@@ -21,13 +22,13 @@ function classNames(...classes: string[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-export const meta: MetaFunction = () => {
-  return [{title: 'Orders'}];
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return data?.seo ? [] : [{title: 'Orders'}];
 };
 
 export async function loader({request, context}: LoaderFunctionArgs) {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 20,
+    pageBy: 250,
   });
 
   const {data, errors} = await context.customerAccount.query(
@@ -43,11 +44,13 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     throw Error('Customer orders not found');
   }
 
+  const seo = seoPayload.accountOrders();
+
   return json(
-    {customer: data.customer},
+    {customer: data.customer, seo},
     {
       headers: {
-        'Set-Cookie': await context.session.commit(),
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
       },
     },
   );

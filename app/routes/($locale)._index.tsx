@@ -19,10 +19,12 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   // ].filter((url) => url && !url.endsWith('.mp4'));
 
   const preloadImages = [
+    // BetterForYou component images
     'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Mobile-Mockup-2-sleeved.webp',
     'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Tablet-Mockup-2-sleeved.webp',
     'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-sleeved.webp',
     'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Pouch-Hand-desktop-xl-sleeved.webp',
+    // OnlySafeSolution component image
     'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp',
   ];
 

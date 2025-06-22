@@ -14,21 +14,24 @@ import {
   useOutletContext,
   type MetaFunction,
 } from '@remix-run/react';
+import {seoPayload} from '~/lib/seo.server';
 
 export type ActionResponse = {
   error: string | null;
   customer: CustomerFragment | null;
 };
 
-export const meta: MetaFunction = () => {
-  return [{title: 'Profile'}];
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return data?.seo ? [] : [{title: 'Profile'}];
 };
 
 export async function loader({context}: LoaderFunctionArgs) {
   await context.customerAccount.handleAuthStatus();
 
+  const seo = seoPayload.accountProfile();
+
   return json(
-    {},
+    {seo},
     {
       headers: {
         'Set-Cookie': await context.session.commit(),

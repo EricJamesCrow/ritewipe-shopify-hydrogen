@@ -1,7 +1,18 @@
 import {json, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {Form, NavLink, Outlet, useLoaderData} from '@remix-run/react';
+import {
+  Form,
+  NavLink,
+  Outlet,
+  useLoaderData,
+  type MetaFunction,
+} from '@remix-run/react';
+import {seoPayload} from '~/lib/seo.server';
 import {CUSTOMER_DETAILS_QUERY} from '~/graphql/customer-account/CustomerDetailsQuery';
 import {useNavigate, useLocation} from 'react-router-dom';
+
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return data?.seo ? [] : [];
+};
 
 export function shouldRevalidate() {
   return true;
@@ -16,8 +27,10 @@ export async function loader({context}: LoaderFunctionArgs) {
     throw new Error('Customer not found');
   }
 
+  const seo = seoPayload.accountLayout();
+
   return json(
-    {customer: data.customer},
+    {customer: data.customer, seo},
     {
       headers: {
         'Cache-Control': 'no-cache, no-store, must-revalidate',

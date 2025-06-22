@@ -9,6 +9,9 @@ export async function loader({request}: LoaderFunctionArgs) {
 
 export default function CatchAllPage() {
   return (
-    <NotFound status={404} message='Sorry, we couldn’t find the page you’re looking for.'/>
+    <NotFound
+      status={404}
+      message="Sorry, we couldn’t find the page you’re looking for."
+    />
   );
 }

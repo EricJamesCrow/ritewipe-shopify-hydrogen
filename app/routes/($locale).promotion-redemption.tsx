@@ -5,6 +5,17 @@ import {seoPayload} from '~/lib/seo.server';
 import Spacer from '~/components/Spacer';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840_90.webp?v=1750570890',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
   return [
     {title: 'Launch Promotion | RiteWipe'},
     {
@@ -12,6 +23,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       content:
         'Take advantage of our special launch promotion! Buy 3 RiteWipe pouches, get 2 free.',
     },
+    ...preloadLinks,
   ];
 };
 
