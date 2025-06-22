@@ -400,7 +400,7 @@ function ProductMain({
               Key Benefits
             </h3>
             <div className="mt-4">
-              <dl className="space-y-3">
+              <dl className="space-y-3 lg:max-w-2xl">
                 {productSpecifications.map((spec) => (
                   <div
                     key={spec.label}
