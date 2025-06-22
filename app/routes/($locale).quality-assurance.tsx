@@ -36,7 +36,7 @@ export default function QualityAssurance() {
       <section className="w-full">
         <div className="container mx-auto px-4">
           <div className="max-w-[1020px] mx-auto text-center">
-            <h1 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase">
+            <h1 className="text-4xl font-light font-montserrat text-ritewipe-primary">
               We utilize state-of-the-art manufacturing processes and equipment
               to produce our handpiece cleaning wipes.
             </h1>
@@ -46,28 +46,11 @@ export default function QualityAssurance() {
 
       <Spacer height={40} />
 
-      {/* MANUFACTURING FACILITY IMAGE */}
-      <section className="w-full">
-        <div className="container mx-auto px-4">
-          <div className="max-w-[640px] mx-auto text-center">
-            <img
-              src="https://ritewipe.com/wp-content/uploads/2024/07/1615880652113840.jpg"
-              alt="Manufacturing facility"
-              width={640}
-              height={360}
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
-      </section>
-
-      <Spacer height={60} />
-
       {/* MANUFACTURING IMAGE AND INFO SECTION */}
       <TwoColumnSection
         leftColumn={
           <img
-            src="https://ritewipe.com/wp-content/uploads/2024/07/1638261016610932.jpg"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/QA-Image-1.jpg?v=1750560039"
             alt="RiteWipe Manufacturing Facility Cleanroom"
             className="w-full h-auto rounded-lg"
           />
@@ -90,49 +73,66 @@ export default function QualityAssurance() {
               meticulously engineered products that meet the highest standards,
               with zero tolerance for mediocrity.
             </p>
-
-            <p className="mb-6">
-              RiteWipe handpiece cleaning wipes are the <strong>only</strong>{' '}
-              cleaning wipes on the market today that meet the requirements of{' '}
-              <strong>all</strong> regulatory bodies who publish guidelines for
-              the cleaning of dental handpieces, including the following:
-            </p>
-
-            <ul className="list-disc list-inside mb-6 space-y-2">
-              <li>
-                2022 ANSI National Standard ST98:{' '}
-                <em>
-                  Cleaning Validation of Health Care Products – Requirements for
-                  Development and Validation of a Cleaning Process for Medical
-                  Devices
-                </em>
-              </li>
-              <li>
-                2020 AAMI Technical Information Report:{' '}
-                <em>
-                  Designing, Testing, and Labeling Reusable Medical Devices for
-                  Reprocessing in Health Care Facilities
-                </em>
-              </li>
-              <li>
-                2017 FDA Guidance Document:{' '}
-                <em>
-                  Reprocessing Medical Devices in Health Care Settings:
-                  Validation Methods and Labeling
-                </em>
-              </li>
-              <li>
-                2016 CDC Guideline for Disinfection and Sterilization in
-                Healthcare Facilities
-              </li>
-              <li>
-                2021 ISO standard 17664:{' '}
-                <em>Processing of Health Care Products</em>
-              </li>
-            </ul>
           </div>
         }
         verticalAlign="top"
+      />
+
+      <Spacer height={10} />
+
+      <div className="container mx-auto px-4">
+        <p className="mb-6">
+          RiteWipe handpiece cleaning wipes are the <strong>only</strong>{' '}
+          cleaning wipes on the market today that meet the requirements of{' '}
+          <strong>all</strong> regulatory bodies who publish guidelines for the
+          cleaning of dental handpieces, including the following:
+        </p>
+      </div>
+
+      <Spacer height={30} />
+
+      <TwoColumnSection
+        leftColumn={
+          <ul className="list-disc list-inside mb-6 space-y-2">
+            <li>
+              2022 ANSI National Standard ST98:{' '}
+              <em>
+                Cleaning Validation of Health Care Products – Requirements for
+                Development and Validation of a Cleaning Process for Medical
+                Devices
+              </em>
+            </li>
+            <li>
+              2020 AAMI Technical Information Report:{' '}
+              <em>
+                Designing, Testing, and Labeling Reusable Medical Devices for
+                Reprocessing in Health Care Facilities
+              </em>
+            </li>
+            <li>
+              2017 FDA Guidance Document:{' '}
+              <em>
+                Reprocessing Medical Devices in Health Care Settings: Validation
+                Methods and Labeling
+              </em>
+            </li>
+            <li>
+              2016 CDC Guideline for Disinfection and Sterilization in
+              Healthcare Facilities
+            </li>
+            <li>
+              2021 ISO standard 17664:{' '}
+              <em>Processing of Health Care Products</em>
+            </li>
+          </ul>
+        }
+        rightColumn={
+          <img
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/QA-Image-2.jpg"
+            alt="RiteWipe Manufacturing Facility Cleanroom"
+            className="w-full h-auto rounded-lg"
+          />
+        }
       />
 
       <Spacer height={60} />
