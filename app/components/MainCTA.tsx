@@ -24,7 +24,7 @@ export default function MainCTA({
           className="main-cta relative z-10 rounded-[20px] bg-ritewipe-primary bg-cover bg-center overflow-hidden"
           style={{
             backgroundImage:
-              "url('https://ritewipe.com/wp-content/uploads/2024/07/Dot-Wave-Graphic-Var2.png')",
+              "url('https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Dot-Wave-Graphic-Var2.png')",
           }}
         >
           <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-8 md:px-16 pt-12 pb-16">
