@@ -21,7 +21,7 @@ export const navigationData: THeader = {
           id: 'featured',
           name: 'Featured',
           items: [
-            {name: 'Documentation', href: 'resources'},
+            {name: 'Resource Center', href: 'resources'},
             {name: 'Quality Assurance', href: 'quality-assurance'},
             {name: 'News', href: 'blogs'},
             {name: 'FAQ', href: 'faq'},
