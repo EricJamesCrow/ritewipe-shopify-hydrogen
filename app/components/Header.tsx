@@ -110,6 +110,20 @@ export default function Header({
               {/* Desktop navigation */}
               <Popover.Group className="hidden lg:ml-8 lg:block lg:self-stretch lg:col-start-1">
                 <div className="flex h-full space-x-8">
+                  {/* Render "Why RiteWipe" first */}
+                  {navigation.pages
+                    .filter((page) => page.name === 'Why RiteWipe')
+                    .map((page) => (
+                      <NavLink
+                        key={page.name}
+                        to={`/${page.href}`}
+                        className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                      >
+                        {page.name}
+                      </NavLink>
+                    ))}
+
+                  {/* Then render Resources dropdown */}
                   {navigation.categories.map((category, categoryIdx) => (
                     <Popover key={category.name} className="flex">
                       {({open, close}) => (
@@ -188,15 +202,18 @@ export default function Header({
                     </Popover>
                   ))}
 
-                  {navigation.pages.map((page) => (
-                    <NavLink
-                      key={page.name}
-                      to={`/${page.href}`}
-                      className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                    >
-                      {page.name}
-                    </NavLink>
-                  ))}
+                  {/* Finally render the remaining pages */}
+                  {navigation.pages
+                    .filter((page) => page.name !== 'Why RiteWipe')
+                    .map((page) => (
+                      <NavLink
+                        key={page.name}
+                        to={`/${page.href}`}
+                        className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                      >
+                        {page.name}
+                      </NavLink>
+                    ))}
                 </div>
               </Popover.Group>
 
@@ -348,6 +365,24 @@ function MobileMenuAside({
               </div>
 
               {/* Links */}
+              {/* Why RiteWipe first */}
+              <div className="space-y-6 border-b border-gray-200 px-4 py-6">
+                {navigation.pages
+                  .filter((page) => page.name === 'Why RiteWipe')
+                  .map((page) => (
+                    <div key={page.name} className="flow-root">
+                      <NavLink
+                        to={`/${page.href}`}
+                        className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                        onClick={() => setOpen(false)}
+                      >
+                        {page.name}
+                      </NavLink>
+                    </div>
+                  ))}
+              </div>
+
+              {/* Resources dropdown */}
               <Tab.Group as="div" className="mt-2">
                 <div className="border-b border-gray-200">
                   <Tab.List className="-mb-px flex space-x-8 px-4">
@@ -406,18 +441,21 @@ function MobileMenuAside({
                 </Tab.Panels>
               </Tab.Group>
 
+              {/* Remaining pages */}
               <div className="space-y-6 border-t border-gray-200 px-4 py-6">
-                {navigation.pages.map((page) => (
-                  <div key={page.name} className="flow-root">
-                    <NavLink
-                      to={`/${page.href}`}
-                      className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
-                      onClick={() => setOpen(false)}
-                    >
-                      {page.name}
-                    </NavLink>
-                  </div>
-                ))}
+                {navigation.pages
+                  .filter((page) => page.name !== 'Why RiteWipe')
+                  .map((page) => (
+                    <div key={page.name} className="flow-root">
+                      <NavLink
+                        to={`/${page.href}`}
+                        className="-m-2 block p-2 font-medium text-gray-900 hover:no-underline"
+                        onClick={() => setOpen(false)}
+                      >
+                        {page.name}
+                      </NavLink>
+                    </div>
+                  ))}
               </div>
 
               <div className="space-y-6 border-t border-gray-200 px-4 py-6">
