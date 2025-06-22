@@ -25,25 +25,16 @@ export const navigationData: THeader = {
             {name: 'Quality Assurance', href: 'quality-assurance'},
             {name: 'News', href: 'blogs'},
             {name: 'FAQ', href: 'faq'},
-          ],
-        },
-        {
-          id: 'infection-control',
-          name: 'Infection Control',
-          items: [
-            {name: 'Barrier Protection', href: 'barrier-protection'},
-            {name: 'Personal Protective Equipment', href: 'ppe'},
-            {name: 'Sterilization Products', href: 'sterilization'},
-          ],
-        },
-        {
-          id: 'promotions',
-          name: 'Promotions',
-          items: [
             {name: 'Request a Sample', href: 'sample'},
-            {name: 'Promotion Redemptions', href: 'promotion-redemption'},
           ],
         },
+        // {
+        //   id: 'promotions',
+        //   name: 'Promotions',
+        //   items: [
+        //     {name: 'Promotion Redemptions', href: 'promotion-redemption'},
+        //   ],
+        // },
       ],
       featured: [
         {
