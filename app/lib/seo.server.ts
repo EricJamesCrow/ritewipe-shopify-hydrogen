@@ -494,12 +494,12 @@ function contact(): SeoConfig {
   };
 }
 
-function purchaseOptions(): SeoConfig {
+function distributors(): SeoConfig {
   return {
-    title: 'Purchase Options - Order RiteWipe Online',
-    titleTemplate: '%s | Purchase Options',
+    title: 'Find RiteWipe Distributors - Authorized Dealers',
+    titleTemplate: '%s | Distributors',
     description:
-      'Order RiteWipe handpiece cleaning wipes online. Choose from various package sizes and subscription options for your dental practice.',
+      'Find authorized RiteWipe distributors and dealers near you. Connect with trusted partners who can provide RiteWipe handpiece cleaning wipes for your dental practice.',
     robots: {
       noIndex: false,
       noFollow: false,
@@ -507,7 +507,7 @@ function purchaseOptions(): SeoConfig {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'Purchase Options page',
+      name: 'Distributors page',
     },
   };
 }
@@ -548,22 +548,155 @@ function resources(): SeoConfig {
   };
 }
 
+function whyRitewipe(): SeoConfig {
+  return {
+    title: 'Why RiteWipe - The Handpiece Cleaning Solution',
+    titleTemplate: '%s | Why RiteWipe',
+    description:
+      'Discover why RiteWipe is the only safe and effective handpiece cleaning solution. Learn about Blue Dot Technology and regulatory compliance.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Why RiteWipe page',
+    },
+  };
+}
+
+function faq(): SeoConfig {
+  return {
+    title: 'Frequently Asked Questions | RiteWipe',
+    titleTemplate: '%s | FAQ',
+    description:
+      'Frequently asked questions about RiteWipe handpiece cleaning wipes. Learn how to use, dispose, and get the most out of your RiteWipe products.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'FAQ page',
+    },
+  };
+}
+
+function cart(): SeoConfig {
+  return {
+    title: 'Your Shopping Cart - RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Review your RiteWipe handpiece cleaning wipe selections and proceed to checkout.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Shopping Cart',
+    },
+  };
+}
+
+function promotionRedemption(): SeoConfig {
+  return {
+    title: 'Launch Promotion | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Take advantage of our special launch promotion! Buy 3 RiteWipe pouches, get 2 free.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Launch Promotion page',
+    },
+  };
+}
+
+function sampleRequest(): SeoConfig {
+  return {
+    title: 'Request a Sample | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Request a free sample of RiteWipe handpiece cleaning wipes with Blue Dot Technology.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Sample Request page',
+    },
+  };
+}
+
+function qualityAssurance(): SeoConfig {
+  return {
+    title: 'Quality Assurance | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      "Learn about RiteWipe's state-of-the-art manufacturing processes and quality assurance standards for handpiece cleaning wipes.",
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Quality Assurance page',
+    },
+  };
+}
+
+function roi(): SeoConfig {
+  return {
+    title: 'ROI Calculator | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Calculate your return on investment with RiteWipe handpiece cleaning wipes. See how much you can save on handpiece repairs.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'ROI Calculator page',
+    },
+  };
+}
+
 export const seoPayload = {
   about,
   article,
   blog,
   blueDotTechnology,
+  cart,
   collection,
   contact,
+  distributors,
+  faq,
   home,
   listCollections,
   page,
   policies,
   policy,
   product,
-  purchaseOptions,
+  promotionRedemption,
+  qualityAssurance,
   resources,
+  roi,
   root,
+  sampleRequest,
+  whyRitewipe,
 };
 
 /**

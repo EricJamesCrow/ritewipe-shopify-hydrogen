@@ -13,7 +13,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
-  const seo = seoPayload.blueDotTechnology();
+  const seo = seoPayload.whyRitewipe();
 
   return defer({seo});
 }

@@ -5,24 +5,13 @@ import Spacer from '~/components/Spacer';
 import FAQAccordion from '~/components/FAQAccordion';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [];
+  return data?.seo ? [] : [];
 };
 
 export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
-  const seo = seoPayload.page({
-    page: {
-      title: 'FAQ',
-      seo: {
-        title: 'FAQ | RiteWipe',
-        description:
-          'Frequently asked questions about RiteWipe handpiece cleaning wipes. Learn how to use, dispose, and get the most out of your RiteWipe products.',
-      },
-    },
-    url: '/faq',
-  });
-
+  const seo = seoPayload.faq();
   return defer({seo});
 }
 
@@ -42,16 +31,20 @@ Rotate the handpiece within the wipe several times until debris and bioburden ar
     answer: '2 years',
   },
   {
-    question: 'Can I use the RiteWipe product on equipment and other parts of the operatory?',
-    answer: 'RiteWipe handpiece wipes are a cleaner, NOT a disinfectant. RiteWipe can be used to clean other operatory equipment and items that are to be sterilized between patients. Equipment and items that are NOT intended to be sterilized between patients are to be disinfected with a proper EPA-registered Hospital disinfectant per the device instructions for use (IFU).',
+    question:
+      'Can I use the RiteWipe product on equipment and other parts of the operatory?',
+    answer:
+      'RiteWipe handpiece wipes are a cleaner, NOT a disinfectant. RiteWipe can be used to clean other operatory equipment and items that are to be sterilized between patients. Equipment and items that are NOT intended to be sterilized between patients are to be disinfected with a proper EPA-registered Hospital disinfectant per the device instructions for use (IFU).',
   },
   {
     question: 'Is the RiteWipe product an enzymatic cleaner?',
-    answer: 'No. Enzymatic cleaners are excellent for static and hinged surgical instruments, but are NOT indicated for dynamic instruments like handpieces, because of the corrosive nature of enzymatic cleaners.',
+    answer:
+      'No. Enzymatic cleaners are excellent for static and hinged surgical instruments, but are NOT indicated for dynamic instruments like handpieces, because of the corrosive nature of enzymatic cleaners.',
   },
   {
     question: 'Why do I need to rinse off the handpiece after RiteWipe use?',
-    answer: 'Per CDC guidelines, "[a]fter cleaning, instruments should be rinsed with water to remove chemical or detergent residue."',
+    answer:
+      'Per CDC guidelines, "[a]fter cleaning, instruments should be rinsed with water to remove chemical or detergent residue."',
   },
   {
     question: 'What is the purpose of the Blue Dots?',
@@ -60,7 +53,8 @@ Rotate the handpiece within the wipe several times until debris and bioburden ar
   },
   {
     question: 'Do we have to use wipes?',
-    answer: 'Wipes are routinely used within the dental environment; they eliminate the spread of microorganisms that pump sprays and aerosols can disperse.',
+    answer:
+      'Wipes are routinely used within the dental environment; they eliminate the spread of microorganisms that pump sprays and aerosols can disperse.',
   },
   {
     question: 'What does the wipe remove?',
@@ -70,19 +64,23 @@ Rotate the handpiece within the wipe several times until debris and bioburden ar
   },
   {
     question: 'What does "alcohol-free" mean?',
-    answer: 'Alcohol-free refers to being free of simple alcohols, like ethanol and isopropyl alcohol that are volatile and typically used in disinfectants which can damage the internal components.',
+    answer:
+      'Alcohol-free refers to being free of simple alcohols, like ethanol and isopropyl alcohol that are volatile and typically used in disinfectants which can damage the internal components.',
   },
   {
     question: 'Can we use RiteWipe on all handpieces?',
-    answer: 'RiteWipe has been specifically designed to be safe and effective for all handpiece types and materials.',
+    answer:
+      'RiteWipe has been specifically designed to be safe and effective for all handpiece types and materials.',
   },
   {
     question: 'Does this replace the sterilizer?',
-    answer: 'No! RiteWipe effectively cleans the handpiece or instrument in preparation for a successful sterilization cycle.',
+    answer:
+      'No! RiteWipe effectively cleans the handpiece or instrument in preparation for a successful sterilization cycle.',
   },
   {
     question: 'How often do we use wipes?',
-    answer: 'Use RiteWipes to clean the handpieces after every use until there is no visible debris – click here for instructions for use.',
+    answer:
+      'Use RiteWipes to clean the handpieces after every use until there is no visible debris – click here for instructions for use.',
   },
   {
     question: 'How do I dispose of the wipes?',
@@ -90,26 +88,31 @@ Rotate the handpiece within the wipe several times until debris and bioburden ar
   },
   {
     question: 'Is this a disinfectant?',
-    answer: 'No! NOT INTENDED AS A SURFACE DISINFECTANT. RiteWipe handpiece wipes do NOT contain disinfectants that kill pathogenic microorganisms. RiteWipes are for the removal of debris and contamination, whether organic or inorganic, from sensitive dental instruments prior to sterilization per CDC guidance. Such handpieces and instruments are harmed by using harsher chemicals such as chloride or alcohol-containing products. RiteWipes remove more than 99.99% of blood and bacteria* for excellent pre-sterilization cleaning.',
+    answer:
+      'No! NOT INTENDED AS A SURFACE DISINFECTANT. RiteWipe handpiece wipes do NOT contain disinfectants that kill pathogenic microorganisms. RiteWipes are for the removal of debris and contamination, whether organic or inorganic, from sensitive dental instruments prior to sterilization per CDC guidance. Such handpieces and instruments are harmed by using harsher chemicals such as chloride or alcohol-containing products. RiteWipes remove more than 99.99% of blood and bacteria* for excellent pre-sterilization cleaning.',
   },
   {
     question: 'Does RiteWipe meet CDC requirements?',
-    answer: 'Yes! The CDC states "Cleaning should precede all disinfection and sterilization processes; it should involve removal of debris as well as organic and inorganic contamination."',
+    answer:
+      'Yes! The CDC states "Cleaning should precede all disinfection and sterilization processes; it should involve removal of debris as well as organic and inorganic contamination."',
   },
   {
     question: 'How many times can the wipe be used?',
-    answer: 'RiteWipes are intended for single use only. If used more than once bacteria and blood may be deposited onto the next device.',
+    answer:
+      'RiteWipes are intended for single use only. If used more than once bacteria and blood may be deposited onto the next device.',
   },
   {
     question: 'Are RiteWipes safe?',
-    answer: 'Yes! The RiteWipe formulation is water-based, alcohol-free, chloride free, and considered safe for use as directed by a certified toxicologist.',
+    answer:
+      'Yes! The RiteWipe formulation is water-based, alcohol-free, chloride free, and considered safe for use as directed by a certified toxicologist.',
   },
   {
     question: 'Where do I purchase RiteWipes?',
     answer: 'From your authorized dental distributor.',
   },
   {
-    question: 'How do I get assistance on my handpiece infection prevention and maintenance processes?',
+    question:
+      'How do I get assistance on my handpiece infection prevention and maintenance processes?',
     answer: `Join our RiteWipe Community – Contact Us to get the latest information on the maintenance and infection-control process.
 
 • 1-877-WIPE-123 (1-877-947-3123)`,

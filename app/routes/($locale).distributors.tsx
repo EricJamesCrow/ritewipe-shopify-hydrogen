@@ -124,7 +124,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader({
   context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
-  const seo = seoPayload.purchaseOptions();
+  const seo = seoPayload.distributors();
 
   return defer({seo});
 }

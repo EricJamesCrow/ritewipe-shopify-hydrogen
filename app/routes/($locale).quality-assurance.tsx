@@ -12,18 +12,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
-  const seo = seoPayload.page({
-    page: {
-      title: 'Quality Assurance',
-      seo: {
-        title: 'Quality Assurance | RiteWipe',
-        description:
-          "Learn about RiteWipe's state-of-the-art manufacturing processes and quality assurance standards for handpiece cleaning wipes.",
-      },
-    },
-    url: '/quality-assurance',
-  });
-
+  const seo = seoPayload.qualityAssurance();
   return defer({seo});
 }
 
