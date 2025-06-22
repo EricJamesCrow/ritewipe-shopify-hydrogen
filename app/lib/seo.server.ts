@@ -61,10 +61,10 @@ function root({
 
 function home(): SeoConfig {
   return {
-    title: ' Shop RiteWipe Online ',
+    title: 'Dental Handpiece Cleaning Wipes | RiteWipe™',
     titleTemplate: '',
     description:
-      'Premium cleaning wipes for professional and personal use. RiteWipe offers high-quality, effective cleaning solutions for all your needs.',
+      "RiteWipe offers superior dental handpiece cleaning wipes featuring Blue Dot Technology™. Our meticulously crafted wipes will enhance your practice's efficiency and safety.",
     robots: {
       noIndex: false,
       noFollow: false,
@@ -481,7 +481,7 @@ function contact(): SeoConfig {
     title: 'Contact RiteWipe - Get In Touch',
     titleTemplate: '%s | Contact',
     description:
-      'Contact RiteWipe for questions about handpiece cleaning, order assistance, or to request free samples. We\'re here to help your dental practice.',
+      "Contact RiteWipe for questions about handpiece cleaning, order assistance, or to request free samples. We're here to help your dental practice.",
     robots: {
       noIndex: false,
       noFollow: false,
@@ -517,7 +517,7 @@ function blueDotTechnology(): SeoConfig {
     title: 'Blue Dot Technology - RiteWipe Innovation',
     titleTemplate: '%s | Blue Dot Technology',
     description:
-      'Discover RiteWipe\'s revolutionary Blue Dot Technology - precision-engineered microscrubbers that deliver safe and effective handpiece cleaning.',
+      "Discover RiteWipe's revolutionary Blue Dot Technology - precision-engineered microscrubbers that deliver safe and effective handpiece cleaning.",
     robots: {
       noIndex: false,
       noFollow: false,

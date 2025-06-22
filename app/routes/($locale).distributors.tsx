@@ -176,7 +176,7 @@ function PartnerCard({name, image, url}: PartnerCardProps) {
 }
 
 export default function PurchaseOptions() {
-  const {sanityContent} = useLoaderData<typeof loader>();
+  // const {sanityContent} = useLoaderData<typeof loader>();
 
   return (
     <div className="bg-white">
