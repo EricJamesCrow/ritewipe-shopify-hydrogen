@@ -440,32 +440,6 @@ function MobileMenuAside({
                   </NavLink>
                 </div>
               </div>
-
-              <div className="space-y-6 border-t border-gray-200 px-4 py-6">
-                {/* Currency selector */}
-                <form>
-                  <div className="-ml-2 inline-grid grid-cols-1">
-                    <select
-                      id="mobile-currency"
-                      name="currency"
-                      value={selectedCurrency}
-                      onChange={(e) => setSelectedCurrency(e.target.value)}
-                      aria-label="Currency"
-                      className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-0.5 pr-7 pl-2 text-base font-medium text-gray-700 group-hover:text-gray-800 focus:outline-2 sm:text-sm/6"
-                    >
-                      {currencies.map((currency) => (
-                        <option key={currency} value={currency}>
-                          {currency}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDownIcon
-                      aria-hidden="true"
-                      className="pointer-events-none col-start-1 row-start-1 mr-1 size-5 self-center justify-self-end fill-gray-500"
-                    />
-                  </div>
-                </form>
-              </div>
             </Dialog.Panel>
           </Transition.Child>
         </div>

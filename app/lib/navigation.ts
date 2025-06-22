@@ -22,6 +22,7 @@ export const navigationData: THeader = {
           name: 'Featured',
           items: [
             {name: 'Resource Center', href: 'resources'},
+            {name: 'ROI Calculator', href: 'roi'},
             {name: 'Quality Assurance', href: 'quality-assurance'},
             {name: 'News', href: 'blogs'},
             {name: 'FAQ', href: 'faq'},
