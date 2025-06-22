@@ -46,11 +46,14 @@ declare global {
     INSTAGRAM_USER_ID: string;
     PUBLIC_GOOGLE_GTM_ID: string;
     PUBLIC_SHOP_ID: string;
+    IP_GEOLOCATION_KEY: string;
     SANITY_PROJECT_ID: string;
     SANITY_DATASET: string;
     SANITY_API_VERSION: string;
     SANITY_API_TOKEN: string;
     SANITY_DEVELOPER_TOKEN: string;
+    SHOP_ID: string;
+    OKENDO_SUBSCRIBER_ID: string;
     PUBLIC_BRAND_NAME: string;
     PUBLIC_BRAND_DOMAIN: string;
     PUBLIC_METRICS_DOMAIN: string;

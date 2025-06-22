@@ -53,6 +53,8 @@ export function Footer({
     {name: 'Distributors', href: '/distributors'},
     {name: 'Purchase Now', href: '/products/the-handpiece-wipe'},
     {name: 'Contact', href: '/contact'},
+    {name: 'Privacy Policy', href: '/privacy-policy'},
+    {name: 'Terms of Service', href: '/terms-of-service'},
   ];
 
   const navLinks =

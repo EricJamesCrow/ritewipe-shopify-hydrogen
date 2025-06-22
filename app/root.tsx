@@ -162,7 +162,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
       okendoProviderData: getOkendoProviderData({
         context,
-        subscriberId: '<your-okendo-subscriber-id>',
+        subscriberId: env.OKENDO_SUBSCRIBER_ID,
       }),
     },
     {
