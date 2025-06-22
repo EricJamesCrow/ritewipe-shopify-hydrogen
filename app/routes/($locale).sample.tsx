@@ -1,6 +1,7 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {useEffect} from 'react';
+import {seoPayload} from '~/lib/seo.server';
 import Spacer from '~/components/Spacer';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
@@ -17,12 +18,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
-  const seo = {
-    title: 'Request a Sample | RiteWipe',
-    description:
-      'Request a free sample of RiteWipe handpiece cleaning wipes with Blue Dot Technology.',
-  };
-
+  const seo = seoPayload.sampleRequest();
   return defer({seo});
 }
 

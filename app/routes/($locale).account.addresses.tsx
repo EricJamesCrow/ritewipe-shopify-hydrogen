@@ -15,6 +15,7 @@ import {
   useOutletContext,
   type MetaFunction,
 } from '@remix-run/react';
+import {seoPayload} from '~/lib/seo.server';
 import {
   UPDATE_ADDRESS_MUTATION,
   DELETE_ADDRESS_MUTATION,
@@ -30,15 +31,17 @@ export type ActionResponse = {
   updatedAddress?: AddressFragment;
 };
 
-export const meta: MetaFunction = () => {
-  return [{title: 'Addresses'}];
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return data?.seo ? [] : [{title: 'Addresses'}];
 };
 
 export async function loader({context}: LoaderFunctionArgs) {
   await context.customerAccount.handleAuthStatus();
 
+  const seo = seoPayload.accountAddresses();
+
   return json(
-    {},
+    {seo},
     {
       headers: {
         'Set-Cookie': await context.session.commit(),

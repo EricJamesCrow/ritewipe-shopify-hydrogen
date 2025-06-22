@@ -1,9 +1,21 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {useEffect} from 'react';
+import {seoPayload} from '~/lib/seo.server';
 import Spacer from '~/components/Spacer';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840_90.webp?v=1750570890',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
   return [
     {title: 'Launch Promotion | RiteWipe'},
     {
@@ -11,18 +23,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       content:
         'Take advantage of our special launch promotion! Buy 3 RiteWipe pouches, get 2 free.',
     },
+    ...preloadLinks,
   ];
 };
 
 export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
-  const seo = {
-    title: 'Launch Promotion | RiteWipe',
-    description:
-      'Take advantage of our special launch promotion! Buy 3 RiteWipe pouches, get 2 free.',
-  };
-
+  const seo = seoPayload.promotionRedemption();
   return defer({seo});
 }
 

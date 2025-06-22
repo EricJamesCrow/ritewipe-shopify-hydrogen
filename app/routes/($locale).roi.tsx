@@ -1,8 +1,28 @@
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type MetaFunction} from '@remix-run/react';
 import {useState, useMemo} from 'react';
+import {seoPayload} from '~/lib/seo.server';
 
-export async function loader({request}: LoaderFunctionArgs) {
-  return json({});
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const preloadImages = [
+    'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/ritewipe-pouch-transparent-cropped.png',
+  ];
+
+  const preloadLinks = preloadImages.map((url) => ({
+    tagName: 'link',
+    rel: 'preload',
+    as: 'image',
+    href: url,
+  }));
+
+  return [...preloadLinks];
+};
+
+export async function loader({
+  context: {env, withCache, storefront},
+}: LoaderFunctionArgs) {
+  const seo = seoPayload.roi();
+  return defer({seo});
 }
 
 export default function ROICalculator() {

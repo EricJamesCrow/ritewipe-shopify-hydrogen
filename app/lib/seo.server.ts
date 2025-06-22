@@ -61,10 +61,10 @@ function root({
 
 function home(): SeoConfig {
   return {
-    title: ' Shop RiteWipe Online ',
+    title: 'Dental Handpiece Cleaning Wipes | RiteWipe™',
     titleTemplate: '',
     description:
-      'Premium cleaning wipes for professional and personal use. RiteWipe offers high-quality, effective cleaning solutions for all your needs.',
+      "RiteWipe offers superior dental handpiece cleaning wipes featuring Blue Dot Technology™. Our meticulously crafted wipes will enhance your practice's efficiency and safety.",
     robots: {
       noIndex: false,
       noFollow: false,
@@ -481,7 +481,7 @@ function contact(): SeoConfig {
     title: 'Contact RiteWipe - Get In Touch',
     titleTemplate: '%s | Contact',
     description:
-      'Contact RiteWipe for questions about handpiece cleaning, order assistance, or to request free samples. We\'re here to help your dental practice.',
+      "Contact RiteWipe for questions about handpiece cleaning, order assistance, or to request free samples. We're here to help your dental practice.",
     robots: {
       noIndex: false,
       noFollow: false,
@@ -494,12 +494,12 @@ function contact(): SeoConfig {
   };
 }
 
-function purchaseOptions(): SeoConfig {
+function distributors(): SeoConfig {
   return {
-    title: 'Purchase Options - Order RiteWipe Online',
-    titleTemplate: '%s | Purchase Options',
+    title: 'Find RiteWipe Distributors - Authorized Dealers',
+    titleTemplate: '%s | Distributors',
     description:
-      'Order RiteWipe handpiece cleaning wipes online. Choose from various package sizes and subscription options for your dental practice.',
+      'Find authorized RiteWipe distributors and dealers near you. Connect with trusted partners who can provide RiteWipe handpiece cleaning wipes for your dental practice.',
     robots: {
       noIndex: false,
       noFollow: false,
@@ -507,7 +507,7 @@ function purchaseOptions(): SeoConfig {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'Purchase Options page',
+      name: 'Distributors page',
     },
   };
 }
@@ -517,7 +517,7 @@ function blueDotTechnology(): SeoConfig {
     title: 'Blue Dot Technology - RiteWipe Innovation',
     titleTemplate: '%s | Blue Dot Technology',
     description:
-      'Discover RiteWipe\'s revolutionary Blue Dot Technology - precision-engineered microscrubbers that deliver safe and effective handpiece cleaning.',
+      "Discover RiteWipe's revolutionary Blue Dot Technology - precision-engineered microscrubbers that deliver safe and effective handpiece cleaning.",
     robots: {
       noIndex: false,
       noFollow: false,
@@ -548,22 +548,288 @@ function resources(): SeoConfig {
   };
 }
 
+function whyRitewipe(): SeoConfig {
+  return {
+    title: 'Why RiteWipe - The Handpiece Cleaning Solution',
+    titleTemplate: '%s | Why RiteWipe',
+    description:
+      'Discover why RiteWipe is the only safe and effective handpiece cleaning solution. Learn about Blue Dot Technology and regulatory compliance.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Why RiteWipe page',
+    },
+  };
+}
+
+function faq(): SeoConfig {
+  return {
+    title: 'Frequently Asked Questions | RiteWipe',
+    titleTemplate: '%s | FAQ',
+    description:
+      'Frequently asked questions about RiteWipe handpiece cleaning wipes. Learn how to use, dispose, and get the most out of your RiteWipe products.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'FAQ page',
+    },
+  };
+}
+
+function cart(): SeoConfig {
+  return {
+    title: 'Your Shopping Cart - RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Review your RiteWipe handpiece cleaning wipe selections and proceed to checkout.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Shopping Cart',
+    },
+  };
+}
+
+function promotionRedemption(): SeoConfig {
+  return {
+    title: 'Launch Promotion | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Take advantage of our special launch promotion! Buy 3 RiteWipe pouches, get 2 free.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Launch Promotion page',
+    },
+  };
+}
+
+function sampleRequest(): SeoConfig {
+  return {
+    title: 'Request a Sample | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Request a free sample of RiteWipe handpiece cleaning wipes with Blue Dot Technology.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Sample Request page',
+    },
+  };
+}
+
+function qualityAssurance(): SeoConfig {
+  return {
+    title: 'Quality Assurance | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      "Learn about RiteWipe's state-of-the-art manufacturing processes and quality assurance standards for handpiece cleaning wipes.",
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Quality Assurance page',
+    },
+  };
+}
+
+function roi(): SeoConfig {
+  return {
+    title: 'ROI Calculator | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Calculate your return on investment with RiteWipe handpiece cleaning wipes. See how much you can save on handpiece repairs.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'ROI Calculator page',
+    },
+  };
+}
+
+function collectionsIndex(): SeoConfig {
+  return {
+    title: 'All Collections | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Browse all RiteWipe product collections. Find handpiece cleaning wipes and accessories organized by category for your dental practice needs.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Collections Index page',
+    },
+  };
+}
+
+function search(): SeoConfig {
+  return {
+    title: 'Search Results | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Search RiteWipe products and find the perfect handpiece cleaning solutions for your dental practice. Browse wipes, accessories, and more.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'SearchResultsPage',
+      name: 'Search Results page',
+    },
+  };
+}
+
+function accountLayout(): SeoConfig {
+  return {
+    title: 'My Account | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Manage your RiteWipe account. View orders, update profile information, and manage shipping addresses.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Account page',
+    },
+  };
+}
+
+function accountOrders(): SeoConfig {
+  return {
+    title: 'Order History | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'View your RiteWipe order history and track current orders. Access order details and reorder your favorite products.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Order History page',
+    },
+  };
+}
+
+function accountProfile(): SeoConfig {
+  return {
+    title: 'Profile Settings | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Update your RiteWipe account profile information, including contact details and preferences.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Profile Settings page',
+    },
+  };
+}
+
+function accountAddresses(): SeoConfig {
+  return {
+    title: 'Address Book | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Manage your shipping and billing addresses for faster checkout on future RiteWipe orders.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Address Book page',
+    },
+  };
+}
+
+function accountOrderDetail(): SeoConfig {
+  return {
+    title: 'Order Details | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'View detailed information about your RiteWipe order including items, shipping, and tracking information.',
+    robots: {
+      noIndex: true,
+      noFollow: true,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Order Details page',
+    },
+  };
+}
+
 export const seoPayload = {
   about,
+  accountAddresses,
+  accountLayout,
+  accountOrderDetail,
+  accountOrders,
+  accountProfile,
   article,
   blog,
   blueDotTechnology,
+  cart,
   collection,
+  collectionsIndex,
   contact,
+  distributors,
+  faq,
   home,
   listCollections,
   page,
   policies,
   policy,
   product,
-  purchaseOptions,
+  promotionRedemption,
+  qualityAssurance,
   resources,
+  roi,
   root,
+  sampleRequest,
+  search,
+  whyRitewipe,
 };
 
 /**

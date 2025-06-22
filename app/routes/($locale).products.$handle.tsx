@@ -371,7 +371,7 @@ function ProductMain({
                   RiteWipe reduces repair frequency and costs by over 65%*.
                 </li>
                 <li className="pl-2">
-                  <span className="font-medium text-gray-700">
+                  <span className="font-semibold text-gray-700">
                     Enhanced Safety:
                   </span>{' '}
                   Our wipes are over 100 times safer than disinfectants*, and
@@ -379,7 +379,7 @@ function ProductMain({
                   to harsh chemicals for patients and staff.
                 </li>
                 <li className="pl-2">
-                  <span className="font-medium text-gray-700">
+                  <span className="font-semibold text-gray-700">
                     Regulatory Compliance:
                   </span>{' '}
                   RiteWipe is the ONLY regulatory compliant handpiece cleaning

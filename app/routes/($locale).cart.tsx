@@ -1,6 +1,12 @@
 import {Await, type MetaFunction} from '@remix-run/react';
 import {useAnalytics, type CartQueryDataReturn} from '@shopify/hydrogen';
-import {json, type ActionFunctionArgs} from '@shopify/remix-oxygen';
+import {
+  json,
+  type ActionFunctionArgs,
+  defer,
+  type LoaderFunctionArgs,
+} from '@shopify/remix-oxygen';
+import {seoPayload} from '~/lib/seo.server';
 import {useRootLoaderData} from '~/root';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {CartForm, Image, Money, Analytics} from '@shopify/hydrogen';
@@ -16,9 +22,16 @@ type CartMainProps = {
   cart: CartApiQueryFragment | null;
 };
 
-export const meta: MetaFunction = () => {
-  return [{title: ` Your Shopping Cart - RiteWipe `}];
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return data?.seo ? [] : [{title: ` Your Shopping Cart - RiteWipe `}];
 };
+
+export async function loader({
+  context: {env, withCache, storefront},
+}: LoaderFunctionArgs) {
+  const seo = seoPayload.cart();
+  return defer({seo});
+}
 
 export async function action({request, context}: ActionFunctionArgs) {
   const {cart} = context;

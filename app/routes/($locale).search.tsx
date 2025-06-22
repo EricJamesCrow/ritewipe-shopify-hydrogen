@@ -73,23 +73,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
     totalResults,
   };
 
-  const seo = seoPayload.collection({
-    url: request.url,
-    collection: {
-      id: 'search',
-      title: 'Search',
-      handle: 'search',
-      descriptionHtml: 'Search results',
-      description: 'Search results',
-      seo: {
-        title: 'Search',
-        description: `Showing ${data.products.nodes.length} search results for "${searchTerm}"`,
-      },
-      metafields: [],
-      products: data.products,
-      updatedAt: new Date().toISOString(),
-    },
-  });
+  const seo = seoPayload.search();
 
   return defer({searchTerm, searchResults, seo});
 }
