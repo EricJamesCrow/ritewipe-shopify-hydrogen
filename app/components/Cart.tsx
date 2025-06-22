@@ -148,13 +148,27 @@ function CartLineItem({line}: {line: CartLine}) {
               <CartLinePrice line={line} />
             </div>
           </div>
-          {selectedOptions.map((option) => (
-            <li className="mt-1 text-sm text-gray-500" key={option.name}>
-              <p>
-                {option.name}: {option.value}
-              </p>
-            </li>
-          ))}
+          {selectedOptions.map((option) => {
+            // Check if this option contains wipes count
+            const wipesMatch = option.value.match(/(\d+)\s*wipes/i);
+            let displayValue = option.value;
+
+            if (wipesMatch && line.quantity > 1) {
+              const wipesPerUnit = parseInt(wipesMatch[1]);
+              const totalWipes = wipesPerUnit * line.quantity;
+              displayValue = `${totalWipes} wipes`;
+            }
+
+            return (
+              <li className="mt-1 text-sm text-gray-500" key={option.name}>
+                <p>
+                  {option.name === 'Pouch'
+                    ? displayValue
+                    : `${option.name}: ${displayValue}`}
+                </p>
+              </li>
+            );
+          })}
         </div>
         <div className="mt-2 flex flex-1 items-end justify-between text-sm">
           <CartLineQuantity line={line} />

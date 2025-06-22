@@ -44,7 +44,7 @@ export default function Resources() {
           <li className="flex items-start">
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
-              href="https://ritewipe.com/wp-content/uploads/2024/12/RiteWipe-Quick-Guide-REV-1.8.pdf"
+              href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Quick-Guide-REV-1.8.pdf"
               target="_blank"
               rel="noopener"
               className="text-ritewipe-accent-1 hover:underline"
@@ -55,7 +55,7 @@ export default function Resources() {
           <li className="flex items-start">
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
-              href="https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-IFU-Full-Version.pdf"
+              href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-IFU-Full-Version.pdf"
               target="_blank"
               rel="noopener"
               className="text-ritewipe-accent-1 hover:underline"
@@ -77,7 +77,7 @@ export default function Resources() {
           <li className="flex items-start">
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
-              href="https://ritewipe.com/wp-content/uploads/2024/07/SDS-English.pdf"
+              href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/SDS-English.pdf"
               target="_blank"
               rel="noopener"
               className="text-ritewipe-accent-1 hover:underline"
@@ -88,7 +88,7 @@ export default function Resources() {
           <li className="flex items-start">
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
-              href="https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-SDS-French-Canadian.pdf"
+              href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-SDS-French-Canadian.pdf"
               target="_blank"
               rel="noopener"
               className="text-ritewipe-accent-1 hover:underline"
@@ -99,7 +99,7 @@ export default function Resources() {
           <li className="flex items-start">
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <a
-              href="https://ritewipe.com/wp-content/uploads/2024/07/SDS-Spanish.pdf"
+              href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/SDS-Spanish.pdf?v=175057148"
               target="_blank"
               rel="noopener"
               className="text-ritewipe-accent-1 hover:underline"
@@ -122,7 +122,7 @@ export default function Resources() {
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
-                href="/wp-content/uploads/2024/08/Compatibility_Study_0019-8.12.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Compatibility_Study_0019-8.12.24.pdf"
                 target="_blank"
                 rel="noopener"
                 className="text-ritewipe-accent-1 hover:underline"
@@ -137,7 +137,7 @@ export default function Resources() {
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
-                href="/wp-content/uploads/2024/08/Efficacy_Study_0018-7.30.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Efficacy_Study_0018-7.30.24.pdf"
                 className="text-ritewipe-accent-1 hover:underline"
               >
                 Cleaning Efficacy Summary:
@@ -150,7 +150,7 @@ export default function Resources() {
             <span className="text-ritewipe-primary mr-2">•</span>
             <div>
               <a
-                href="/wp-content/uploads/2024/08/Toxicology_Study_0017-7.30.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Toxicology_Study_0017-7.30.24.pdf"
                 className="text-ritewipe-accent-1 hover:underline"
               >
                 Toxicology and Safety Study:
@@ -229,7 +229,7 @@ export default function Resources() {
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
-                href="/wp-content/uploads/2024/09/cdc-best-practices-for-dental-handpieces.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/cdc-best-practices-for-dental-handpieces.pdf"
                 target="_blank"
                 rel="noopener"
                 className="text-ritewipe-accent-1 hover:underline"

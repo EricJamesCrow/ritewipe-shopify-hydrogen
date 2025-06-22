@@ -84,7 +84,7 @@ export default function BlueDotTechnology() {
         }
         rightColumn={
           <img
-            src="https://ritewipe.com/wp-content/uploads/2025/03/Highspeed-Cutaway.jpg"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Highspeed-Cutaway.jpg"
             alt="Dental handpiece cutaway showing internal components"
             className="w-full h-auto"
           />
@@ -98,7 +98,7 @@ export default function BlueDotTechnology() {
       <TwoColumnSection
         leftColumn={
           <img
-            src="https://ritewipe.com/wp-content/uploads/2025/05/handpiece-photos-bdt-050925-flipped.png"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/handpiece-photos-comparison.png"
             alt="Before and after photos showing handpiece corrosion"
             className="w-full h-auto rounded-2xl"
           />
@@ -151,7 +151,7 @@ export default function BlueDotTechnology() {
         }
         rightColumn={
           <img
-            src="https://ritewipe.com/wp-content/uploads/2024/08/blue-dots-01.webp"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/blue-dots.webp"
             alt="Blue Dot Technology microscrubbers pattern"
             className="w-full h-auto rounded-2xl"
           />

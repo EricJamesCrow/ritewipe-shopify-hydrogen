@@ -11,6 +11,7 @@ interface TitleContentSectionProps {
   alignText?: AlignText;
   width?: Width;
   className?: string;
+  spacing?: number;
 }
 
 export default function TitleContentSection({
@@ -19,6 +20,7 @@ export default function TitleContentSection({
   alignText = 'left',
   width = '1260',
   className,
+  spacing = 10,
 }: TitleContentSectionProps) {
   return (
     <section className="w-full">
@@ -32,28 +34,32 @@ export default function TitleContentSection({
       </section>
 
       {/* Spacer Section */}
-      <Spacer height={10} />
+      <Spacer height={spacing} />
 
       {/* Content Section */}
       <section className="w-full">
         <div className="container mx-auto px-4">
-          <div className={cn(
-            "mx-auto",
-            width === 'full' && 'max-w-full',
-            width === '680' && 'max-w-[680px]',
-            width === '720' && 'max-w-[720px]',
-            width === '840' && 'max-w-[840px]',
-            width === '1020' && 'max-w-[1020px]',
-            width === '1260' && 'max-w-[1260px]'
-          )}>
-            <div className={cn(
-              "prose prose-lg max-w-none text-gray-800 leading-relaxed",
-              alignText === 'left' && 'text-left',
-              alignText === 'center' && 'text-center',
-              alignText === 'right' && 'text-right',
-              alignText === 'justify' && 'text-justify',
-              className
-            )}>
+          <div
+            className={cn(
+              'mx-auto',
+              width === 'full' && 'max-w-full',
+              width === '680' && 'max-w-[680px]',
+              width === '720' && 'max-w-[720px]',
+              width === '840' && 'max-w-[840px]',
+              width === '1020' && 'max-w-[1020px]',
+              width === '1260' && 'max-w-[1260px]',
+            )}
+          >
+            <div
+              className={cn(
+                'prose prose-lg max-w-none text-gray-800 leading-relaxed',
+                alignText === 'left' && 'text-left',
+                alignText === 'center' && 'text-center',
+                alignText === 'right' && 'text-right',
+                alignText === 'justify' && 'text-justify',
+                className,
+              )}
+            >
               {children}
             </div>
           </div>

@@ -232,18 +232,30 @@ function CartLineItem({line}: {line: CartLine}) {
           </div> */}
 
             <div className="mt-1 flex text-sm gap-4">
-              {selectedOptions.map((option) => (
-                <p
-                  key={option.name}
-                  className={
-                    option.name === 'Size' && selectedOptions.length === 2
-                      ? 'ml-4 border-l border-gray-200 pl-4 text-gray-500'
-                      : 'text-gray-500'
-                  }
-                >
-                  {option.value}
-                </p>
-              ))}
+              {selectedOptions.map((option) => {
+                // Check if this option contains wipes count
+                const wipesMatch = option.value.match(/(\d+)\s*wipes/i);
+                let displayValue = option.value;
+
+                if (wipesMatch && line.quantity > 1) {
+                  const wipesPerUnit = parseInt(wipesMatch[1]);
+                  const totalWipes = wipesPerUnit * line.quantity;
+                  displayValue = `${totalWipes} wipes`;
+                }
+
+                return (
+                  <p
+                    key={option.name}
+                    className={
+                      option.name === 'Size' && selectedOptions.length === 2
+                        ? 'ml-4 border-l border-gray-200 pl-4 text-gray-500'
+                        : 'text-gray-500'
+                    }
+                  >
+                    {displayValue}
+                  </p>
+                );
+              })}
             </div>
             <div className="mt-1 text-sm font-medium text-gray-900">
               <CartLinePrice line={line} />

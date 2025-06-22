@@ -94,7 +94,7 @@ export default function PromotionRedemption() {
         {/* Product Image */}
         <div className="flex justify-center mb-8">
           <img
-            src="https://ritewipe.com/wp-content/uploads/2024/08/Carton-Large-3840_90.webp"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840_90.webp?v=1750570890"
             alt="RiteWipe product packaging showcasing enhanced cleaning with Blue Dot Technology, featuring a pack of wipes and the box displaying the product logo and details."
             className="max-w-full h-auto"
             style={{maxWidth: '768px'}}
