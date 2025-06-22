@@ -87,7 +87,7 @@ export async function action({request, context}: ActionFunctionArgs) {
         errors: errors || [
           {
             message:
-              'Unable to add item to cart. You may have reached the maximum quantity limit of 12 items.',
+              'Thanks for the support! It looks like you’re trying to order more than 12 items. For larger orders, please contact us at sales@ritewipe.com so we can assist you with special pricing!',
           },
         ],
       },
