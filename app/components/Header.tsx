@@ -166,7 +166,7 @@ export default function Header({
                                                 className="flex"
                                               >
                                                 <NavLink
-                                                  to={`/products/${item.href}`}
+                                                  to={`/${item.href}`}
                                                   className="hover:text-gray-800 hover:underline focus:ring-0"
                                                   onClick={() => close()}
                                                 >
@@ -390,7 +390,7 @@ function MobileMenuAside({
                             {section.items.map((item) => (
                               <li key={item.name} className="flow-root">
                                 <NavLink
-                                  to={`/products/${item.href}`}
+                                  to={`/${item.href}`}
                                   className="-m-2 block p-2 text-gray-500 hover:no-underline"
                                   onClick={() => setOpen(false)}
                                 >
