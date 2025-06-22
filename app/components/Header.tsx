@@ -146,39 +146,6 @@ export default function Header({
                               <div className="relative bg-white">
                                 <div className="mx-auto max-w-7xl px-8">
                                   <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-16">
-                                    <div className="col-start-2 grid grid-cols-2 gap-x-8">
-                                      {category.featured.map((item) => (
-                                        <div
-                                          key={item.name}
-                                          className="group relative text-base sm:text-sm"
-                                        >
-                                          <div className="aspect-h-1 aspect-w-1 overflow-hidden rounded-lg bg-gray-100 group-hover:opacity-75">
-                                            <img
-                                              src={item.imageSrc}
-                                              alt={item.imageAlt}
-                                              className="object-cover object-center"
-                                            />
-                                          </div>
-                                          <NavLink
-                                            to={`/products/${item.href}`}
-                                            className="mt-6 block font-medium text-gray-900"
-                                            onClick={() => close()}
-                                          >
-                                            <span
-                                              className="absolute inset-0 z-10"
-                                              aria-hidden="true"
-                                            />
-                                            {item.name}
-                                          </NavLink>
-                                          <p
-                                            aria-hidden="true"
-                                            className="mt-1"
-                                          >
-                                            Shop now
-                                          </p>
-                                        </div>
-                                      ))}
-                                    </div>
                                     <div className="row-start-1 grid grid-cols-3 gap-x-8 gap-y-10 text-sm">
                                       {category.sections.map((section) => (
                                         <div key={section.name}>
@@ -407,39 +374,6 @@ function MobileMenuAside({
                       key={category.name}
                       className="space-y-10 px-4 pb-8 pt-10"
                     >
-                      <div className="grid grid-cols-2 gap-x-4">
-                        {category.featured.map((item) => (
-                          <div
-                            key={item.name}
-                            className="group relative text-sm"
-                          >
-                            <div className="aspect-h-1 aspect-w-1 overflow-hidden rounded-lg bg-gray-100 group-hover:opacity-75">
-                              <img
-                                src={item.imageSrc}
-                                alt={item.imageAlt}
-                                className="object-cover object-center h-full w-full"
-                              />
-                            </div>
-                            <NavLink
-                              to={`/products/${item.href}`}
-                              className="mt-6 block font-medium text-gray-900 hover:no-underline"
-                              onClick={() => setOpen(false)}
-                            >
-                              <span
-                                className="absolute inset-0 z-10"
-                                aria-hidden="true"
-                              />
-                              {item.name}
-                            </NavLink>
-                            <p
-                              aria-hidden="true"
-                              className="mt-1 text-sm text-gray-500"
-                            >
-                              Shop now
-                            </p>
-                          </div>
-                        ))}
-                      </div>
                       {category.sections.map((section) => (
                         <div key={section.name}>
                           <p
