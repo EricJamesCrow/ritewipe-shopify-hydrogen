@@ -384,8 +384,8 @@ function MobileMenuAside({
 
               {/* Resources dropdown */}
               <Tab.Group as="div" className="mt-2">
-                <div className="border-b border-gray-200">
-                  <Tab.List className="-mb-px flex space-x-8 px-4">
+                <div className="border-b-2 border-blue-600">
+                  <Tab.List className="-mb-px flex px-4">
                     {navigation.categories.map((category) => (
                       <Tab
                         key={category.name}
@@ -394,7 +394,7 @@ function MobileMenuAside({
                             selected
                               ? 'border-blue-600 text-blue-600'
                               : 'border-transparent text-gray-900',
-                            'flex-1 whitespace-nowrap border-b-2 px-1 py-4 text-base font-medium focus:outline-none',
+                            'whitespace-nowrap border-b-0 px-1 py-4 text-base font-medium focus:outline-none text-left',
                           )
                         }
                       >
