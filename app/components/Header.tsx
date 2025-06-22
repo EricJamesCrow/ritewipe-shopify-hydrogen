@@ -151,7 +151,7 @@ export default function Header({
                                         <div key={section.name}>
                                           <p
                                             id={`${section.name}-heading`}
-                                            className="font-medium text-gray-900"
+                                            className="font-semibold text-gray-900"
                                           >
                                             {section.name}
                                           </p>

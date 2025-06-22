@@ -18,23 +18,37 @@ export const navigationData: THeader = {
       name: 'Resources',
       sections: [
         {
-          id: 'resources',
-          name: 'Handpiece Care',
+          id: 'instructions-for-use',
+          name: 'Instructions For Use',
           items: [
-            {name: 'Resources', href: 'resources'},
-            {name: 'Quality Assurance', href: 'quality-assurance'},
-            {name: 'News', href: 'blogs'},
-            {name: 'FAQ', href: 'faq'},
-            {name: 'Request a Sample', href: 'sample'},
+            {
+              name: 'RiteWipe Quick Guide',
+              href: 'https://ritewipe.com/wp-content/uploads/2024/12/RiteWipe-Quick-Guide-REV-1.8.pdf',
+            },
+            {
+              name: 'RiteWipe IFU Full Version',
+              href: 'https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-IFU-Full-Version.pdf',
+            },
           ],
         },
-        // {
-        //   id: 'promotions',
-        //   name: 'Promotions',
-        //   items: [
-        //     {name: 'Promotion Redemptions', href: 'promotion-redemption'},
-        //   ],
-        // },
+        {
+          id: 'safety-data-sheet',
+          name: 'Safety Data Sheet',
+          items: [
+            {
+              name: 'RiteWipe SDS English',
+              href: 'https://ritewipe.com/wp-content/uploads/2024/12/RiteWipe-Quick-Guide-REV-1.8.pdf',
+            },
+            {
+              name: 'RiteWipe SDS French-Canadian',
+              href: 'https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-IFU-Full-Version.pdf',
+            },
+            {
+              name: 'RiteWipe SDS Spanish',
+              href: 'https://ritewipe.com/wp-content/uploads/2024/07/RiteWipe-IFU-Full-Version.pdf',
+            },
+          ],
+        },
       ],
       featured: [
         {
