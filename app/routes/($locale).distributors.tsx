@@ -205,7 +205,7 @@ export default function PurchaseOptions() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex justify-center">
           <img
-            src="https://ritewipe.com/wp-content/uploads/2024/08/Carton-Large-3840_90.webp"
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Carton-Large-3840_90.webp"
             alt="RiteWipe Product Box"
             className="max-w-[680px] h-auto"
           />
