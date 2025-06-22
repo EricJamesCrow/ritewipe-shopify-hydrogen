@@ -5,24 +5,26 @@ export default function ADSComponent() {
         RiteWipe Sponsors ADS to Promote Dental Safety
       </h2>
 
-      <div className="h-5"></div>
+      <div className="h-12"></div>
 
       <div className="flex flex-col lg:flex-row justify-center items-center mx-auto text-center lg:text-left lg:gap-32">
         {/* Image/anchor on the left */}
-        <a
-          href="https://www.myads.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block"
-        >
-          <img
-            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipeADSSuperSponsor.png"
-            alt="ADS Logo"
-            width={500}
-            height={444}
-            className="w-full max-w-[500px] h-auto"
-          />
-        </a>
+        <div className="py-10">
+          <a
+            href="https://www.myads.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block"
+          >
+            <img
+              src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipeADSSuperSponsor.png"
+              alt="ADS Logo"
+              width={500}
+              height={444}
+              className="w-full max-w-[500px] h-auto"
+            />
+          </a>
+        </div>
 
         {/* Textual content on the right */}
         <div className="flex-1 max-w-2xl">

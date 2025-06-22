@@ -36,10 +36,10 @@ export default function QualityAssurance() {
       <section className="w-full">
         <div className="container mx-auto px-4">
           <div className="max-w-[1020px] mx-auto text-center">
-            <h1 className="text-4xl font-light font-montserrat text-ritewipe-primary">
+            <h2 className="text-4xl font-light font-montserrat text-ritewipe-primary">
               We utilize state-of-the-art manufacturing processes and equipment
               to produce our handpiece cleaning wipes.
-            </h1>
+            </h2>
           </div>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function QualityAssurance() {
         verticalAlign="top"
       />
 
-      <Spacer height={10} />
+      <Spacer height={30} />
 
       <div className="container mx-auto px-4">
         <p className="mb-6">
