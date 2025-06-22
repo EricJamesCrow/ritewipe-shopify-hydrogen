@@ -400,11 +400,11 @@ function ProductMain({
               Key Benefits
             </h3>
             <div className="mt-4">
-              <dl className="space-y-3 lg:max-w-2xl">
+              <dl className="space-y-3 lg:max-w-lg">
                 {productSpecifications.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-2 gap-x-4 text-base font-helvetica"
+                    className="grid grid-cols-2 text-base font-helvetica"
                   >
                     <dt className="font-semibold text-ritewipe-secondary">
                       {spec.label}
