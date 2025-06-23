@@ -22,6 +22,7 @@ export default async function handleRequest(
       `https://ritewipe.com`,
       `https://*.ritewipe.com`,
       `https://www.ritewipe.com`,
+      'https://ritewipe.myshopify.com',
       'https://cdn.shopify.com',
       'https://*.hcaptcha.com',
       'https://d3hw6dc1ow8pp2.cloudfront.net',
