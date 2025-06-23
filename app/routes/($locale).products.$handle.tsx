@@ -553,7 +553,6 @@ function ProductImageGallery({
                     <Video
                       data={item}
                       autoPlay
-                      muted
                       loop
                       playsInline
                       previewImageOptions={{width: 800, height: 800}}
