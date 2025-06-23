@@ -75,7 +75,12 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
-    // Logo preloads will be added dynamically in the component
+    // Preload logo for faster header rendering
+    {
+      rel: 'preload',
+      as: 'image',
+      href: 'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png',
+    },
   ];
 }
 
@@ -206,7 +211,7 @@ export default function App() {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        {!isStudioRoute && (
+        {/* {!isStudioRoute && (
           <ShopifyInbox
             button={{
               color: '#0047BB',
@@ -221,7 +226,7 @@ export default function App() {
               id: data.shopifyInboxShopId,
             }}
           />
-        )}
+        )} */}
       </body>
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
