@@ -33,8 +33,6 @@ import {classNames} from '~/lib/tailwind';
 import {seoPayload} from '~/lib/seo.server';
 import {Disclosure, Tab} from '@headlessui/react';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
-import {useRootLoaderData} from '~/root';
-import {useNotification} from '~/hooks/useNotification';
 
 // state management
 import useStore from '~/store/useStore';
@@ -797,9 +795,6 @@ function AddToCartButton({
     })),
   );
   const [clicked, setClicked] = useState(false);
-  const rootData = useRootLoaderData();
-  const {notify} = useNotification();
-  const [isLoading, setIsLoading] = useState(false);
   return (
     <>
       <CartForm
@@ -824,68 +819,18 @@ function AddToCartButton({
               />
               <button
                 type="submit"
-                onClick={async (e) => {
-                  e.preventDefault();
-                  setIsLoading(true);
-
-                  try {
-                    // Get current cart
-                    const cart = await rootData?.cart;
-                    const currentQuantity = cart?.totalQuantity || 0;
-
-                    // Calculate quantity being added
-                    const quantityToAdd = lines.reduce(
-                      (sum, line) => sum + (line.quantity || 1),
-                      0,
-                    );
-                    const totalAfterAdd = currentQuantity + quantityToAdd;
-
-                    // Check if it exceeds the limit
-                    if (totalAfterAdd > 20) {
-                      notify.error(
-                        'Cart Limit Reached',
-                        `Thanks for the support! It looks like you're trying to order more than 20 items. For larger orders, please contact us at sales@ritewipe.com so we can assist you with special pricing!`,
-                        0, // Don't auto-dismiss
-                      );
-                      setIsLoading(false);
-                      return;
-                    }
-
-                    // If within limit, proceed with submission
-                    setClicked(true);
-                    const form = e.currentTarget.form;
-                    if (form) {
-                      form.requestSubmit();
-                    }
-                  } catch (error) {
-                    console.error('Error checking cart:', error);
-                    // Proceed with submission if cart check fails
-                    setClicked(true);
-                    const form = e.currentTarget.form;
-                    if (form) {
-                      form.requestSubmit();
-                    }
-                  } finally {
-                    setIsLoading(false);
-                  }
-                }}
+                onClick={() => setClicked(true)}
                 className={cn(
                   `add-to-cart mt-2 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                    disabled || fetcher.state === 'submitting' || isLoading
+                    disabled || fetcher.state === 'submitting'
                       ? 'bg-blue-400 cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-700'
                   }`,
                   className,
                 )}
-                disabled={
-                  disabled ?? (fetcher.state === 'submitting' || isLoading)
-                }
+                disabled={disabled ?? fetcher.state === 'submitting'}
               >
-                {fetcher.state === 'submitting' || isLoading ? (
-                  <Spinner />
-                ) : (
-                  children
-                )}
+                {fetcher.state === 'submitting' ? <Spinner /> : children}
               </button>
             </>
           );
@@ -909,66 +854,17 @@ function AddToCartButton({
                   value={JSON.stringify(analytics)}
                 />
                 <button
-                  onClick={async (e) => {
-                    e.preventDefault();
-                    setIsLoading(true);
-
-                    try {
-                      // Get current cart
-                      const cart = await rootData?.cart;
-                      const currentQuantity = cart?.totalQuantity || 0;
-
-                      // Calculate quantity being added
-                      const quantityToAdd = lines.reduce(
-                        (sum, line) => sum + (line.quantity || 1),
-                        0,
-                      );
-                      const totalAfterAdd = currentQuantity + quantityToAdd;
-
-                      // Check if it exceeds the limit
-                      if (totalAfterAdd > 20) {
-                        notify.error(
-                          'Cart Limit Reached',
-                          `Thanks for the support! It looks like you're trying to order more than 20 items. For larger orders, please contact us at sales@ritewipe.com so we can assist you with special pricing!`,
-                          0, // Don't auto-dismiss
-                        );
-                        setIsLoading(false);
-                        return;
-                      }
-
-                      // If within limit, proceed with submission
-                      const form = e.currentTarget.form;
-                      if (form) {
-                        form.requestSubmit();
-                      }
-                    } catch (error) {
-                      console.error('Error checking cart:', error);
-                      // Proceed with submission if cart check fails
-                      const form = e.currentTarget.form;
-                      if (form) {
-                        form.requestSubmit();
-                      }
-                    } finally {
-                      setIsLoading(false);
-                    }
-                  }}
                   className={cn(
                     `add-to-cart mt-2 h-[42px] flex w-full items-center justify-center rounded border border-transparent px-8 py-3 text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                      disabled || fetcher.state === 'submitting' || isLoading
+                      disabled || fetcher.state === 'submitting'
                         ? 'bg-blue-400 cursor-not-allowed'
                         : 'bg-blue-700 hover:bg-blue-800'
                     }`,
                     className,
                   )}
-                  disabled={
-                    disabled ?? (fetcher.state === 'submitting' || isLoading)
-                  }
+                  disabled={disabled ?? fetcher.state === 'submitting'}
                 >
-                  {fetcher.state === 'submitting' || isLoading ? (
-                    <Spinner />
-                  ) : (
-                    'Buy Now'
-                  )}
+                  {fetcher.state === 'submitting' ? <Spinner /> : 'Buy Now'}
                 </button>
               </>
             );
