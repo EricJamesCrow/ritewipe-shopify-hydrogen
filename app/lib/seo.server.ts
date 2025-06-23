@@ -692,6 +692,24 @@ function collectionsIndex(): SeoConfig {
   };
 }
 
+function mailingList(): SeoConfig {
+  return {
+    title: 'Join Our Mailing List | RiteWipe',
+    titleTemplate: '%s',
+    description:
+      'Sign up for the RiteWipe newsletter to receive exclusive updates on dental care innovations, special offers, and product news.',
+    robots: {
+      noIndex: false,
+      noFollow: false,
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Mailing List Signup page',
+    },
+  };
+}
+
 function search(): SeoConfig {
   return {
     title: 'Search Results | RiteWipe',
@@ -818,6 +836,7 @@ export const seoPayload = {
   faq,
   home,
   listCollections,
+  mailingList,
   page,
   policies,
   policy,
