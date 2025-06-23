@@ -66,7 +66,7 @@ export function CartMain({cart, open, setOpen}: CartMainProps) {
                         </div>
                       </div>
                       {/* Quantity Limit Disclaimer - Show when approaching limit */}
-                      {cart && cart.totalQuantity >== 12 && (
+                      {cart && cart.totalQuantity >= 11 && (
                         <div className="mt-4 rounded-md bg-blue-50 p-4">
                           <div className="flex">
                             <div className="flex-shrink-0">
