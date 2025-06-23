@@ -44,7 +44,7 @@ Rotate the handpiece within the wipe several times until debris and bioburden ar
   {
     question: 'Why do I need to rinse off the handpiece after RiteWipe use?',
     answer:
-      'Per CDC guidelines, "[a]fter cleaning, instruments should be rinsed with water to remove chemical or detergent residue."',
+      'Per CDC guidelines, "after cleaning, instruments should be rinsed with water to remove chemical or detergent residue."',
   },
   {
     question: 'What is the purpose of the Blue Dots?',
