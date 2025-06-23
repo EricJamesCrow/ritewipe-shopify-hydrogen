@@ -50,7 +50,7 @@ export default function BlueDotTechnology() {
             <b>Cost Savings & Reduced Repairs</b>
             <br />
             By avoiding harsh chemicals that corrode delicate handpieces,
-            RiteWipe reduces repair frequency and costs by over 65%*.
+            RiteWipe reduces repair frequency and costs by over 65% annually*.
           </li>
           <li className="marker:text-ritewipe-primary">
             <b>Enhanced Safety</b>

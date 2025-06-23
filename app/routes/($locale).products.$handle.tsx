@@ -369,7 +369,8 @@ function ProductMain({
                     Cost Savings & Reduced Repairs:
                   </span>{' '}
                   By avoiding harsh chemicals that corrode delicate handpieces,
-                  RiteWipe reduces repair frequency and costs by over 65%*.
+                  RiteWipe reduces repair frequency and costs by over 65%
+                  annually*.
                 </li>
                 <li className="pl-2">
                   <span className="font-semibold text-gray-700">

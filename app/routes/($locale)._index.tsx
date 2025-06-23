@@ -123,14 +123,14 @@ export default function Homepage() {
           RiteWipe is the first—and only—regulatory-compliant handpiece cleaning
           wipe. Two years of laboratory testing, together with six months of
           repair-record analysis from leading U.S. repair companies, show it can
-          reduce annual repair frequency and costs by more than 65%.
+          reduce annual repair frequency and costs by more than 65% annually.
         </p>
         <br />
         <p>
           Equally important, RiteWipe protects your staff and patients: its
           pH-neutral formula eliminates harsh chemicals, pungent odors, and
           sticky residues, replacing them with a fresh scent while reducing
-          chemical exposure up to 400-fold compared with disinfectant wipes.
+          chemical exposure up to 100-fold compared with disinfectant wipes.
           Choose RiteWipe to keep your handpieces running longer and smoother,
           safeguard your team's health, and start taking care of your practice
           the Rite Way.
