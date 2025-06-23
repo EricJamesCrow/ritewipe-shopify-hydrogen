@@ -44,6 +44,11 @@ import Spinner from '~/components/Spinner';
 
 // utils
 import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
+import {
+  PromotionalPricing,
+  getPromotionalCartLines,
+} from '~/components/PromotionalPricing';
+import PromotionTiersDisplay from '~/components/PromotionTiersDisplay';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadLinks =
@@ -237,47 +242,6 @@ function ProductMain({
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
             </div>
-
-            {/* Promotion Display */}
-            {(() => {
-              const promotionMetafield = product.metafields?.find(
-                (m) => m?.key === 'promo_auto_discount',
-              );
-
-              if (
-                promotionMetafield?.value === 'Buy 3, Get 2 Free!' &&
-                selectedVariant
-              ) {
-                const regularPrice = parseFloat(selectedVariant.price.amount);
-                const pricePerPouch = (regularPrice * 3) / 5;
-                const savings = regularPrice * 2;
-
-                return (
-                  <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-blue-900 font-bold text-lg font-montserrat">
-                          Buy 3, Get 2 Free!
-                        </p>
-                        <p className="text-blue-700 text-sm mt-1 font-helvetica">
-                          Only ${pricePerPouch.toFixed(2)} per pouch when you
-                          buy 3
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-green-600 font-semibold font-helvetica">
-                          Save ${savings.toFixed(2)}
-                        </p>
-                        <p className="text-xs text-gray-600 font-helvetica">
-                          on 5 pouches
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-              return null;
-            })()}
 
             {/* Description and details */}
             <div className="mt-4">
@@ -576,8 +540,22 @@ function ProductForm({
   const [quantity, setQuantity] = useState(1);
   const quantityOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
+  const handleAddToCart = (lines: CartLineInput[]) => {
+    // This will be triggered by the PromotionalPricing component
+    // The lines will already include the free items when applicable
+  };
+
   return (
     <div className="mt-6 min-w-full space-y-2">
+      {/* Promotion Tiers Display */}
+      {selectedVariant && (
+        <PromotionTiersDisplay
+          currentQuantity={quantity}
+          pricePerUnit={parseFloat(selectedVariant.price.amount)}
+          currencyCode={selectedVariant.price.currencyCode}
+          onSelectTier={setQuantity}
+        />
+      )}
       {/* Variant Selector */}
       <VariantSelector
         handle={product.handle}
@@ -593,6 +571,18 @@ function ProductForm({
           />
         )}
       </VariantSelector>
+
+      {/* Promotional Pricing Component */}
+      {selectedVariant && (
+        <PromotionalPricing
+          selectedQuantity={quantity}
+          variantId={selectedVariant.id}
+          onQuantityChange={setQuantity}
+          onAddToCart={handleAddToCart}
+          price={selectedVariant.price.amount}
+          currencyCode={selectedVariant.price.currencyCode}
+        />
+      )}
 
       {/* Quantity Selector */}
       <div className="mt-4">
@@ -666,12 +656,7 @@ function ProductForm({
           disabled={!selectedVariant || !selectedVariant.availableForSale}
           lines={
             selectedVariant
-              ? [
-                  {
-                    merchandiseId: selectedVariant.id,
-                    quantity: quantity,
-                  },
-                ]
+              ? getPromotionalCartLines(selectedVariant.id, quantity)
               : []
           }
           analytics={{
@@ -692,22 +677,7 @@ function ProductForm({
         </AddToCartButton>
       </div>
 
-      {/* 3 + 2 Promotion */}
-      <PromotionButton
-        disabled={!selectedVariant || !selectedVariant.availableForSale}
-        lines={
-          selectedVariant
-            ? [
-                {
-                  merchandiseId: selectedVariant.id,
-                  quantity: 5,
-                },
-              ]
-            : []
-        }
-      >
-        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
-      </PromotionButton>
+      {/* Quick Promotion Buttons - removed as they're now integrated in PromotionalPricing */}
 
       {/* Shop Pay Button */}
       {/* {selectedVariant && selectedVariant.availableForSale && (
