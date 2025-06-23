@@ -44,6 +44,7 @@ import Spinner from '~/components/Spinner';
 
 // utils
 import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
+import {getPromotionalCartLines} from '~/utils/promotions';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadLinks =
@@ -400,11 +401,11 @@ function ProductMain({
               Key Benefits
             </h3>
             <div className="mt-4">
-              <dl className="space-y-3">
+              <dl className="space-y-3 lg:space-y-2">
                 {productSpecifications.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-2 text-base font-helvetica"
+                    className="grid grid-cols-2 lg:grid-cols-[150px_1fr] lg:gap-x-6 text-base font-helvetica"
                   >
                     <dt className="font-semibold text-ritewipe-secondary">
                       {spec.label}
@@ -666,12 +667,7 @@ function ProductForm({
           disabled={!selectedVariant || !selectedVariant.availableForSale}
           lines={
             selectedVariant
-              ? [
-                  {
-                    merchandiseId: selectedVariant.id,
-                    quantity: quantity,
-                  },
-                ]
+              ? getPromotionalCartLines(selectedVariant.id, quantity)
               : []
           }
           analytics={{
