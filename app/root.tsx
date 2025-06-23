@@ -206,7 +206,7 @@ export default function App() {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        {!isStudioRoute && (
+        {/* {!isStudioRoute && (
           <ShopifyInbox
             button={{
               color: '#0047BB',
@@ -221,7 +221,7 @@ export default function App() {
               id: data.shopifyInboxShopId,
             }}
           />
-        )}
+        )} */}
       </body>
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
