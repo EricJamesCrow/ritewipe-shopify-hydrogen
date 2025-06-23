@@ -137,13 +137,21 @@ function CartLines({
   lines: CartApiQueryFragment['lines'] | undefined;
 }) {
   if (!lines) return null;
+
+  // Sort lines by total price (highest to lowest)
+  const sortedLines = [...lines.nodes].sort((a, b) => {
+    const priceA = parseFloat(a.cost?.totalAmount?.amount || '0');
+    const priceB = parseFloat(b.cost?.totalAmount?.amount || '0');
+    return priceB - priceA; // Sort in descending order (highest first)
+  });
+
   return (
     <div className="mt-8">
       <div className="flow-root">
         <ul role="list" className="-my-6 divide-y divide-gray-200">
-          {lines.nodes.map((line) => (
-            <MotionWrapper>
-              <CartLineItem key={line.id} line={line} />
+          {sortedLines.map((line) => (
+            <MotionWrapper key={line.id}>
+              <CartLineItem line={line} />
             </MotionWrapper>
           ))}
         </ul>

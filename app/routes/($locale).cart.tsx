@@ -161,7 +161,7 @@ function CartMain({cart}: CartMainProps) {
           <div className="mt-8 text-center">
             <p className="font-medium text-gray-900">Your cart is empty</p>
             <NavLink
-              to="/products/the-handpiece-wipe"
+              to="/collections/gifts-under-50"
               prefetch="intent"
               className="mt-4 font-medium text-blue-600 hover:text-blue-500"
             >
