@@ -75,7 +75,12 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
-    // Logo preloads will be added dynamically in the component
+    // Preload logo for faster header rendering
+    {
+      rel: 'preload',
+      as: 'image',
+      href: 'https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Logo-02.png',
+    },
   ];
 }
 
@@ -89,7 +94,7 @@ export const useRootLoaderData = () => {
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    {name: 'robots', content: 'noindex, nofollow'}, // prevents search engine indexing
+    // Removed robots noindex to allow search engine indexing
   ];
 };
 
