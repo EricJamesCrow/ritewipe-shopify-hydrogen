@@ -6,6 +6,9 @@ import BetterForYou from '~/components/BetterForYou';
 import TitleContentSection from '~/components/TitleContentSection';
 import OnlySafeSolution from '~/components/OnlySafeSolution';
 import Spacer from '~/components/Spacer';
+import ProductShowcase from '~/components/ProductShowcase';
+import TestimonialsCarousel from '~/components/TestimonialsCarousel';
+import FAQSection from '~/components/FAQSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // if (!data?.sanityContent) {
@@ -114,6 +117,10 @@ export default function Homepage() {
 
       <OnlySafeSolution />
 
+      <ProductShowcase />
+
+      <TestimonialsCarousel />
+
       <TitleContentSection title="PROTECT YOUR INVESTMENTS THE RITE WAY">
         <p>
           According to the ADA, handpieces generate more than 70% of dental
@@ -136,6 +143,8 @@ export default function Homepage() {
           the Rite Way.
         </p>
       </TitleContentSection>
+
+      <FAQSection />
 
       <Spacer height={60} />
 
