@@ -40,9 +40,11 @@ export default function ROICalculator() {
   const [ebitda, setEbitda] = useState('1000000.00');
 
   // State for wipe costs
-  const [caviWipeCanisterCost, setCaviWipeCanisterCost] =
-    useState<string>('12.00');
-  const [riteWipePouchCost, setRiteWipePouchCost] = useState<string>('15.00');
+  const [
+    leadingDisinfectantWipeCanisterCost,
+    setleadingDisinfectantWipeCanisterCost,
+  ] = useState<string>('17.00');
+  const [riteWipePouchCost, setRiteWipePouchCost] = useState<string>('22.99');
 
   // Parse string values to numbers for calculations
   const parseValue = (value: string): number => {
@@ -61,7 +63,7 @@ export default function ROICalculator() {
     const repairFreq = parseValue(repairFrequencyMonths);
     const repairCost = parseValue(repairCostPerHP);
     const offices = parseValue(numberOfOffices);
-    const caviCost = parseValue(caviWipeCanisterCost);
+    const caviCost = parseValue(leadingDisinfectantWipeCanisterCost);
     const riteCost = parseValue(riteWipePouchCost);
 
     // Calculate total handpieces and annual wipes needed
@@ -74,23 +76,28 @@ export default function ROICalculator() {
     const riteWipePouchesNeeded = Math.round(totalWipesPerYear / 100);
     const riteWipeAnnualCost = riteWipePouchesNeeded * riteCost;
 
-    // CaviWipe: ROUND((totalWipesPerYear)/160) * caviCost
-    const caviWipeCanistersNeeded = Math.round(totalWipesPerYear / 160);
-    const caviWipeAnnualCost = caviWipeCanistersNeeded * caviCost;
+    // leadingDisinfectantWipe: ROUND((totalWipesPerYear)/160) * caviCost
+    const leadingDisinfectantWipeCanistersNeeded = Math.round(
+      totalWipesPerYear / 160,
+    );
+    const leadingDisinfectantWipeAnnualCost =
+      leadingDisinfectantWipeCanistersNeeded * caviCost;
 
-    // Calculate NET wipe costs (CaviWipe - RiteWipe)
-    const annualWipeNet = caviWipeAnnualCost - riteWipeAnnualCost;
+    // Calculate NET wipe costs (leadingDisinfectantWipe - RiteWipe)
+    const annualWipeNet =
+      leadingDisinfectantWipeAnnualCost - riteWipeAnnualCost;
 
     // Calculate Annual Repair Costs per Location based on Excel formulas
     // RiteWipe: ((1/18) * repairCost) * totalHandpieces * 12
     const riteWipeRepairCost = (1 / 18) * repairCost * totalHandpieces * 12;
 
-    // CaviWipe: ((1/repairFreq) * repairCost) * totalHandpieces * 12
-    const caviWipeRepairCost =
+    // leadingDisinfectantWipe: ((1/repairFreq) * repairCost) * totalHandpieces * 12
+    const leadingDisinfectantWipeRepairCost =
       (1 / repairFreq) * repairCost * totalHandpieces * 12;
 
-    // Calculate NET repair costs (CaviWipe - RiteWipe)
-    const annualRepairNet = caviWipeRepairCost - riteWipeRepairCost;
+    // Calculate NET repair costs (leadingDisinfectantWipe - RiteWipe)
+    const annualRepairNet =
+      leadingDisinfectantWipeRepairCost - riteWipeRepairCost;
 
     // Calculate totals based on Excel formulas
     const totalSavings = annualRepairNet + annualWipeNet; // E11 = E8 + E4
@@ -107,10 +114,10 @@ export default function ROICalculator() {
     const ebitdaIncrease = ebitdaValue > 0 ? (dsoTotal / ebitdaValue) * 100 : 0;
 
     return {
-      caviWipeAnnualCost,
+      leadingDisinfectantWipeAnnualCost,
       riteWipeAnnualCost,
       annualWipeNet,
-      caviWipeRepairCost,
+      leadingDisinfectantWipeRepairCost,
       riteWipeRepairCost,
       annualRepairNet,
       roi,
@@ -127,7 +134,7 @@ export default function ROICalculator() {
     repairFrequencyMonths,
     repairCostPerHP,
     numberOfOffices,
-    caviWipeCanisterCost,
+    leadingDisinfectantWipeCanisterCost,
     riteWipePouchCost,
   ]);
 
@@ -326,7 +333,7 @@ export default function ROICalculator() {
                       htmlFor="repair-frequency"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      CaviWipe Repair Frequency (Months)
+                      Leading Disinfectant Wipe Repair Frequency (Months)
                     </label>
                     <input
                       id="repair-frequency"
@@ -381,23 +388,26 @@ export default function ROICalculator() {
                 <div className="space-y-4">
                   <div>
                     <label
-                      htmlFor="caviwipe-cost"
+                      htmlFor="leadingDisinfectantWipe-cost"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      CaviWipe Canister Cost
+                      Leading Disinfectant Wipe Canister Cost
                     </label>
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
                         $
                       </span>
                       <input
-                        id="caviwipe-cost"
+                        id="leadingdisinfectantwipe-cost"
                         type="text"
-                        value={caviWipeCanisterCost}
-                        onChange={handleInputChange(setCaviWipeCanisterCost, 2)}
+                        value={leadingDisinfectantWipeCanisterCost}
+                        onChange={handleInputChange(
+                          setleadingDisinfectantWipeCanisterCost,
+                          2,
+                        )}
                         onBlur={handleInputBlur(
-                          caviWipeCanisterCost,
-                          setCaviWipeCanisterCost,
+                          leadingDisinfectantWipeCanisterCost,
+                          setleadingDisinfectantWipeCanisterCost,
                           2,
                         )}
                         className="w-full pl-8 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -410,7 +420,7 @@ export default function ROICalculator() {
                       htmlFor="ritewipe-cost"
                       className="block text-sm font-medium text-gray-700 mb-1"
                     >
-                      <RiteWipeText /> Pouch Cost
+                      <RiteWipeText /> Pouch Cost (MSRP)
                     </label>
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">
@@ -518,9 +528,13 @@ export default function ROICalculator() {
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-gray-700">CaviWipe</span>
+                    <span className="text-sm text-gray-700">
+                      Leading Disinfectant Wipe
+                    </span>
                     <span className="text-sm font-medium">
-                      {formatCurrency(calculations.caviWipeAnnualCost)}
+                      {formatCurrency(
+                        calculations.leadinDisinfectantWipeAnnualCost,
+                      )}
                     </span>
                   </div>
                   <div className="flex justify-between items-center pt-2 border-t">
@@ -557,9 +571,13 @@ export default function ROICalculator() {
                     </span>
                   </div>
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-gray-700">CaviWipe</span>
+                    <span className="text-sm text-gray-700">
+                      Leading Disinfectant Wipe
+                    </span>
                     <span className="text-sm font-medium">
-                      {formatCurrency(calculations.caviWipeRepairCost)}
+                      {formatCurrency(
+                        calculations.leadingDisinfectantWipeRepairCost,
+                      )}
                     </span>
                   </div>
                   <div className="flex justify-between items-center pt-2 border-t">
