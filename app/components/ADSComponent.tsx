@@ -7,7 +7,7 @@ export default function ADSComponent() {
 
       <div className="h-12"></div>
 
-      <div className="flex flex-col lg:flex-row justify-center items-center mx-auto text-center lg:text-left lg:gap-32">
+      <div className="flex flex-col lg:flex-row justify-center items-center mx-auto text-left lg:gap-32">
         {/* Image/anchor on the left */}
         <div className="py-10">
           <a
