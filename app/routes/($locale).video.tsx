@@ -19,15 +19,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 
 export async function loader({
   context: {env, withCache, storefront},
+  request,
 }: LoaderFunctionArgs) {
-  const seo = seoPayload.root({
-    shop: {
-      name: 'RiteWipe',
-      description:
-        'Watch our video to learn more about RiteWipe handpiece cleaning wipes',
-    },
-    url: '',
+  // Query the shop data from Storefront API
+  const {shop} = await storefront.query(SHOP_QUERY, {
+    cache: storefront.CacheLong(),
   });
+
+  const seo = seoPayload.root({shop, url: request.url});
   return defer({seo});
 }
 
@@ -107,3 +106,19 @@ export default function VideoPage() {
     </div>
   );
 }
+
+const SHOP_QUERY = `#graphql
+  fragment Shop on Shop {
+    id
+    name
+    description
+    primaryDomain {
+      url
+    }
+  }
+  query Shop {
+    shop {
+      ...Shop
+    }
+  }
+` as const;
