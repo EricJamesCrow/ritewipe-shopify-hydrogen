@@ -94,7 +94,7 @@ export const useRootLoaderData = () => {
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    // Removed robots noindex to allow search engine indexing
+    {name: 'robots', content: 'noindex, nofollow'}, // prevents search engine indexing
   ];
 };
 
