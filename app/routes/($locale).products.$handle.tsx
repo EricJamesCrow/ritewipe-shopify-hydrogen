@@ -401,11 +401,11 @@ function ProductMain({
               Key Benefits
             </h3>
             <div className="mt-4">
-              <dl className="space-y-3">
+              <dl className="space-y-3 lg:space-y-2">
                 {productSpecifications.map((spec) => (
                   <div
                     key={spec.label}
-                    className="grid grid-cols-2 text-base font-helvetica"
+                    className="grid grid-cols-2 lg:grid-cols-[150px_1fr] lg:gap-x-6 text-base font-helvetica"
                   >
                     <dt className="font-semibold text-ritewipe-secondary">
                       {spec.label}
@@ -692,7 +692,14 @@ function ProductForm({
       <PromotionButton
         disabled={!selectedVariant || !selectedVariant.availableForSale}
         lines={
-          selectedVariant ? getPromotionalCartLines(selectedVariant.id, 3) : []
+          selectedVariant
+            ? [
+                {
+                  merchandiseId: selectedVariant.id,
+                  quantity: 5,
+                },
+              ]
+            : []
         }
       >
         {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
