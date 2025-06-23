@@ -552,6 +552,10 @@ function ProductImageGallery({
                   <div className="aspect-[1/1] w-full">
                     <Video
                       data={item}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
                       previewImageOptions={{width: 800, height: 800}}
                       className="w-full h-full object-contain"
                     />
