@@ -1,15 +1,18 @@
-import { create } from 'zustand';
+import {create} from 'zustand';
 
 // slices
 import createGeneralSlice from './slices/generalSlice';
+import createNotificationSlice from './slices/notificationSlice';
 
-// typees
+// types
 import iGeneralSlice from './types/iGeneralSlice';
+import iNotificationSlice from './types/iNotificationSlice';
 
-type StoreState = iGeneralSlice;
+type StoreState = iGeneralSlice & iNotificationSlice;
 
 const useStore = create<StoreState>()((...a) => ({
-    ...createGeneralSlice(...a),
+  ...createGeneralSlice(...a),
+  ...createNotificationSlice(...a),
 }));
 
 export default useStore;

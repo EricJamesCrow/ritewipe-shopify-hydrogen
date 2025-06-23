@@ -33,6 +33,7 @@ import {Layout} from '~/components/Layout';
 import NotFound from '~/components/NotFound';
 import {ShopifyInbox} from '~/components/ShopifyInbox';
 import {CustomAnalytics} from '~/components/CustomAnalytics';
+import NotificationContainer from '~/components/NotificationContainer';
 
 // Analytics
 import {GoogleGTM} from '~/components/GoogleGTM';
@@ -205,6 +206,7 @@ export default function App() {
           <Layout {...data}>
             <Outlet />
           </Layout>
+          <NotificationContainer />
           <CustomAnalytics />
         </Analytics.Provider>
         {/* {data.preview ? <VisualEditing /> : null} */}
