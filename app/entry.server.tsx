@@ -69,6 +69,7 @@ export default async function handleRequest(
     ],
     scriptSrc: [
       "'self'",
+      "'unsafe-inline'", // Add this temporarily for GTM
       'localhost:*',
       'https://cdn.shopify.com',
       'https://js.hcaptcha.com',
