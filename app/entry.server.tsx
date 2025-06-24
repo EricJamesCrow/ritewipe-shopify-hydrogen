@@ -152,6 +152,7 @@ export default async function handleRequest(
       'https://forms.hscollectedforms.net',
       'https://*.hubspot.com',
       'https://*.hs-analytics.net',
+      'https://script.crazyegg.com',
     ],
     frameAncestors: [`'self'`],
     shop: {
