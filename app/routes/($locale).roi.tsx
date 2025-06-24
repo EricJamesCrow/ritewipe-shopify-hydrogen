@@ -533,7 +533,7 @@ export default function ROICalculator() {
                     </span>
                     <span className="text-sm font-medium">
                       {formatCurrency(
-                        calculations.leadinDisinfectantWipeAnnualCost,
+                        calculations.leadingDisinfectantWipeAnnualCost,
                       )}
                     </span>
                   </div>
