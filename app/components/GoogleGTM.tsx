@@ -1,5 +1,4 @@
 import {Script} from '@shopify/hydrogen';
-import {useNonce} from '@shopify/hydrogen';
 
 export function GoogleGTM({id}: {id: string}) {
   if (!id) return null;
@@ -9,7 +8,6 @@ export function GoogleGTM({id}: {id: string}) {
       {/* Google Tag Manager Script */}
       <Script
         id="gtm"
-        nonce={useNonce()}
         dangerouslySetInnerHTML={{
           __html: `
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
