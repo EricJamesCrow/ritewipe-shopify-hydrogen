@@ -115,6 +115,7 @@ export default async function handleRequest(
       'https://www.googletagmanager.com/debug/badge.css',
       'https://static.hsappstatic.net',
       'https://*.hubspot.com',
+      'https://*.stackadapt.com',
     ],
     connectSrc: [
       "'self'",
@@ -154,6 +155,9 @@ export default async function handleRequest(
       'https://*.hubspot.com',
       'https://*.hs-analytics.net',
       'https://script.crazyegg.com',
+      'https://aplo-evnt.com',
+      'https://tags.srv.stackadapt.com',
+      'https://*.stackadapt.com',
     ],
     frameAncestors: [`'self'`],
     shop: {
