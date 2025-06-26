@@ -11,7 +11,7 @@ export const loader = async ({
   context: {storefront},
 }: LoaderFunctionArgs) => {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 6,
+    pageBy: 9,
   });
 
   if (!params.blogHandle) {
@@ -50,7 +50,7 @@ export default function Blog() {
         <Pagination connection={articles}>
           {({nodes, NextLink}) => (
             <>
-              <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-16 mb-8">
+              <div className="grid gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-16 mb-8 justify-items-center">
                 {nodes.map((article, index) => {
                   return (
                     <ArticleItem
@@ -90,12 +90,6 @@ function ArticleItem({
     day: 'numeric',
   }).format(new Date(article.publishedAt!));
 
-  // Extract excerpt from contentHtml
-  const getExcerpt = (html: string, length: number = 150) => {
-    const text = html.replace(/<[^>]+>/g, '');
-    return text.length > length ? text.substring(0, length) + '...' : text;
-  };
-
   return (
     <Link
       to={`/blogs/${article.blog.handle}/${article.handle}`}
@@ -111,8 +105,8 @@ function ArticleItem({
         />
       )}
       <div style={{padding: '10px 20px'}}>
-        <h3 className="font-light font-montserrat">{article.title}</h3>
-        <p>{getExcerpt(article.contentHtml)}</p>
+        <h3 className="font-montserrat font-normal">{article.title}</h3>
+        <p>{article.excerpt || ''}</p>
         <div className="date">{publishedAt}</div>
       </div>
     </Link>
@@ -162,6 +156,7 @@ const BLOGS_QUERY = `#graphql
       name
     }
     contentHtml
+    excerpt
     handle
     id
     image {

@@ -66,6 +66,7 @@ export default async function handleRequest(
       'https://www.hubspot.com',
       'https://*.hs-sites.com',
       'https://*.hs-analytics.net',
+      'https://dimensionsofdentalhygiene.com',
     ],
     scriptSrc: [
       "'self'",
