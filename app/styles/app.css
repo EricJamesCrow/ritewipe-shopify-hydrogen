@@ -567,6 +567,13 @@ aside li {
   border-left: 5px solid #0047bb;
 }
 
+.alignright {
+  display: inline;
+  float: right;
+  margin-left: 1.5em;
+  margin-bottom: 1rem;
+}
+
 .post-content img {
   height: auto;
   width: 100%;
@@ -677,6 +684,36 @@ aside li {
 
 .post-content sub {
   bottom: -0.25em;
+}
+
+/* Blog text-image wrapper styles */
+.blog-text-image-wrapper {
+  display: block;
+  width: 100%;
+}
+
+.blog-text-image-wrapper .alignright {
+  float: right;
+  margin: 0 0 20px 20px; /* top right bottom left */
+  max-width: 40%; /* Adjust this to control image size */
+  height: auto;
+}
+
+/* Clear the float after the wrapper */
+.blog-text-image-wrapper::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Make the image responsive on smaller screens */
+@media (max-width: 768px) {
+  .blog-text-image-wrapper .alignright {
+    float: none;
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+  }
 }
 
 /*

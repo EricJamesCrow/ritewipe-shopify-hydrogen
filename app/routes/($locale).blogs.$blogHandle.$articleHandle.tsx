@@ -60,19 +60,12 @@ export default function Article() {
       <Link to={`/blogs/${blogHandle}`} className="go-to-news">
         All News and Events
       </Link>
-      <h1>{title}</h1>
+      <h1 className="leading-tight">{title}</h1>
       <div className="meta-info">Posted on {publishedDate}</div>
-      {image && (
-        <Image
-          data={image}
-          sizes="90vw"
-          loading="eager"
-          className="article-image"
-        />
-      )}
-      <div className="post-content ">
-        <div dangerouslySetInnerHTML={{__html: unescapeHtml(contentHtml)}} />
-      </div>
+      <div
+        className="post-content [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
+        dangerouslySetInnerHTML={{__html: contentHtml}}
+      />
     </div>
   );
 }
