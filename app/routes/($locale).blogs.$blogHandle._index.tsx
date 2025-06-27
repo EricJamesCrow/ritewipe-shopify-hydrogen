@@ -4,6 +4,7 @@ import {Image, Pagination, getPaginationVariables} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {seoPayload} from '~/lib/seo.server';
 import {useInView} from 'react-intersection-observer';
+import {useEffect} from 'react';
 
 export const loader = async ({
   request,
@@ -31,13 +32,29 @@ export const loader = async ({
 
   const seo = seoPayload.blog({blog, url: request.url});
 
-  return json({blog, seo});
+  // Extract image URLs for preloading (first 6 articles)
+  const preloadImages = blog.articles.nodes
+    .slice(0, 6)
+    .map((article) => article.image?.url)
+    .filter(Boolean);
+
+  return json({blog, seo, preloadImages});
 };
 
 export default function Blog() {
-  const {blog} = useLoaderData<typeof loader>();
+  const {blog, preloadImages} = useLoaderData<typeof loader>();
   const {articles} = blog;
   const {ref} = useInView();
+
+  // Preload images using JavaScript for better browser support
+  useEffect(() => {
+    if (preloadImages && preloadImages.length > 0) {
+      preloadImages.forEach((imageUrl) => {
+        const img = new window.Image();
+        img.src = imageUrl;
+      });
+    }
+  }, [preloadImages]);
 
   return (
     <div className="bg-white py-16">
@@ -57,6 +74,7 @@ export default function Blog() {
                       article={article}
                       key={article.id}
                       loading={index < 2 ? 'eager' : 'lazy'}
+                      priority={index < 6}
                     />
                   );
                 })}
@@ -80,9 +98,11 @@ export default function Blog() {
 function ArticleItem({
   article,
   loading,
+  priority = false,
 }: {
   article: ArticleItemFragment;
   loading?: HTMLImageElement['loading'];
+  priority?: boolean;
 }) {
   const publishedAt = new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
