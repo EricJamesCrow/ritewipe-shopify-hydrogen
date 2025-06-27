@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {useEffect} from 'react';
 import {seoPayload} from '~/lib/seo.server';
@@ -19,7 +19,7 @@ export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
   const seo = seoPayload.mailingList();
-  return defer({seo});
+  return {seo};
 }
 
 export default function MailingList() {
@@ -65,7 +65,8 @@ export default function MailingList() {
             Join Our RiteWipe Circle!
           </h1>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-            Sign up to receive exclusive updates on the latest innovations in dental care, special offers, and product news.
+            Sign up to receive exclusive updates on the latest innovations in
+            dental care, special offers, and product news.
           </p>
         </div>
 

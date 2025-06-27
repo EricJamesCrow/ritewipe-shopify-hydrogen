@@ -1,4 +1,4 @@
-import {json, type ActionFunctionArgs} from '@shopify/remix-oxygen';
+import {type ActionFunctionArgs} from '@shopify/remix-oxygen';
 
 // Document type for all incoming synced Shopify products
 const SHOPIFY_PRODUCT_DOCUMENT_TYPE = 'product';
@@ -14,7 +14,7 @@ export async function action({request, context}: ActionFunctionArgs) {
   const body = await request.json();
   // Ignore non-POST requests
   if (method !== 'POST') {
-    return json({error: 'Method not allowed'}, {status: 405});
+    return {error: 'Method not allowed'};
   }
 
   // added read/write token to client
@@ -65,10 +65,10 @@ export async function action({request, context}: ActionFunctionArgs) {
   } catch (err) {
     // @ts-ignore
     console.error('Transaction failed: ', err.message);
-    return json({error: 'Transaction failed'}, {status: 500});
+    return {error: 'Transaction failed'};
   }
 
-  return json({message: 'OK'});
+  return {message: 'OK'};
 }
 
 /**

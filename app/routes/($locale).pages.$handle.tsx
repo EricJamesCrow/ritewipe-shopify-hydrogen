@@ -1,4 +1,4 @@
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {seoPayload} from '~/lib/seo.server';
 
@@ -29,7 +29,7 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.page({page, url: request.url});
 
-  return json({page, seo});
+  return {page, seo};
 }
 
 export default function Page() {

@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {seoPayload} from '~/lib/seo.server';
 import TitleContentSection from '~/components/TitleContentSection';
@@ -29,7 +29,7 @@ export async function loader({
   });
 
   const seo = seoPayload.root({shop, url: request.url});
-  return defer({seo});
+  return {seo};
 }
 
 export default function PattersonVideoPage() {

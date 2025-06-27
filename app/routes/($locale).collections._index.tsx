@@ -1,5 +1,5 @@
 import {useLoaderData, Link, type MetaFunction} from '@remix-run/react';
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {seoPayload} from '~/lib/seo.server';
 import {Pagination, getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
@@ -20,7 +20,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
 
   const seo = seoPayload.collectionsIndex();
 
-  return defer({collections, seo});
+  return {collections, seo};
 }
 
 export default function Collections() {

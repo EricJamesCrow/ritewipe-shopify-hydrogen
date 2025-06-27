@@ -1,4 +1,4 @@
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import type {
   NormalizedPredictiveSearch,
   NormalizedPredictiveSearchResults,
@@ -50,7 +50,7 @@ export async function action({request, params, context}: LoaderFunctionArgs) {
     context,
   });
 
-  return json(search);
+  return search;
 }
 
 async function fetchPredictiveSearchResults({

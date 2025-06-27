@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {type MetaFunction} from '@remix-run/react';
 import {seoPayload} from '~/lib/seo.server';
 import Spacer from '~/components/Spacer';
@@ -12,7 +12,7 @@ export async function loader({
   context: {env, withCache, storefront, sanity},
 }: LoaderFunctionArgs) {
   const seo = seoPayload.faq();
-  return defer({seo});
+  return {seo};
 }
 
 const faqData = [

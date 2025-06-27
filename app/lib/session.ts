@@ -13,6 +13,7 @@ import {
 export class AppSession implements HydrogenSession {
   #sessionStorage;
   #session;
+  #isPending = false;
 
   constructor(sessionStorage: SessionStorage, session: Session) {
     this.#sessionStorage = sessionStorage;
@@ -37,6 +38,10 @@ export class AppSession implements HydrogenSession {
     return new this(storage, session);
   }
 
+  get isPending() {
+    return this.#isPending;
+  }
+
   get has() {
     return this.#session.has;
   }
@@ -50,10 +55,12 @@ export class AppSession implements HydrogenSession {
   }
 
   get unset() {
+    this.#isPending = true;
     return this.#session.unset;
   }
 
   get set() {
+    this.#isPending = true;
     return this.#session.set;
   }
 
@@ -62,6 +69,7 @@ export class AppSession implements HydrogenSession {
   }
 
   commit() {
+    this.#isPending = false;
     return this.#sessionStorage.commitSession(this.#session);
   }
 }

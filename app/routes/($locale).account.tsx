@@ -1,4 +1,4 @@
-import {json, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   Form,
   NavLink,
@@ -29,15 +29,7 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.accountLayout();
 
-  return json(
-    {customer: data.customer, seo},
-    {
-      headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'Set-Cookie': await context.session.commit(),
-      },
-    },
-  );
+  return {customer: data.customer, seo};
 }
 
 export default function AccountLayout() {

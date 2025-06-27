@@ -1,10 +1,11 @@
-import {defer, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   Link,
   Await,
   useLoaderData,
   type MetaFunction,
   type FetcherWithComponents,
+  useSearchParams,
 } from '@remix-run/react';
 import {Suspense, useEffect, useState, Fragment} from 'react';
 import {Listbox, Transition} from '@headlessui/react';
@@ -18,10 +19,10 @@ import {
   Image,
   Money,
   getSelectedProductOptions,
+  getProductOptions,
+  getAdjacentAndFirstAvailableVariants,
   CartForm,
-  VariantSelector,
   Analytics,
-  type VariantOption,
 } from '@shopify/hydrogen';
 import {Video} from '@shopify/hydrogen';
 import type {
@@ -120,12 +121,12 @@ export async function loader({params, request, context}: LoaderFunctionArgs) {
     url: request.url,
   });
 
-  return defer({
+  return {
     product,
     variants,
     seo,
     publicUrl,
-  });
+  };
 }
 
 function redirectToFirstAvailableVariant({
@@ -152,7 +153,7 @@ function redirectToFirstAvailableVariant({
 }
 
 export default function Product() {
-  const {product, variants, publicUrl} = useLoaderData<typeof loader>();
+  const {product, publicUrl} = useLoaderData<typeof loader>();
   const {selectedVariant} = product;
 
   return (
@@ -160,7 +161,6 @@ export default function Product() {
       <ProductMain
         selectedVariant={selectedVariant}
         product={product}
-        variants={variants}
         publicUrl={publicUrl}
       />
       <Analytics.ProductView
@@ -186,12 +186,10 @@ export default function Product() {
 function ProductMain({
   selectedVariant,
   product,
-  variants,
   publicUrl,
 }: {
   product: ProductFragment;
   selectedVariant: ProductFragment['selectedVariant'];
-  variants: ProductVariantsQuery;
   publicUrl: string;
 }) {
   const {title, descriptionHtml} = product;
@@ -304,7 +302,6 @@ function ProductMain({
                 <ProductForm
                   product={product}
                   selectedVariant={selectedVariant}
-                  variants={{} as ProductVariantsQuery}
                 />
               }
             >
@@ -572,32 +569,41 @@ function ProductImageGallery({
 function ProductForm({
   product,
   selectedVariant,
-  variants,
 }: {
   product: ProductFragment;
   selectedVariant: ProductFragment['selectedVariant'];
-  variants: ProductVariantsQuery;
 }) {
   const [quantity, setQuantity] = useState(1);
   const quantityOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const productOptions = getProductOptions(product);
+  const adjacentAndFirstAvailableVariants =
+    getAdjacentAndFirstAvailableVariants(product);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Automatically update URL when no search params are present
+  useEffect(() => {
+    const selectedOptions =
+      adjacentAndFirstAvailableVariants.selectedOrFirstAvailableVariant
+        ?.selectedOptions;
+    if (!searchParams.toString() && selectedOptions) {
+      const newSearchParams = new URLSearchParams();
+      selectedOptions.forEach((option) => {
+        newSearchParams.set(option.name, option.value);
+      });
+      setSearchParams(newSearchParams, {replace: true});
+    }
+  }, []);
 
   return (
     <div className="mt-6 min-w-full space-y-2">
-      {/* Variant Selector */}
-      <VariantSelector
-        handle={product.handle}
-        options={product.options}
-        variants={variants.product?.variants.nodes || []}
-      >
-        {({option}) => (
-          <ProductOptions
-            key={option.name}
-            option={option}
-            brand={product.vendor}
-            variants={variants.product?.variants.nodes || []}
-          />
-        )}
-      </VariantSelector>
+      {/* Product Options */}
+      {productOptions.map((option) => (
+        <ProductOptions
+          key={option.name}
+          option={option}
+          adjacentAndFirstAvailableVariants={adjacentAndFirstAvailableVariants}
+        />
+      ))}
 
       {/* Quantity Selector */}
       <div className="mt-4">
@@ -726,51 +732,70 @@ function ProductForm({
 
 function ProductOptions({
   option,
-  variants,
-  brand,
+  adjacentAndFirstAvailableVariants,
 }: {
-  option: VariantOption;
-  variants: Array<ProductVariantFragment>;
-  brand: string;
+  option: ReturnType<typeof getProductOptions>[number];
+  adjacentAndFirstAvailableVariants: ReturnType<
+    typeof getAdjacentAndFirstAvailableVariants
+  >;
 }) {
-  const getVariantImageByTitle = (styleValue: string) => {
-    const variant = variants.find((variant) => variant.title === styleValue);
-    return variant?.image;
-  };
+  const [searchParams, setSearchParams] = useSearchParams();
+  const {availableOptionsMap, adjacentVariant, selectedVariant} =
+    adjacentAndFirstAvailableVariants;
+  const optionValues = option.optionValues;
+  const selectedOptionValue = searchParams.get(option.name);
+
   return (
     <div className="mt-8" key={option.name}>
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-medium text-gray-900">{option.name}</h2>
       </div>
       <div className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-6">
-        {option.values.map(({value, isAvailable, isActive, to}) => {
+        {optionValues.map((value) => {
+          const isAvailable = availableOptionsMap[option.name]?.[value.name];
+          const isSelected = selectedOptionValue === value.name;
+
+          // For combined products, use Link for navigation between products
+          if (value.handle) {
+            return (
+              <Link
+                key={value.name}
+                to={value.handle}
+                preventScrollReset
+                replace
+                className={classNames(
+                  isSelected
+                    ? 'border-transparent bg-blue-600 text-white hover:bg-blue-700'
+                    : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
+                  !isAvailable ? 'cursor-not-allowed opacity-25' : '',
+                  'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
+                )}
+              >
+                {value.name}
+              </Link>
+            );
+          }
+
+          // For variant options, use button with search params
           return (
-            <Link
-              onClick={(e) => {
-                if (!isAvailable) {
-                  e.preventDefault();
-                }
+            <button
+              key={value.name}
+              onClick={() => {
+                const newParams = new URLSearchParams(searchParams);
+                newParams.set(option.name, value.name);
+                setSearchParams(newParams, {replace: true});
               }}
+              disabled={!isAvailable}
               className={classNames(
-                isAvailable
-                  ? 'cursor-pointer focus:outline-none'
-                  : 'cursor-not-allowed opacity-25',
-                isActive
-                  ? 'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-                  : '',
-                isActive
+                isSelected
                   ? 'border-transparent bg-blue-600 text-white hover:bg-blue-700'
                   : 'border-gray-200 bg-white text-gray-900 hover:bg-gray-50',
+                !isAvailable ? 'cursor-not-allowed opacity-25' : '',
                 'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
               )}
-              key={option.name + value}
-              prefetch="intent"
-              preventScrollReset
-              replace
-              to={to}
             >
-              {value}
-            </Link>
+              {value.name}
+            </button>
           );
         })}
       </div>
@@ -994,8 +1019,12 @@ const PRODUCT_FRAGMENT = `#graphql
     productType
     options {
       name
-      values
+      optionValues {
+        name
+      }
     }
+    encodedVariantExistence
+    encodedVariantAvailability
     metafields(identifiers: [
       {namespace: "custom", key: "promo_auto_discount"}
     ]) {
@@ -1046,7 +1075,10 @@ const PRODUCT_FRAGMENT = `#graphql
     selectedVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
       ...ProductVariant
     }
-    variants(first: 1) {
+    selectedOrFirstAvailableVariant: variantBySelectedOptions(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {
+      ...ProductVariant
+    }
+    variants(first: 250) {
       nodes {
         ...ProductVariant
       }

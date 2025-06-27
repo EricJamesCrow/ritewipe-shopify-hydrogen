@@ -1,5 +1,5 @@
 import invariant from 'tiny-invariant';
-import {json, type ActionFunctionArgs} from '@shopify/remix-oxygen';
+import {type ActionFunctionArgs} from '@shopify/remix-oxygen';
 
 export async function action({request, context}: ActionFunctionArgs) {
   const formData = await request.formData();
@@ -13,10 +13,10 @@ export async function action({request, context}: ActionFunctionArgs) {
 
   try {
     const data = await sendEmail({fields, context});
-    return json({form: data});
+    return {form: data};
   } catch (error) {
     console.error(error);
-    return json({error}, {status: 500});
+    return {error};
   }
 }
 

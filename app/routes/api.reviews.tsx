@@ -1,4 +1,4 @@
-import {json, type ActionFunctionArgs} from '@shopify/remix-oxygen';
+import {type ActionFunctionArgs} from '@shopify/remix-oxygen';
 import invariant from 'tiny-invariant';
 
 type Review = {
@@ -14,7 +14,7 @@ type Review = {
 
 export async function action({request, context}: ActionFunctionArgs) {
   if (request.method !== 'POST') {
-    return json({error: 'Method not allowed'}, {status: 405});
+    return {error: 'Method not allowed'};
   }
 
   const formData = await request.formData();
@@ -28,7 +28,7 @@ export async function action({request, context}: ActionFunctionArgs) {
     });
 
     if (!product) {
-      return json({error: 'Product not found'}, {status: 404});
+      return {error: 'Product not found'};
     }
 
     // Create a new review object
@@ -50,13 +50,13 @@ export async function action({request, context}: ActionFunctionArgs) {
       console.error('error', productUpdate.userErrors[0]);
       return {error: {field, message}};
     }
-    return json({
+    return {
       form: productUpdate,
       reviews: productUpdate.product.metafield.value,
-    });
+    };
   } catch (error) {
     console.error(error);
-    return json({error: error}, {status: 400});
+    return {error: error};
   }
 }
 

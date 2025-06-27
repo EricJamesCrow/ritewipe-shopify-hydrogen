@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {type MetaFunction} from '@remix-run/react';
 import {useState, useMemo} from 'react';
 import {seoPayload} from '~/lib/seo.server';
@@ -22,7 +22,7 @@ export async function loader({
   context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
   const seo = seoPayload.roi();
-  return defer({seo});
+  return {seo};
 }
 
 export default function ROICalculator() {

@@ -6,7 +6,7 @@ import {
 } from '@remix-run/react';
 import {seoPayload} from '~/lib/seo.server';
 import {Money, Pagination, getPaginationVariables} from '@shopify/hydrogen';
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {CUSTOMER_ORDERS_QUERY} from '~/graphql/customer-account/CustomerOrdersQuery';
 import type {
   CustomerOrdersFragment,
@@ -46,14 +46,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.accountOrders();
 
-  return json(
-    {customer: data.customer, seo},
-    {
-      headers: {
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-      },
-    },
-  );
+  return {customer: data.customer, seo};
 }
 
 // function Orders() {

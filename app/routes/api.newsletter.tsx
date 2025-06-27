@@ -1,5 +1,5 @@
 import invariant from 'tiny-invariant';
-import {json, redirect, type ActionFunctionArgs} from '@shopify/remix-oxygen';
+import {redirect, type ActionFunctionArgs} from '@shopify/remix-oxygen';
 
 type Subscriber = {
   id: string;
@@ -84,6 +84,10 @@ export async function action({context, request}: ActionFunctionArgs) {
   }
 }
 
+export async function headers({actionHeaders}: {actionHeaders: Headers}) {
+  return actionHeaders;
+}
+
 export function loader() {
   return redirect('/');
 }
@@ -106,19 +110,12 @@ async function returnSuccess({
     'emailMarketingConsent',
     subscriber.emailMarketingConsent.marketingState,
   );
-  return json(
-    {subscriber, error: null},
-    {
-      headers: {
-        'Set-Cookie': await session.commit(),
-      },
-    },
-  );
+  return {subscriber, error: null};
 }
 
 function returnError({error}: {error: {message: string}}) {
   console.error(error.message);
-  return json({subscriber: null, error});
+  return {subscriber: null, error};
 }
 
 const CUSTOMER_FRAGMENT = `#graphql
@@ -162,11 +159,11 @@ async function getCustomerConsent({
       variables: {query: `email:${email}`},
     });
     const customer = customers.edges[0].node;
-  
+
     if (!customer) {
       return {customer: null, error: null};
     }
-  
+
     return {customer, error: null};
   } catch (error) {
     return {customer: null, error: error as Error};
@@ -270,7 +267,6 @@ async function createSubscriber({
   const {customerCreate} = await context.admin(CREATE_SUBSCRIBER, {
     variables: {input},
   });
-
 
   if (customerCreate.userErrors.length) {
     const [{field, message}] = customerCreate.userErrors;

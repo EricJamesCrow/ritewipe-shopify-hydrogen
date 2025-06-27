@@ -1,9 +1,7 @@
 import {Await, type MetaFunction} from '@remix-run/react';
 import {useAnalytics, type CartQueryDataReturn} from '@shopify/hydrogen';
 import {
-  json,
   type ActionFunctionArgs,
-  defer,
   type LoaderFunctionArgs,
 } from '@shopify/remix-oxygen';
 import {seoPayload} from '~/lib/seo.server';
@@ -30,7 +28,11 @@ export async function loader({
   context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
   const seo = seoPayload.cart();
-  return defer({seo});
+  return {seo};
+}
+
+export async function headers({actionHeaders}: {actionHeaders: Headers}) {
+  return actionHeaders;
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
@@ -94,23 +96,15 @@ export async function action({request, context}: ActionFunctionArgs) {
   // Check if cart exists before trying to access its ID
   if (!result.cart?.id) {
     // Return early with error response when cart limit is reached
-    return json(
-      {
-        cart: null,
-        errors: errors || [
-          {
-            message:
-              'Thanks for the support! It looks like you’re trying to order more than 12 items. For larger orders, please contact us at sales@ritewipe.com so we can assist you with special pricing!',
-          },
-        ],
-      },
-      {
-        status: 400,
-        headers: {
-          'Set-Cookie': await context.session.commit(),
+    return {
+      cart: null,
+      errors: errors || [
+        {
+          message:
+            'Thanks for the support! It looks like you're trying to order more than 12 items. For larger orders, please contact us at sales@ritewipe.com so we can assist you with special pricing!',
         },
-      },
-    );
+      ],
+    };
   }
 
   const redirectTo = formData.get('redirectTo') ?? null;
@@ -126,13 +120,14 @@ export async function action({request, context}: ActionFunctionArgs) {
   }
 
   headers.append('Set-Cookie', await context.session.commit());
-  return json(
-    {
-      cart: cartResult,
-      errors,
+  return {
+    cart: cartResult,
+    errors,
+    warnings,
+    analytics: {
+      cartId,
     },
-    {status, headers},
-  );
+  };
 }
 
 export default function Cart() {

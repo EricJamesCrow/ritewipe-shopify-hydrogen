@@ -8,7 +8,6 @@ import {
 } from '@shopify/hydrogen';
 import {OkendoProvider, getOkendoProviderData} from '@okendo/shopify-hydrogen';
 import {
-  defer,
   type SerializeFrom,
   type LoaderFunctionArgs,
 } from '@shopify/remix-oxygen';
@@ -48,6 +47,7 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
   formMethod,
   currentUrl,
   nextUrl,
+  defaultShouldRevalidate,
 }) => {
   // revalidate when a mutation is performed e.g add to cart, login...
   if (formMethod && formMethod !== 'GET') {
@@ -59,7 +59,7 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
     return true;
   }
 
-  return false;
+  return defaultShouldRevalidate;
 };
 
 export function links() {
@@ -135,12 +135,12 @@ export async function loader({context, request}: LoaderFunctionArgs) {
   });
   const seo = seoPayload.root({shop, url: request.url});
 
-  const sessionCookie = await context.session.commit();
-  if (sessionCookie) {
-    setCookieHeaders.push(sessionCookie);
+  // Handle session cookie if needed
+  if (context.session.isPending) {
+    setCookieHeaders.push(await context.session.commit());
   }
 
-  return defer(
+  return (
     {
       seo,
       cart: cartPromise,
@@ -158,6 +158,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       consent: {
         checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
         storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+        withPrivacyBanner: false, // Set to false by default as per upgrade guide
       },
       googleGtmID,
       brandName: env.PUBLIC_BRAND_NAME,
@@ -170,17 +171,23 @@ export async function loader({context, request}: LoaderFunctionArgs) {
         subscriberId: env.OKENDO_SUBSCRIBER_ID,
       }),
     },
-    {
-      headers: {
-        'Set-Cookie': setCookieHeaders.join(', '),
-      },
-    },
   );
 }
 
-export default function App() {
+export async function headers({loaderHeaders}: {loaderHeaders: Headers}) {
+  const headers = new Headers();
+
+  // Copy Set-Cookie headers from loader
+  const setCookie = loaderHeaders.get('Set-Cookie');
+  if (setCookie) {
+    headers.set('Set-Cookie', setCookie);
+  }
+
+  return headers;
+}
+
+export function Layout({children, ...props}: {children: React.ReactNode} & SerializeFrom<typeof loader>) {
   const nonce = useNonce();
-  const data = useLoaderData<typeof loader>();
   const matches = useMatches();
   const isStudioRoute = matches.some((match) =>
     match.pathname.startsWith('/studio'),
@@ -189,7 +196,7 @@ export default function App() {
   return (
     <html lang="en">
       <head>
-        <GoogleGTM id={data.googleGtmID} />
+        <GoogleGTM id={props.googleGtmID} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Seo />
@@ -198,16 +205,16 @@ export default function App() {
       </head>
       <body suppressHydrationWarning>
         <Analytics.Provider
-          cart={data.cart}
-          shop={data.shop}
-          consent={data.consent}
+          cart={props.cart}
+          shop={props.shop}
+          consent={props.consent}
         >
-          <Layout {...data}>
-            <Outlet />
-          </Layout>
+          <OkendoProvider okendoProviderData={props.okendoProviderData}>
+            {children}
+          </OkendoProvider>
           <CustomAnalytics />
         </Analytics.Provider>
-        {/* {data.preview ? <VisualEditing /> : null} */}
+        {/* {props.preview ? <VisualEditing /> : null} */}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
@@ -222,8 +229,8 @@ export default function App() {
               icon: 'chat_bubble',
             }}
             shop={{
-              domain: data.publicStoreDomain,
-              id: data.shopifyInboxShopId,
+              domain: props.publicStoreDomain,
+              id: props.shopifyInboxShopId,
             }}
           />
         )} */}
@@ -231,13 +238,23 @@ export default function App() {
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
         <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${data.googleGtmID}`}
+          src={`https://www.googletagmanager.com/ns.html?id=${props.googleGtmID}`}
           height="0"
           width="0"
           style={{display: 'none', visibility: 'hidden'}}
         />
       </noscript>
     </html>
+  );
+}
+
+export default function App() {
+  const data = useLoaderData<typeof loader>();
+
+  return (
+    <Layout {...data}>
+      <Outlet />
+    </Layout>
   );
 }
 
@@ -256,22 +273,9 @@ export function ErrorBoundary() {
   }
 
   return (
-    <html lang="en" className="h-full bg-gray-50">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body className="h-full">
-        <Layout {...rootData}>
-          <NotFound status={errorStatus} message={errorMessage} />
-        </Layout>
-        <ScrollRestoration nonce={nonce} />
-        <Scripts nonce={nonce} />
-        <LiveReload nonce={nonce} />
-      </body>
-    </html>
+    <Layout {...rootData}>
+      <NotFound status={errorStatus} message={errorMessage} />
+    </Layout>
   );
 }
 

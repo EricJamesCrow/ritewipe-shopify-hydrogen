@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 // import {fetchInstaFeed, InstaFeed} from '~/components/Instagram';
 import {seoPayload} from '~/lib/seo.server';
@@ -86,8 +86,8 @@ export async function loader({
   // );
 
   const seo = seoPayload.home();
-  return defer({seo});
-  // return defer({instaPosts, seo, sanityContent});
+  return {seo};
+  // return {instaPosts, seo, sanityContent};
 }
 
 export default function Homepage() {

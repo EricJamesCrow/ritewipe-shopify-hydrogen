@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {seoPayload} from '~/lib/seo.server';
 import {useEffect} from 'react';
@@ -12,7 +12,7 @@ export async function loader({
   context: {env, withCache, storefront},
 }: LoaderFunctionArgs) {
   const seo = seoPayload.contact();
-  return defer({seo});
+  return {seo};
 }
 
 export default function Contact() {

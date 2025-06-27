@@ -1,4 +1,4 @@
-import {json, redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   useLoaderData,
   Link,
@@ -99,10 +99,10 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.collection({collection, url: request.url});
 
-  return json({
+  return {
     collection,
     seo,
-  });
+  };
 }
 
 export default function Collection() {

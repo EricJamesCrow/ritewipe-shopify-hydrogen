@@ -1,4 +1,4 @@
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link, useLoaderData} from '@remix-run/react';
 import {Image, Pagination, getPaginationVariables} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
@@ -38,7 +38,7 @@ export const loader = async ({
     .map((article) => article.image?.url)
     .filter(Boolean);
 
-  return json({blog, seo, preloadImages});
+  return {blog, seo, preloadImages};
 };
 
 export default function Blog() {

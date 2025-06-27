@@ -1,4 +1,4 @@
-import {json, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
 import {seoPayload} from '~/lib/seo.server';
@@ -37,7 +37,7 @@ export async function loader({request, params, context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.policy({policy, url: request.url});
 
-  return json({policy, seo});
+  return {policy, seo};
 }
 
 export default function Policy() {
@@ -46,9 +46,14 @@ export default function Policy() {
   return (
     <div className="flex flex-col gap-8 justify-center items-center mx-auto mb-8">
       <header>
-        <h1 className="mt-16 text-3xl font-bold tracking-tight text-gray-900">{policy.title}</h1>
+        <h1 className="mt-16 text-3xl font-bold tracking-tight text-gray-900">
+          {policy.title}
+        </h1>
       </header>
-      <div dangerouslySetInnerHTML={{__html: policy.body}} className="max-w-[1200px] px-4"/>
+      <div
+        dangerouslySetInnerHTML={{__html: policy.body}}
+        className="max-w-[1200px] px-4"
+      />
     </div>
   );
 }

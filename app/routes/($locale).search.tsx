@@ -1,4 +1,4 @@
-import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData} from '@remix-run/react';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {useSearchParams} from 'react-router-dom';
@@ -75,7 +75,7 @@ export async function loader({request, context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.search();
 
-  return defer({searchTerm, searchResults, seo});
+  return {searchTerm, searchResults, seo};
 }
 
 export default function SearchPage() {
