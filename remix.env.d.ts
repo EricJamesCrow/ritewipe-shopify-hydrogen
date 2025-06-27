@@ -5,13 +5,11 @@
 // Enhance TypeScript's built-in typings.
 import '@total-typescript/ts-reset';
 
-import type {Storefront, CustomerClient, HydrogenCart} from '@shopify/hydrogen';
 import type {
   LanguageCode,
   CountryCode,
 } from '@shopify/hydrogen/storefront-api-types';
-import type {AppSession} from '~/lib/session';
-import type {AdminClient} from '~/utils/createAdminClient';
+import type {createAppLoadContext} from '~/lib/context';
 
 declare global {
   /**
@@ -75,14 +73,6 @@ declare module '@shopify/remix-oxygen' {
   /**
    * Declare local additions to the Remix loader context.
    */
-  export interface AppLoadContext {
-    env: Env;
-    cart: HydrogenCart;
-    storefront: Storefront<I18nLocale>;
-    customerAccount: CustomerClient;
-    admin: AdminClient;
-    session: AppSession;
-    waitUntil: ExecutionContext['waitUntil'];
-    withCache: WithCache;
-  }
+  export interface AppLoadContext
+    extends Awaited<ReturnType<typeof createAppLoadContext>> {}
 }

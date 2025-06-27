@@ -40,14 +40,7 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.accountAddresses();
 
-  return json(
-    {seo},
-    {
-      headers: {
-        'Set-Cookie': await context.session.commit(),
-      },
-    },
-  );
+  return json({seo});
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
@@ -70,9 +63,6 @@ export async function action({request, context}: ActionFunctionArgs) {
         {error: {[addressId]: 'Unauthorized'}},
         {
           status: 401,
-          headers: {
-            'Set-Cookie': await context.session.commit(),
-          },
         },
       );
     }
@@ -130,11 +120,7 @@ export async function action({request, context}: ActionFunctionArgs) {
               createdAddress: data?.customerAddressCreate?.customerAddress,
               defaultAddress,
             },
-            {
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
-            },
+            {},
           );
         } catch (error: unknown) {
           if (error instanceof Error) {
@@ -142,9 +128,6 @@ export async function action({request, context}: ActionFunctionArgs) {
               {error: {[addressId]: error.message}},
               {
                 status: 400,
-                headers: {
-                  'Set-Cookie': await context.session.commit(),
-                },
               },
             );
           }
@@ -152,9 +135,6 @@ export async function action({request, context}: ActionFunctionArgs) {
             {error: {[addressId]: error}},
             {
               status: 400,
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
             },
           );
         }
@@ -192,11 +172,7 @@ export async function action({request, context}: ActionFunctionArgs) {
               updatedAddress: address,
               defaultAddress,
             },
-            {
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
-            },
+            {},
           );
         } catch (error: unknown) {
           if (error instanceof Error) {
@@ -204,19 +180,13 @@ export async function action({request, context}: ActionFunctionArgs) {
               {error: {[addressId]: error.message}},
               {
                 status: 400,
-                headers: {
-                  'Set-Cookie': await context.session.commit(),
-                },
               },
             );
           }
           return json(
-            {error: {[addressId]: error}},
+            {error: {[addressId]: 'Method not allowed'}},
             {
-              status: 400,
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
+              status: 405,
             },
           );
         }
@@ -244,23 +214,13 @@ export async function action({request, context}: ActionFunctionArgs) {
             throw new Error('Customer address delete failed.');
           }
 
-          return json(
-            {error: null, deletedAddress: addressId},
-            {
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
-            },
-          );
+          return json({error: null, deletedAddress: addressId}, {});
         } catch (error: unknown) {
           if (error instanceof Error) {
             return json(
               {error: {[addressId]: error.message}},
               {
                 status: 400,
-                headers: {
-                  'Set-Cookie': await context.session.commit(),
-                },
               },
             );
           }
@@ -268,9 +228,6 @@ export async function action({request, context}: ActionFunctionArgs) {
             {error: {[addressId]: error}},
             {
               status: 400,
-              headers: {
-                'Set-Cookie': await context.session.commit(),
-              },
             },
           );
         }
@@ -281,9 +238,6 @@ export async function action({request, context}: ActionFunctionArgs) {
           {error: {[addressId]: 'Method not allowed'}},
           {
             status: 405,
-            headers: {
-              'Set-Cookie': await context.session.commit(),
-            },
           },
         );
       }
@@ -294,9 +248,6 @@ export async function action({request, context}: ActionFunctionArgs) {
         {error: error.message},
         {
           status: 400,
-          headers: {
-            'Set-Cookie': await context.session.commit(),
-          },
         },
       );
     }
@@ -304,9 +255,6 @@ export async function action({request, context}: ActionFunctionArgs) {
       {error},
       {
         status: 400,
-        headers: {
-          'Set-Cookie': await context.session.commit(),
-        },
       },
     );
   }

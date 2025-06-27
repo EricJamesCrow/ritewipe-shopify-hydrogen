@@ -22,6 +22,33 @@ export const CART_QUERY_FRAGMENT = `#graphql
         ...Money
       }
     }
+    discountAllocations {
+      discountedAmount {
+        ...Money
+      }
+      ... on CartAutomaticDiscountAllocation {
+        __typename
+        discountedAmount {
+          ...Money
+        }
+        targetType
+        title
+      }
+      ... on CartCodeDiscountAllocation {
+        __typename
+        code
+        discountedAmount {
+          ...Money
+        }
+      }
+      ... on CartCustomDiscountAllocation {
+        __typename
+        title
+        discountedAmount {
+          ...Money
+        }
+      }
+    }
     merchandise {
       ... on ProductVariant {
         id
@@ -107,6 +134,33 @@ export const CART_QUERY_FRAGMENT = `#graphql
     discountCodes {
       code
       applicable
+    }
+    discountAllocations {
+      discountedAmount {
+        ...Money
+      }
+      ... on CartAutomaticDiscountAllocation {
+        __typename
+        discountedAmount {
+          ...Money
+        }
+        targetType
+        title
+      }
+      ... on CartCodeDiscountAllocation {
+        __typename
+        code
+        discountedAmount {
+          ...Money
+        }
+      }
+      ... on CartCustomDiscountAllocation {
+        __typename
+        title
+        discountedAmount {
+          ...Money
+        }
+      }
     }
   }
 ` as const;

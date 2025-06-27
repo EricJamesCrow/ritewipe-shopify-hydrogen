@@ -1,7 +1,7 @@
 import {Script} from '@shopify/hydrogen';
 import {useNonce} from '@shopify/hydrogen';
 
-export function GoogleGTM({id}: {id: string}) {
+export function GoogleGTM({id}: {id?: string}) {
   if (!id) return null;
 
   return (
