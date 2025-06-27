@@ -163,7 +163,7 @@ function CartLineItem({line}: {line: CartLine}) {
 
   return (
     <li key={id} className="flex py-6">
-      <div className="h-28 w-28 flex-shrink-0 overflow-hidden border border-gray-200">
+      <div className="h-32 w-32 flex-shrink-0 overflow-hidden border border-gray-200">
         {image && (
           <Image
             data={image}
