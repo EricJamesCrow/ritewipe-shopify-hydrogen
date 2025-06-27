@@ -2,7 +2,7 @@ import TwoColumnSection from './TwoColumnSection';
 
 export default function OnlySafeSolution() {
   const leftColumn = (
-    <a href="/purchase-options">
+    <a href="/products/the-handpiece-wipe">
       <img
         className="w-full max-w-lg mx-auto lg:mx-0"
         src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp"
@@ -15,7 +15,7 @@ export default function OnlySafeSolution() {
     <div className="w-full">
       {/* Custom title section without top padding */}
       <div className="w-full mb-4">
-        <h3 className="text-2xl md:text-3xl lg:text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center lg:text-left">
+        <h3 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center lg:text-left">
           THE ONLY SAFE SOLUTION
         </h3>
       </div>

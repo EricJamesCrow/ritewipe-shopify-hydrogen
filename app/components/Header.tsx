@@ -324,8 +324,6 @@ function MobileMenuAside({
   setOpen: (open: boolean) => void;
   navigation: THeader;
 }) {
-  const [selectedCurrency, setSelectedCurrency] = useState('CAD');
-
   return (
     <Transition.Root show={open} as={Fragment}>
       <Dialog as="div" className="relative z-40 lg:hidden" onClose={setOpen}>

@@ -106,9 +106,6 @@ export async function action({request, context}: ActionFunctionArgs) {
       },
       {
         status: 400,
-        headers: {
-          'Set-Cookie': await context.session.commit(),
-        },
       },
     );
   }
@@ -125,7 +122,6 @@ export async function action({request, context}: ActionFunctionArgs) {
     headers.set('Location', result.cart.checkoutUrl);
   }
 
-  headers.append('Set-Cookie', await context.session.commit());
   return json(
     {
       cart: cartResult,

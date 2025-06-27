@@ -22,6 +22,7 @@ import {
   useMatches,
   useRouteError,
   useLoaderData,
+  useRouteLoaderData,
   ScrollRestoration,
   isRouteErrorResponse,
   type ShouldRevalidateFunction,
@@ -29,7 +30,7 @@ import {
 import favicon from '../public/favicon.svg';
 import resetStyles from './styles/reset.css';
 import appStyles from './styles/app.css';
-import {Layout} from '~/components/Layout';
+import {Layout as PageLayout} from '~/components/Layout';
 import NotFound from '~/components/NotFound';
 import {ShopifyInbox} from '~/components/ShopifyInbox';
 import {CustomAnalytics} from '~/components/CustomAnalytics';
@@ -135,11 +136,6 @@ export async function loader({context, request}: LoaderFunctionArgs) {
   });
   const seo = seoPayload.root({shop, url: request.url});
 
-  const sessionCookie = await context.session.commit();
-  if (sessionCookie) {
-    setCookieHeaders.push(sessionCookie);
-  }
-
   return defer(
     {
       seo,
@@ -158,6 +154,10 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       consent: {
         checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
         storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+        withPrivacyBanner: true,
+        // localize the privacy banner
+        country: context.storefront.i18n.country,
+        language: context.storefront.i18n.language,
       },
       googleGtmID,
       brandName: env.PUBLIC_BRAND_NAME,
@@ -171,25 +171,24 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       }),
     },
     {
-      headers: {
-        'Set-Cookie': setCookieHeaders.join(', '),
-      },
+      headers:
+        setCookieHeaders.length > 0
+          ? {
+              'Set-Cookie': setCookieHeaders.join(', '),
+            }
+          : {},
     },
   );
 }
 
-export default function App() {
+export function Layout({children}: {children?: React.ReactNode}) {
   const nonce = useNonce();
-  const data = useLoaderData<typeof loader>();
-  const matches = useMatches();
-  const isStudioRoute = matches.some((match) =>
-    match.pathname.startsWith('/studio'),
-  );
+  const data = useRouteLoaderData<typeof loader>('root');
 
   return (
     <html lang="en">
       <head>
-        <GoogleGTM id={data.googleGtmID} />
+        <GoogleGTM id={data?.googleGtmID} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
@@ -201,27 +200,29 @@ export default function App() {
         <Links />
       </head>
       <body suppressHydrationWarning>
-        <OkendoProvider
-          nonce={nonce}
-          okendoProviderData={data.okendoProviderData}
-        >
-          <Analytics.Provider
-            cart={data.cart}
-            shop={data.shop}
-            consent={data.consent}
+        {data ? (
+          <OkendoProvider
+            nonce={nonce}
+            okendoProviderData={data.okendoProviderData}
           >
-            <Layout {...data}>
-              <Outlet />
-            </Layout>
-            <CustomAnalytics />
-          </Analytics.Provider>
-        </OkendoProvider>
+            <Analytics.Provider
+              cart={data.cart}
+              shop={data.shop}
+              consent={data.consent}
+            >
+              <PageLayout {...data}>{children}</PageLayout>
+              <CustomAnalytics />
+            </Analytics.Provider>
+          </OkendoProvider>
+        ) : (
+          children
+        )}
         {/* {data.preview ? <VisualEditing /> : null} */}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
         {/* {!isStudioRoute && (
-          <ShopifyInbox
+          <ShopifyInboxs
             button={{
               color: '#0047BB',
               style: 'icon',
@@ -240,7 +241,7 @@ export default function App() {
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
         <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${data.googleGtmID}`}
+          src={`https://www.googletagmanager.com/ns.html?id=${data?.googleGtmID}`}
           height="0"
           width="0"
           style={{display: 'none', visibility: 'hidden'}}
@@ -250,10 +251,12 @@ export default function App() {
   );
 }
 
+export default function App() {
+  return <Outlet />;
+}
+
 export function ErrorBoundary() {
   const error = useRouteError();
-  const rootData = useRootLoaderData();
-  const nonce = useNonce();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
@@ -264,24 +267,7 @@ export function ErrorBoundary() {
     errorMessage = error.message;
   }
 
-  return (
-    <html lang="en" className="h-full bg-gray-50">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body className="h-full">
-        <Layout {...rootData}>
-          <NotFound status={errorStatus} message={errorMessage} />
-        </Layout>
-        <ScrollRestoration nonce={nonce} />
-        <Scripts nonce={nonce} />
-        <LiveReload nonce={nonce} />
-      </body>
-    </html>
-  );
+  return <NotFound status={errorStatus} message={errorMessage} />;
 }
 
 const MENU_FRAGMENT = `#graphql
