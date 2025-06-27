@@ -303,9 +303,14 @@ function CartLinePrice({
         }
       : null;
 
+  // Check if there's an actual price difference
+  const hasPriceDifference =
+    originalPrice &&
+    parseFloat(originalPrice.amount) !== parseFloat(moneyV2.amount);
+
   return (
     <div className="text-right">
-      {hasAutomaticDiscount && originalPrice ? (
+      {hasAutomaticDiscount && originalPrice && hasPriceDifference ? (
         <div>
           <div className="font-semibold text-base">
             {isFree ? (
@@ -359,12 +364,16 @@ function CartLinePrice({
               </svg>
               FREE
             </span>
-            <span className="text-gray-500 line-through text-sm">
-              <Money
-                withoutTrailingZeros
-                data={line.merchandise.compareAtPrice || line.merchandise.price}
-              />
-            </span>
+            {line.merchandise.compareAtPrice &&
+              parseFloat(line.merchandise.compareAtPrice.amount) !==
+                parseFloat(line.merchandise.price.amount) && (
+                <span className="text-gray-500 line-through text-sm">
+                  <Money
+                    withoutTrailingZeros
+                    data={line.merchandise.compareAtPrice}
+                  />
+                </span>
+              )}
           </span>
         </div>
       ) : (
