@@ -601,7 +601,7 @@ aside li {
   margin: 0.4rem 0;
 }
 
-.content ul li:before {
+/* .content ul li:before {
   content: '\f111';
   font-family: fontawesome;
   font-size: 0.5rem;
@@ -620,7 +620,7 @@ aside li {
   top: 0.18rem;
   font-size: 1rem;
   letter-spacing: 1px;
-}
+} */
 /*
 * --------------------------------------------------
 * routes/blog.$articlehandle.tsx
