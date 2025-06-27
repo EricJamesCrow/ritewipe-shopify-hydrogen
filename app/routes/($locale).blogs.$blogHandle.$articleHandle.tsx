@@ -62,10 +62,12 @@ export default function Article() {
       </Link>
       <h1 className="leading-tight">{title}</h1>
       <div className="meta-info">Posted on {publishedDate}</div>
-      <div
-        className="post-content [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
-        dangerouslySetInnerHTML={{__html: contentHtml}}
-      />
+      <div className="post-content">
+        <div
+          className="content [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:ml-2"
+          dangerouslySetInnerHTML={{__html: contentHtml}}
+        />
+      </div>
     </div>
   );
 }

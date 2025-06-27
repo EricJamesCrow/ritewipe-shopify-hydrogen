@@ -509,6 +509,119 @@ aside li {
 }
 
 /*
+	 * Content Styles
+*/
+
+.content {
+  font-family: @font-primary;
+  line-height: 1.6;
+}
+
+.content a:not(.btn) {
+  color: @alt;
+  text-decoration: none;
+}
+
+.content a:not(.btn):hover {
+  color: @secondary;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6 {
+  clear: both;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  margin: 2rem 0 0.3rem;
+}
+
+.content > h1:first-child,
+.content > h2:first-child,
+.content > h3:first-child,
+.content > h4:first-child,
+.content > h5:first-child,
+.content > h6:first-child {
+  margin-top: 0;
+}
+
+.content h1 {
+  font-size: 1.6rem;
+  color: @dark3;
+}
+
+.content h2 {
+  font-size: 1.33rem;
+  color: @primary;
+}
+
+.content h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: @primary;
+}
+
+.content h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: @dark3;
+}
+
+.content h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: @alt;
+}
+
+.content h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: @primary;
+}
+
+.content p {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.content ol {
+  margin: 0 0 1rem 2.2rem;
+  counter-reset: li;
+}
+
+.content ul {
+  margin: 0 0 1rem 2.2rem;
+  counter-reset: li;
+}
+
+.content li {
+  position: relative;
+  margin: 0.4rem 0;
+}
+
+.content ul li:before {
+  content: '\f111';
+  font-family: fontawesome;
+  font-size: 0.5rem;
+  position: absolute;
+  left: -2.4em;
+  top: 0.66em;
+  color: @alt;
+}
+
+.content ol li:before {
+  content: counter(li) '.';
+  counter-increment: li;
+  font-weight: bold;
+  position: absolute;
+  left: -1.4rem;
+  top: 0.18rem;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+/*
 * --------------------------------------------------
 * routes/blog.$articlehandle.tsx
 * --------------------------------------------------
