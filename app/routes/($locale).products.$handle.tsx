@@ -432,6 +432,7 @@ function ProductMain({
               </dl>
             </div>
           </div>
+
           {/* Reviews */}
           <OkendoReviews
             productId={product.id}
