@@ -19,6 +19,7 @@ export default async function handleRequest(
       `https://${brandDomain}`,
       `https://*.${brandDomain}`,
       `https://www.${brandDomain}`,
+      'https://ritewipe.farotech.com',
       `https://ritewipe.com`,
       `https://*.ritewipe.com`,
       `https://www.ritewipe.com`,
@@ -66,6 +67,7 @@ export default async function handleRequest(
       'https://www.hubspot.com',
       'https://*.hs-sites.com',
       'https://*.hs-analytics.net',
+      'https://dimensionsofdentalhygiene.com',
     ],
     scriptSrc: [
       "'self'",
