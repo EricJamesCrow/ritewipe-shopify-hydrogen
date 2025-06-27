@@ -42,7 +42,6 @@
     "framer-motion": "^11.0.3",
     "graphql": "^16.6.0",
     "graphql-tag": "^2.12.6",
-    "hydrogen-sanity": "^4.0.4",
     "is-ip": "^5.0.1",
     "isbot": "^3.6.6",
     "js-cookie": "^3.0.5",
