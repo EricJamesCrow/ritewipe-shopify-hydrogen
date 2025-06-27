@@ -2,7 +2,7 @@ import TwoColumnSection from './TwoColumnSection';
 
 export default function OnlySafeSolution() {
   const leftColumn = (
-    <a href="/purchase-options">
+    <a href="/products/the-handpiece-wipe">
       <img
         className="w-full max-w-lg mx-auto lg:mx-0"
         src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/RiteWipe-Handpiece-Images-3840_90.webp"
