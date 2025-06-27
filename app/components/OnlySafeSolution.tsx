@@ -15,7 +15,7 @@ export default function OnlySafeSolution() {
     <div className="w-full">
       {/* Custom title section without top padding */}
       <div className="w-full mb-4">
-        <h3 className="text-2xl md:text-3xl lg:text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center lg:text-left">
+        <h3 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase text-center lg:text-left">
           THE ONLY SAFE SOLUTION
         </h3>
       </div>
