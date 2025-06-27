@@ -30,14 +30,7 @@ export async function loader({context}: LoaderFunctionArgs) {
 
   const seo = seoPayload.accountProfile();
 
-  return json(
-    {seo},
-    {
-      headers: {
-        'Set-Cookie': await context.session.commit(),
-      },
-    },
-  );
+  return json({seo});
 }
 
 export async function action({request, context}: ActionFunctionArgs) {
@@ -84,20 +77,13 @@ export async function action({request, context}: ActionFunctionArgs) {
         error: null,
         customer: data?.customerUpdate?.customer,
       },
-      {
-        headers: {
-          'Set-Cookie': await context.session.commit(),
-        },
-      },
+      {},
     );
   } catch (error: any) {
     return json(
       {error: error.message, customer: null},
       {
         status: 400,
-        headers: {
-          'Set-Cookie': await context.session.commit(),
-        },
       },
     );
   }

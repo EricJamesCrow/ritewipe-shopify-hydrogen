@@ -106,14 +106,7 @@ async function returnSuccess({
     'emailMarketingConsent',
     subscriber.emailMarketingConsent.marketingState,
   );
-  return json(
-    {subscriber, error: null},
-    {
-      headers: {
-        'Set-Cookie': await session.commit(),
-      },
-    },
-  );
+  return json({subscriber, error: null});
 }
 
 function returnError({error}: {error: {message: string}}) {
@@ -162,11 +155,11 @@ async function getCustomerConsent({
       variables: {query: `email:${email}`},
     });
     const customer = customers.edges[0].node;
-  
+
     if (!customer) {
       return {customer: null, error: null};
     }
-  
+
     return {customer, error: null};
   } catch (error) {
     return {customer: null, error: error as Error};
@@ -270,7 +263,6 @@ async function createSubscriber({
   const {customerCreate} = await context.admin(CREATE_SUBSCRIBER, {
     variables: {input},
   });
-
 
   if (customerCreate.userErrors.length) {
     const [{field, message}] = customerCreate.userErrors;

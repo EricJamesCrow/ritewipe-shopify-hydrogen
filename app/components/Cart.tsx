@@ -46,7 +46,7 @@ export function CartMain({cart, open, setOpen}: CartMainProps) {
                 leaveFrom="translate-x-0"
                 leaveTo="translate-x-full"
               >
-                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
+                <Dialog.Panel className="pointer-events-auto w-screen max-w-lg">
                   <div className="flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
                     <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 overflow-clip">
                       <div className="flex items-start justify-between">
@@ -138,12 +138,8 @@ function CartLines({
 }) {
   if (!lines) return null;
 
-  // Sort lines by total price (highest to lowest)
-  const sortedLines = [...lines.nodes].sort((a, b) => {
-    const priceA = parseFloat(a.cost?.totalAmount?.amount || '0');
-    const priceB = parseFloat(b.cost?.totalAmount?.amount || '0');
-    return priceB - priceA; // Sort in descending order (highest first)
-  });
+  // Use lines in their original order (as they appear at checkout)
+  const sortedLines = lines.nodes;
 
   return (
     <div className="mt-8">
@@ -167,7 +163,7 @@ function CartLineItem({line}: {line: CartLine}) {
 
   return (
     <li key={id} className="flex py-6">
-      <div className="h-28 w-28 flex-shrink-0 overflow-hidden border border-gray-200">
+      <div className="h-32 w-32 flex-shrink-0 overflow-hidden border border-gray-200">
         {image && (
           <Image
             data={image}
@@ -212,6 +208,43 @@ function CartLineItem({line}: {line: CartLine}) {
               </li>
             );
           })}
+          {/* Display automatic discounts */}
+          {line.discountAllocations && line.discountAllocations.length > 0 && (
+            <>
+              {line.discountAllocations.map((allocation, index) => {
+                if (
+                  allocation.__typename === 'CartAutomaticDiscountAllocation'
+                ) {
+                  return (
+                    <div
+                      key={index}
+                      className="mt-1 flex items-center text-sm text-green-600"
+                    >
+                      <svg
+                        className="w-4 h-4 mr-1"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      <span>{allocation.title}</span>
+                      {allocation.discountedAmount &&
+                        parseFloat(allocation.discountedAmount.amount) > 0 && (
+                          <span className="ml-1">
+                            (-${allocation.discountedAmount.amount})
+                          </span>
+                        )}
+                    </div>
+                  );
+                }
+                return null;
+              })}
+            </>
+          )}
         </div>
         <div className="mt-2 flex flex-1 items-end justify-between text-sm">
           <CartLineQuantity line={line} />
@@ -248,33 +281,95 @@ function CartLinePrice({
   // Check if the item is free (price is 0)
   const isFree = parseFloat(moneyV2.amount) === 0;
 
-  if (isFree) {
-    return (
-      <div className="flex items-center gap-2">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 border border-green-200 shadow-sm">
-          <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clipRule="evenodd"
-            />
-          </svg>
-          FREE
-        </span>
-        <span className="text-gray-500 line-through text-sm">
-          <Money
-            withoutTrailingZeros
-            {...passthroughProps}
-            data={line.cost.compareAtAmountPerQuantity || moneyV2}
-          />
-        </span>
-      </div>
-    );
-  }
+  // Check if line has automatic discounts
+  const hasAutomaticDiscount = line.discountAllocations?.some(
+    (allocation) => allocation.__typename === 'CartAutomaticDiscountAllocation',
+  );
+
+  // Calculate original price before discounts
+  const originalPrice =
+    hasAutomaticDiscount && line.discountAllocations
+      ? {
+          amount: (
+            parseFloat(line.cost.totalAmount.amount) +
+            line.discountAllocations.reduce((sum, allocation) => {
+              if (allocation.__typename === 'CartAutomaticDiscountAllocation') {
+                return sum + parseFloat(allocation.discountedAmount.amount);
+              }
+              return sum;
+            }, 0)
+          ).toFixed(2),
+          currencyCode: line.cost.totalAmount.currencyCode,
+        }
+      : null;
 
   return (
-    <div>
-      <Money withoutTrailingZeros {...passthroughProps} data={moneyV2} />
+    <div className="text-right">
+      {hasAutomaticDiscount && originalPrice ? (
+        <div>
+          <div className="font-semibold text-base">
+            {isFree ? (
+              <span className="flex items-center justify-end gap-2">
+                <span className="text-green-600 flex items-center">
+                  <svg
+                    className="w-4 h-4 mr-1"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  FREE
+                </span>
+                <span className="text-gray-500 line-through text-sm">
+                  ${originalPrice.amount}
+                </span>
+              </span>
+            ) : (
+              <span className="flex items-baseline justify-end gap-2">
+                <Money
+                  withoutTrailingZeros
+                  {...passthroughProps}
+                  data={moneyV2}
+                />
+                <span className="text-gray-500 line-through text-sm">
+                  ${originalPrice.amount}
+                </span>
+              </span>
+            )}
+          </div>
+        </div>
+      ) : isFree ? (
+        <div>
+          <span className="flex items-center justify-end gap-2">
+            <span className="text-green-600 flex items-center">
+              <svg
+                className="w-4 h-4 mr-1"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              FREE
+            </span>
+            <span className="text-gray-500 line-through text-sm">
+              <Money
+                withoutTrailingZeros
+                data={line.merchandise.compareAtPrice || line.merchandise.price}
+              />
+            </span>
+          </span>
+        </div>
+      ) : (
+        <Money withoutTrailingZeros {...passthroughProps} data={moneyV2} />
+      )}
     </div>
   );
 }
@@ -286,7 +381,7 @@ function CartLineQuantity({line}: {line: CartLine}) {
   const nextQuantity = Number((quantity + 1).toFixed(0));
 
   return (
-    <div className="inline-flex items-center space-x-2 border">
+    <div className="flex items-center space-x-2 border">
       <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
         <button
           aria-label="Decrease quantity"

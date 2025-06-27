@@ -586,7 +586,7 @@ function ProductForm({
       {/* Variant Selector */}
       <VariantSelector
         handle={product.handle}
-        options={product.options}
+        options={product.options.filter((option) => option.values.length > 1)}
         variants={variants.product?.variants.nodes || []}
       >
         {({option}) => (
