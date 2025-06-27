@@ -523,7 +523,7 @@ aside li {
 }
 
 .content a:not(.btn):hover {
-  color: @secondary;
+  color: var(--ritewipe-secondary);
 }
 
 .content h1,
@@ -554,13 +554,13 @@ aside li {
 
 .content h2 {
   font-size: 1.33rem;
-  color: @primary;
+  color: var(--ritewipe-primary);
 }
 
 .content h3 {
   font-size: 1.2em;
   font-weight: 600;
-  color: @primary;
+  color: var(--ritewipe-primary);
 }
 
 .content h4 {
@@ -572,13 +572,13 @@ aside li {
 .content h5 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: @alt;
+  color: var(--ritewipe-secondary);
 }
 
 .content h6 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: @primary;
+  color: var(--ritewipe-primary);
 }
 
 .content p {
@@ -687,25 +687,11 @@ aside li {
   margin-bottom: 1rem;
 }
 
-.post-content img {
+/* .post-content img {
   height: auto;
   width: 100%;
   margin: 20px 0;
-}
-
-.post-content h2 {
-  font-size: 2em;
-  margin-top: 30px;
-  margin-bottom: 15px;
-  color: #333333;
-}
-
-.post-content h3 {
-  font-size: 1.5em;
-  margin-top: 25px;
-  margin-bottom: 12px;
-  color: #333333;
-}
+} */
 
 .post-content h4 {
   font-size: 1.25em;
@@ -740,6 +726,10 @@ aside li {
   border-radius: 4px;
   overflow-x: auto;
   margin: 20px 0;
+}
+
+.post-content img {
+  border-radius: 10px;
 }
 
 .post-content code {
