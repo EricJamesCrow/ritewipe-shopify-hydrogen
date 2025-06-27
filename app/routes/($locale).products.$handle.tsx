@@ -34,6 +34,13 @@ import {seoPayload} from '~/lib/seo.server';
 import {Disclosure, Tab} from '@headlessui/react';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
+// reviews
+import {OkendoReviews, OkendoStarRating} from '@okendo/shopify-hydrogen';
+import {
+  OKENDO_PRODUCT_REVIEWS_FRAGMENT,
+  OKENDO_PRODUCT_STAR_RATING_FRAGMENT,
+} from '~/lib/fragments';
+
 // state management
 import useStore from '~/store/useStore';
 import {useShallow} from 'zustand/react/shallow';
