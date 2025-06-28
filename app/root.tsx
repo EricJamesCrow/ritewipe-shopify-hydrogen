@@ -212,22 +212,20 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        {/* {!isStudioRoute && (
-          <ShopifyInbox
-            button={{
-              color: '#0047BB',
-              style: 'icon',
-              horizontalPosition: 'button_right',
-              verticalPosition: 'lowest',
-              text: 'chat_with_us',
-              icon: 'chat_bubble',
-            }}
-            shop={{
-              domain: data.publicStoreDomain,
-              id: data.shopifyInboxShopId,
-            }}
-          />
-        )} */}
+        <ShopifyInbox
+          button={{
+            color: '#0047BB',
+            style: 'icon',
+            horizontalPosition: 'button_right',
+            verticalPosition: 'lowest',
+            text: 'chat_with_us',
+            icon: 'chat_bubble',
+          }}
+          shop={{
+            domain: data.publicStoreDomain,
+            id: data.shopifyInboxShopId,
+          }}
+        />
       </body>
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
