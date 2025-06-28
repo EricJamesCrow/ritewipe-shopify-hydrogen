@@ -165,6 +165,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       metricsDomain: env.PUBLIC_METRICS_DOMAIN,
       mobileLogo: env.PUBLIC_MOBILE_LOGO_URL,
       desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
+      shopifyInboxShopId: env.PUBLIC_SHOPIFY_INBOX_SHOP_ID,
       okendoProviderData: getOkendoProviderData({
         context,
         subscriberId: env.OKENDO_SUBSCRIBER_ID,
@@ -221,8 +222,8 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
         <LiveReload nonce={nonce} />
-        {/* {!isStudioRoute && (
-          <ShopifyInboxs
+        {data?.publicStoreDomain && data?.shopifyInboxShopId && (
+          <ShopifyInbox
             button={{
               color: '#0047BB',
               style: 'icon',
@@ -236,7 +237,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
               id: data.shopifyInboxShopId,
             }}
           />
-        )} */}
+        )}
       </body>
       {/* Google Tag Manager (noscript) - This should go right after <body> tag */}
       <noscript>
