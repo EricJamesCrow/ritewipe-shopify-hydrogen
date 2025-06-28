@@ -167,6 +167,8 @@ export default async function handleRequest(
       `https://ritewipe.com`,
       `https://*.ritewipe.com`,
       `https://www.ritewipe.com`,
+      'https://facebook.com',
+      'https://www.facebook.com',
       'cdn.shopify.com',
       'https://monorail-edge.shopifysvc.com',
       'wss://*.pusher.com',
