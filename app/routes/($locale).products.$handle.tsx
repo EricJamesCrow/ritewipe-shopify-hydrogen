@@ -432,13 +432,12 @@ function ProductMain({
               </dl>
             </div>
           </div>
-
-          {/* Reviews */}
-          <OkendoReviews
-            productId={product.id}
-            okendoReviewsSnippet={product.okendoReviewsSnippet}
-          />
         </div>
+        {/* Reviews */}
+        <OkendoReviews
+          productId={product.id}
+          okendoReviewsSnippet={product.okendoReviewsSnippet}
+        />
       </div>
     </div>
   );
