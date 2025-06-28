@@ -82,6 +82,10 @@ export default async function handleRequest(
       'https://dov7r31oq5dkj.cloudfront.net',
       'https://cdn-static.okendo.io',
       'https://surveys.okendo.io',
+      'https://*.hs-forms.com',
+      'https://*.hsforms.com/*',
+      'https://www.facebook.com/*',
+      'https://*.hubspot.com/*',
     ],
     mediaSrc: [
       "'self'",
