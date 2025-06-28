@@ -158,6 +158,7 @@ export default async function handleRequest(
       'https://*.hs-analytics.net',
       'https://script.crazyegg.com',
       'https://aplo-evnt.com',
+      'https://www.aplo-evnt.com',
       'https://tags.srv.stackadapt.com',
       'https://*.stackadapt.com',
       'https://test-drive-8-s6uit34pua-uc.a.run.app',
