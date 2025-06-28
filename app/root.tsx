@@ -165,6 +165,7 @@ export async function loader({context, request}: LoaderFunctionArgs) {
       metricsDomain: env.PUBLIC_METRICS_DOMAIN,
       mobileLogo: env.PUBLIC_MOBILE_LOGO_URL,
       desktopLogo: env.PUBLIC_DESKTOP_LOGO_URL,
+      shopifyInboxShopId: env.PUBLIC_SHOPIFY_INBOX_SHOP_ID,
       okendoProviderData: getOkendoProviderData({
         context,
         subscriberId: env.OKENDO_SUBSCRIBER_ID,
@@ -222,8 +223,8 @@ export function Layout({children}: {children?: React.ReactNode}) {
             icon: 'chat_bubble',
           }}
           shop={{
-            domain: data.publicStoreDomain,
-            id: data.shopifyInboxShopId,
+            domain: data?.publicStoreDomain,
+            id: data?.shopifyInboxShopId,
           }}
         />
       </body>
