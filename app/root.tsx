@@ -192,20 +192,29 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <GoogleGTM id={data?.googleGtmID} />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="oke:dc46f674-27d2-4977-8543-68d7d2545af5"
+          content="dc46f674-27d2-4977-8543-68d7d2545af5"
+        />
         <Seo />
         <Meta />
         <Links />
       </head>
       <body suppressHydrationWarning>
         {data ? (
-          <Analytics.Provider
-            cart={data.cart}
-            shop={data.shop}
-            consent={data.consent}
+          <OkendoProvider
+            nonce={nonce}
+            okendoProviderData={data.okendoProviderData}
           >
-            <PageLayout {...data}>{children}</PageLayout>
-            <CustomAnalytics />
-          </Analytics.Provider>
+            <Analytics.Provider
+              cart={data.cart}
+              shop={data.shop}
+              consent={data.consent}
+            >
+              <PageLayout {...data}>{children}</PageLayout>
+              <CustomAnalytics />
+            </Analytics.Provider>
+          </OkendoProvider>
         ) : (
           children
         )}

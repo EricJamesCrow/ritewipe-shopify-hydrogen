@@ -34,6 +34,13 @@ import {seoPayload} from '~/lib/seo.server';
 import {Disclosure, Tab} from '@headlessui/react';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
+// reviews
+import {OkendoReviews, OkendoStarRating} from '@okendo/shopify-hydrogen';
+import {
+  OKENDO_PRODUCT_REVIEWS_FRAGMENT,
+  OKENDO_PRODUCT_STAR_RATING_FRAGMENT,
+} from '~/lib/fragments';
+
 // state management
 import useStore from '~/store/useStore';
 import {useShallow} from 'zustand/react/shallow';
@@ -234,6 +241,14 @@ function ProductMain({
             <span className="text-xl text-ritewipe-secondary font-helvetica">
               {product.vendor}
             </span>
+
+            {/* Star Rating */}
+            <OkendoStarRating
+              className="mt-2 mb-3"
+              productId={product.id}
+              okendoStarRatingSnippet={product.okendoStarRatingSnippet}
+            />
+
             <div className="mt-3">
               <h2 className="sr-only">Product information</h2>
               <ProductPrice selectedVariant={selectedVariant} />
@@ -418,6 +433,11 @@ function ProductMain({
             </div>
           </div>
         </div>
+        {/* Reviews */}
+        <OkendoReviews
+          productId={product.id}
+          okendoReviewsSnippet={product.okendoReviewsSnippet}
+        />
       </div>
     </div>
   );
@@ -983,6 +1003,8 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
 ` as const;
 
 const PRODUCT_FRAGMENT = `#graphql
+  ${OKENDO_PRODUCT_STAR_RATING_FRAGMENT}
+  ${OKENDO_PRODUCT_REVIEWS_FRAGMENT}
   fragment Product on Product {
     id
     title
@@ -1055,6 +1077,8 @@ const PRODUCT_FRAGMENT = `#graphql
       description
       title
     }
+    ...OkendoStarRatingSnippet
+    ...OkendoReviewsSnippet
   }
   ${PRODUCT_VARIANT_FRAGMENT}
 ` as const;
