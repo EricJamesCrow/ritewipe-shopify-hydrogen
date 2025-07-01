@@ -1,6 +1,6 @@
 import {NavLink, Await} from '@remix-run/react';
 import {Fragment, Suspense, useState} from 'react';
-import {Dialog, Popover, Tab, Transition} from '@headlessui/react';
+import {Dialog, Popover, Tab, Transition, Menu} from '@headlessui/react';
 import {
   Bars3Icon,
   MagnifyingGlassIcon,
@@ -409,16 +409,16 @@ function MobileMenuAside({
                     >
                       {category.sections.map((section) => (
                         <div key={section.name}>
-                          <p
+                          {/* <p
                             id={`${category.id}-${section.id}-heading-mobile`}
                             className="font-medium text-gray-900"
                           >
                             {section.name}
-                          </p>
+                          </p> */}
                           <ul
                             role="list"
                             aria-labelledby={`${category.id}-${section.id}-heading-mobile`}
-                            className="mt-6 flex flex-col space-y-6"
+                            className="flex flex-col space-y-6"
                           >
                             {section.items.map((item) => (
                               <li key={item.name} className="flow-root">
