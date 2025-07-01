@@ -212,6 +212,7 @@ export default async function handleRequest(
       'https://tags.srv.stackadapt.com',
       'https://*.stackadapt.com',
       'https://test-drive-8-s6uit34pua-uc.a.run.app',
+      'https://*.pusher.com',
     ],
     frameAncestors: [
       `'self'`,
