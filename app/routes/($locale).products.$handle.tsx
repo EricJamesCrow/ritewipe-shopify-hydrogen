@@ -500,7 +500,18 @@ function ProductImageGallery({
   const media =
     (product as any).media?.edges.map((edge: any) => edge.node) || [];
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
-
+  // Helper function to determine aspect ratio based on image dimensions
+  const getAspectRatio = (image: any) => {
+    if (image?.width && image?.height) {
+      const ratio = image.width / image.height;
+      // Check if it's approximately 16:9 (1280:720 = 1.78:1)
+      if (ratio > 1.7 && ratio < 1.8) {
+        return '16/9';
+      }
+    }
+    // Default to square
+    return '1/1';
+  };
   return (
     <Tab.Group as="div" className="flex flex-col-reverse">
       {/* Media selector (thumbnails) */}
@@ -564,7 +575,7 @@ function ProductImageGallery({
                   <Image
                     data={item.image}
                     loading="eager"
-                    aspectRatio="1/1"
+                    aspectRatio={getAspectRatio(item.image)}
                     className="h-full w-full object-contain object-center"
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
