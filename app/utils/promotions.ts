@@ -105,3 +105,66 @@ export function getPromotionDetails(quantity: number): {
     promotionText: `Buy ${qualifyingTier.minQuantity} Get ${qualifyingTier.freeQuantity} Free`,
   };
 }
+
+/**
+ * Parses promotion text like "Buy X, Get Y Free" and returns promotion details
+ */
+export function parsePromotionText(promotionText: string): {
+  buyQuantity: number;
+  freeQuantity: number;
+  totalQuantity: number;
+  isValid: boolean;
+} | null {
+  if (!promotionText) return null;
+
+  // Match various promotion formats
+  const patterns = [
+    /Buy (\d+),? Get (\d+) Free/i,
+    /(\d+)\+(\d+) Free/i,
+    /Buy (\d+) Get (\d+)/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = promotionText.match(pattern);
+    if (match) {
+      const buyQuantity = parseInt(match[1]);
+      const freeQuantity = parseInt(match[2]);
+
+      if (
+        !isNaN(buyQuantity) &&
+        !isNaN(freeQuantity) &&
+        buyQuantity > 0 &&
+        freeQuantity > 0
+      ) {
+        return {
+          buyQuantity,
+          freeQuantity,
+          totalQuantity: buyQuantity + freeQuantity,
+          isValid: true,
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Calculates promotion savings and unit price
+ */
+export function calculatePromotionSavings(
+  regularPrice: number,
+  promotionDetails: ReturnType<typeof parsePromotionText>,
+): {
+  pricePerUnit: number;
+  totalSavings: number;
+} | null {
+  if (!promotionDetails || !promotionDetails.isValid) return null;
+
+  const {buyQuantity, freeQuantity, totalQuantity} = promotionDetails;
+
+  return {
+    pricePerUnit: (regularPrice * buyQuantity) / totalQuantity,
+    totalSavings: regularPrice * freeQuantity,
+  };
+}

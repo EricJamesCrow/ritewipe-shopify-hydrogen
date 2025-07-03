@@ -49,6 +49,12 @@ import {useShallow} from 'zustand/react/shallow';
 import MotionWrapper from '~/components/MotionWrapper';
 import Spinner from '~/components/Spinner';
 
+// utilities
+import {
+  parsePromotionText,
+  calculatePromotionSavings,
+} from '~/utils/promotions';
+
 // utils
 import {isWithinLastCoupleWeeks, cn} from '~/lib/utils';
 import {getPromotionalCartLines} from '~/utils/promotions';
@@ -260,37 +266,44 @@ function ProductMain({
                 (m) => m?.key === 'promo_auto_discount',
               );
 
-              if (
-                promotionMetafield?.value === 'Buy 3, Get 2 Free!' &&
-                selectedVariant
-              ) {
-                const regularPrice = parseFloat(selectedVariant.price.amount);
-                const pricePerPouch = (regularPrice * 3) / 5;
-                const savings = regularPrice * 2;
-
-                return (
-                  <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-blue-900 font-bold text-lg font-montserrat">
-                          Buy 3, Get 2 Free!
-                        </p>
-                        <p className="text-blue-700 text-sm mt-1 font-helvetica">
-                          Only ${pricePerPouch.toFixed(2)} per pouch when you
-                          buy 3
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-green-600 font-semibold font-helvetica">
-                          Save ${savings.toFixed(2)}
-                        </p>
-                        <p className="text-xs text-gray-600 font-helvetica">
-                          on 5 pouches
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+              if (promotionMetafield?.value && selectedVariant) {
+                const promotionDetails = parsePromotionText(
+                  promotionMetafield.value,
                 );
+
+                if (promotionDetails) {
+                  const regularPrice = parseFloat(selectedVariant.price.amount);
+                  const savings = calculatePromotionSavings(
+                    regularPrice,
+                    promotionDetails,
+                  );
+
+                  if (savings) {
+                    return (
+                      <div className="mt-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="text-blue-900 font-bold text-lg font-montserrat">
+                              {promotionMetafield.value}
+                            </p>
+                            <p className="text-blue-700 text-sm mt-1 font-helvetica">
+                              Only ${savings.pricePerUnit.toFixed(2)} per pouch
+                              when you buy {promotionDetails.buyQuantity}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-green-600 font-semibold font-helvetica">
+                              Save ${savings.totalSavings.toFixed(2)}
+                            </p>
+                            <p className="text-xs text-gray-600 font-helvetica">
+                              on {promotionDetails.totalQuantity} pouches
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+                }
               }
               return null;
             })()}
