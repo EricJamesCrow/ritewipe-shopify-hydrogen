@@ -6,9 +6,12 @@ import {
   type MetaFunction,
   type FetcherWithComponents,
 } from '@remix-run/react';
-import {Suspense, useEffect, useState, Fragment} from 'react';
+import {Suspense, useEffect, useState, Fragment, useCallback} from 'react';
 import {Listbox, Transition} from '@headlessui/react';
 import {CheckIcon, ChevronUpDownIcon} from '@heroicons/react/20/solid';
+import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
+import {AnimatePresence, motion} from 'framer-motion';
 import type {
   ProductFragment,
   ProductVariantsQuery,
@@ -31,7 +34,7 @@ import type {
 import {getVariantUrl} from '~/lib/variants';
 import {classNames} from '~/lib/tailwind';
 import {seoPayload} from '~/lib/seo.server';
-import {Disclosure, Tab} from '@headlessui/react';
+import {Disclosure} from '@headlessui/react';
 import {MinusIcon, PlusIcon} from '@heroicons/react/24/outline';
 
 // reviews
@@ -514,6 +517,43 @@ function ProductImageGallery({
     (product as any).media?.edges.map((edge: any) => edge.node) || [];
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
 
+  // Embla Carousel setup
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      align: 'start',
+      slidesToScroll: 1,
+    },
+    [Autoplay({delay: 3000, stopOnInteraction: true})],
+  );
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const scrollTo = useCallback(
+    (index: number) => emblaApi && emblaApi.scrollTo(index),
+    [emblaApi],
+  );
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    onSelect();
+    setScrollSnaps(emblaApi.scrollSnapList());
+    emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
+
+    return () => {
+      emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
   // Helper function to determine if image is 16:9
   const isWideAspectRatio = (image: any) => {
     if (image?.width && image?.height) {
@@ -525,71 +565,75 @@ function ProductImageGallery({
   };
 
   return (
-    <Tab.Group as="div" className="flex flex-col-reverse">
-      {/* Media selector (thumbnails) */}
-      <div className="mx-auto mt-6 block w-full max-w-2xl lg:max-w-none">
-        <Tab.List className="grid grid-cols-4 gap-6">
-          {media.map((item: any, index: number) => (
-            <Tab
-              key={item.id}
-              className="relative flex h-16 sm:h-24 items-center justify-center bg-white hover:bg-gray-50 focus:outline-none"
-            >
-              {({selected}) => (
-                <>
-                  <span className="absolute inset-0 overflow-hidden">
-                    {item.__typename === 'MediaImage' ? (
-                      <img
-                        src={item.image.url}
-                        alt={item.image.altText || 'Product Image'}
-                        className="h-full w-full object-cover object-center"
-                        width={130}
-                        height={96}
-                      />
-                    ) : item.__typename === 'Video' ? (
-                      <img
-                        src={item.previewImage?.url}
-                        alt="Video Preview"
-                        className="h-full w-full object-cover object-center"
-                        width={130}
-                        height={96}
-                      />
-                    ) : null}
-                  </span>
-                  <span
-                    className={classNames(
-                      selected ? 'ring-blue-500' : 'ring-transparent',
-                      'pointer-events-none absolute inset-0 ring-2 ring-offset-2',
-                    )}
-                    aria-hidden="true"
-                  />
-                </>
-              )}
-            </Tab>
-          ))}
-        </Tab.List>
+    <div className="flex flex-col-reverse">
+      {/* Thumbnail carousel */}
+      <div className="mx-auto mt-6 w-full max-w-2xl lg:max-w-none">
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex gap-4">
+            {media.map((item: any, index: number) => (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(index)}
+                className={classNames(
+                  'relative flex-[0_0_22%] sm:flex-[0_0_23%] h-16 sm:h-24 items-center justify-center bg-white hover:bg-gray-50 focus:outline-none transition-all',
+                  selectedIndex === index
+                    ? 'ring-2 ring-blue-500 ring-offset-2'
+                    : '',
+                )}
+              >
+                <span className="absolute inset-0 overflow-hidden">
+                  {item.__typename === 'MediaImage' ? (
+                    <img
+                      src={item.image.url}
+                      alt={item.image.altText || 'Product Image'}
+                      className="h-full w-full object-cover object-center"
+                      width={130}
+                      height={96}
+                    />
+                  ) : item.__typename === 'Video' ? (
+                    <img
+                      src={item.previewImage?.url}
+                      alt="Video Preview"
+                      className="h-full w-full object-cover object-center"
+                      width={130}
+                      height={96}
+                    />
+                  ) : null}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Media viewer (main display) */}
-      <Tab.Panels>
-        <MotionWrapper>
-          {media.map((item: any) => (
-            <Tab.Panel key={item.id}>
-              <div className="relative aspect-[1/1] w-full bg-gray-50">
-                {isNew && (
-                  <div className="absolute top-0 right-0 m-2 sm:m-4 z-10">
-                    <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs sm:text-base font-medium text-blue-700 shadow-md">
-                      New
-                    </span>
-                  </div>
-                )}
+      {/* Main media display */}
+      <div className="relative aspect-[1/1] w-full bg-gray-50">
+        {isNew && (
+          <div className="absolute top-0 right-0 m-2 sm:m-4 z-10">
+            <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs sm:text-base font-medium text-blue-700 shadow-md">
+              New
+            </span>
+          </div>
+        )}
 
-                {item.__typename === 'MediaImage' ? (
-                  isWideAspectRatio(item.image) ? (
+        <MotionWrapper>
+          <AnimatePresence mode="wait">
+            {media[selectedIndex] && (
+              <motion.div
+                key={media[selectedIndex].id}
+                initial={{opacity: 0}}
+                animate={{opacity: 1}}
+                exit={{opacity: 0}}
+                transition={{duration: 0.3}}
+                className="h-full w-full"
+              >
+                {media[selectedIndex].__typename === 'MediaImage' ? (
+                  isWideAspectRatio(media[selectedIndex].image) ? (
                     // For 16:9 images, center them vertically with padding
                     <div className="h-full w-full flex items-center justify-center">
                       <div className="w-full" style={{maxHeight: '56.25%'}}>
                         <Image
-                          data={item.image}
+                          data={media[selectedIndex].image}
                           loading="eager"
                           aspectRatio="16/9"
                           className="w-full h-full object-contain"
@@ -600,17 +644,17 @@ function ProductImageGallery({
                   ) : (
                     // For 1:1 images, use full container
                     <Image
-                      data={item.image}
+                      data={media[selectedIndex].image}
                       loading="eager"
                       aspectRatio="1/1"
                       className="h-full w-full object-contain object-center"
                       sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   )
-                ) : item.__typename === 'Video' ? (
+                ) : media[selectedIndex].__typename === 'Video' ? (
                   <div className="aspect-[1/1] w-full">
                     <Video
-                      data={item}
+                      data={media[selectedIndex]}
                       autoPlay
                       loop
                       playsInline
@@ -619,12 +663,12 @@ function ProductImageGallery({
                     />
                   </div>
                 ) : null}
-              </div>
-            </Tab.Panel>
-          ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </MotionWrapper>
-      </Tab.Panels>
-    </Tab.Group>
+      </div>
+    </div>
   );
 }
 
