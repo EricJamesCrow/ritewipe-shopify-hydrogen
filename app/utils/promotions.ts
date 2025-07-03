@@ -8,20 +8,20 @@ interface PromotionTier {
 // Define promotion tiers based on the Shopify discount structure
 const PROMOTION_TIERS: PromotionTier[] = [
   {
-    minQuantity: 3,
+    minQuantity: 4,
+    freeQuantity: 1,
+  },
+  {
+    minQuantity: 8,
     freeQuantity: 2,
   },
   {
-    minQuantity: 6,
-    freeQuantity: 4,
-  },
-  {
-    minQuantity: 9,
-    freeQuantity: 6,
-  },
-  {
     minQuantity: 12,
-    freeQuantity: 8,
+    freeQuantity: 3,
+  },
+  {
+    minQuantity: 16,
+    freeQuantity: 4,
   },
 ];
 
@@ -31,7 +31,7 @@ const PROMOTION_TIERS: PromotionTier[] = [
  */
 export function getPromotionalCartLines(
   variantId: string,
-  quantity: number
+  quantity: number,
 ): CartLineInput[] {
   // Find the highest qualifying tier based on quantity
   const qualifyingTier = PROMOTION_TIERS.reduce((best, current) => {
@@ -80,7 +80,7 @@ export function getPromotionalCartLines(
  * Checks if a quantity qualifies for a promotion
  */
 export function qualifiesForPromotion(quantity: number): boolean {
-  return PROMOTION_TIERS.some(tier => quantity >= tier.minQuantity);
+  return PROMOTION_TIERS.some((tier) => quantity >= tier.minQuantity);
 }
 
 /**
@@ -92,7 +92,7 @@ export function getPromotionDetails(quantity: number): {
   promotionText: string;
 } | null {
   const qualifyingTier = PROMOTION_TIERS.find(
-    tier => quantity >= tier.minQuantity
+    (tier) => quantity >= tier.minQuantity,
   );
 
   if (!qualifyingTier) {
