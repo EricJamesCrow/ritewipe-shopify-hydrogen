@@ -746,13 +746,13 @@ function ProductForm({
             ? [
                 {
                   merchandiseId: selectedVariant.id,
-                  quantity: 5,
+                  quantity: 4,
                 },
               ]
             : []
         }
       >
-        {selectedVariant?.availableForSale ? 'Buy 3, Get 2 Free' : 'Sold out'}
+        {selectedVariant?.availableForSale ? 'Buy 4, Get 1 Free' : 'Sold out'}
       </PromotionButton>
 
       {/* Shop Pay Button */}
