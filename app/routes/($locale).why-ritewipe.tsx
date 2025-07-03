@@ -78,6 +78,7 @@ export default function BlueDotTechnology() {
 
       {/* THE MARVEL OF DENTAL HANDPIECES - TwoColumnSection */}
       <TwoColumnSection
+        className="text-center lg:text-start"
         leftColumn={
           <div>
             <h2 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase mb-6">
@@ -106,9 +107,44 @@ export default function BlueDotTechnology() {
       />
 
       <Spacer height={60} />
+      {/* DISINFECTION IS KILLING YOUR HANDPIECES - TwoColumnSection */}
+      <TwoColumnSection
+        className="text-center lg:hidden"
+        leftColumn={
+          <div>
+            <h2 className="text-4xl font-light font-montserrat text-ritewipe-primary uppercase mb-6">
+              DISINFECTION IS KILLING YOUR HANDPIECES, NOT JUST GERMS
+            </h2>
+            <p className="text-gray-800 leading-relaxed">
+              Disinfectant wipes are designed to eliminate bacteria and
+              deactivate viruses on surfaces. They contain potent chemicals—such
+              as alcohols, chlorides, and hydrogen peroxide—that are highly
+              effective at killing contaminants. However, when used on
+              handpieces, these harsh chemicals seep into the openings and
+              damage the internal components causing rust and corrosion. Since
+              handpieces undergo sterilization via an autoclave and do not
+              require disinfection, using disinfectant wipes can actually
+              compromise the sterilization process. This is why the CDC and
+              other regulatory agencies prohibit using disinfectants on
+              handpieces. That's why dental practices need a gentle and safe
+              handpiece cleaner to properly prepare handpieces for
+              sterilization.
+            </p>
+          </div>
+        }
+        rightColumn={
+          <img
+            src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/handpiece-photos-comparison.png"
+            alt="Before and after photos showing handpiece corrosion"
+            className="w-full h-auto rounded-2xl"
+          />
+        }
+        verticalAlign="center"
+      />
 
       {/* DISINFECTION IS KILLING YOUR HANDPIECES - TwoColumnSection */}
       <TwoColumnSection
+        className="hidden lg:block"
         leftColumn={
           <img
             src="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/handpiece-photos-comparison.png"

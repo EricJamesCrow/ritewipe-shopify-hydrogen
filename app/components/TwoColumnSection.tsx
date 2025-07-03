@@ -31,18 +31,18 @@ export default function TwoColumnSection({
     <section className={`w-full ${className}`}>
       <div className="container mx-auto px-4">
         <div className="max-w-[1260px] mx-auto">
-          <div className={`flex flex-col lg:flex-row ${gutterClasses[gutter]} ${alignClasses[verticalAlign]}`}>
+          <div
+            className={`flex flex-col lg:flex-row ${gutterClasses[gutter]} ${alignClasses[verticalAlign]}`}
+          >
             {/* Left Column */}
             <div className="w-full lg:w-1/2">
               <div className="flex justify-center lg:justify-start">
                 {leftColumn}
               </div>
             </div>
-          
+
             {/* Right Column */}
-            <div className="w-full lg:w-1/2">
-              {rightColumn}
-            </div>
+            <div className="w-full lg:w-1/2">{rightColumn}</div>
           </div>
         </div>
       </div>
