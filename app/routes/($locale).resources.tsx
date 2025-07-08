@@ -122,7 +122,7 @@ export default function Resources() {
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
-                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Compatibility_Study_0019-8.12.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Non-Clinical_Bench_Performance_Compatibility_of_RiteWipe_with_Dental_Handpieces.pdf?v=1751926770"
                 target="_blank"
                 rel="noopener"
                 className="text-ritewipe-accent-1 hover:underline"
@@ -137,7 +137,7 @@ export default function Resources() {
             <span className="text-ritewipe-accent-1 mr-2">•</span>
             <div>
               <a
-                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Efficacy_Study_0018-7.30.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Non-Clinical_Bench_Performance_Efficacy_Testing_Summary.pdf?v=1751926769"
                 className="text-ritewipe-accent-1 hover:underline"
               >
                 Cleaning Efficacy Summary:
@@ -150,7 +150,7 @@ export default function Resources() {
             <span className="text-ritewipe-primary mr-2">•</span>
             <div>
               <a
-                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Toxicology_Study_0017-7.30.24.pdf"
+                href="https://cdn.shopify.com/s/files/1/0934/3519/9809/files/Non_Clinical_Bench_Performance_Toxicology_Summary.pdf?v=1751926769"
                 className="text-ritewipe-accent-1 hover:underline"
               >
                 Toxicology and Safety Study:
