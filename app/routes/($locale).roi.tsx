@@ -124,6 +124,8 @@ export default function ROICalculator() {
       totalSavings,
       dsoTotal,
       ebitdaIncrease,
+      totalHandpieces,
+      totalWipesPerYear,
     };
   }, [
     operationalOperatories,
@@ -136,6 +138,7 @@ export default function ROICalculator() {
     numberOfOffices,
     leadingDisinfectantWipeCanisterCost,
     riteWipePouchCost,
+    ebitda,
   ]);
 
   // Format currency
@@ -199,6 +202,69 @@ export default function ROICalculator() {
       <span className={`${className} text-ritewipe-primary`}>Wipe</span>
     </span>
   );
+
+  // Generate email content
+  const generateEmailContent = () => {
+    const subject = 'RiteWipe ROI Calculator Results';
+
+    const body = `RiteWipe ROI Calculator Results
+
+Office Information:
+- Operational Operatories: ${operationalOperatories}
+- Handpieces per Op: ${handpiecesPerOp}
+- Patients per Op per Day: ${patientsPerOpPerDay}
+- Open Days per Week: ${openDaysPerWeek}
+- Weeks Open per Year: ${weeksOpenPerYear}
+
+Handpiece Information:
+- Leading Disinfectant Wipe Repair Frequency: ${repairFrequencyMonths} months
+- Repair Cost per HP: ${formatCurrency(parseValue(repairCostPerHP))}
+
+Wipe Information:
+- Leading Disinfectant Wipe Canister Cost: ${formatCurrency(
+      parseValue(leadingDisinfectantWipeCanisterCost),
+    )}
+- RiteWipe Pouch Cost (MSRP): ${formatCurrency(parseValue(riteWipePouchCost))}
+
+DSO Information:
+- Number of Offices: ${numberOfOffices}
+- EBITDA: ${formatCurrency(parseValue(ebitda))}
+
+RESULTS SUMMARY:
+
+Annual Wipe Costs:
+- RiteWipe: ${formatCurrency(calculations.riteWipeAnnualCost)}
+- Leading Disinfectant Wipe: ${formatCurrency(
+      calculations.leadingDisinfectantWipeAnnualCost,
+    )}
+- NET Savings: ${formatCurrency(calculations.annualWipeNet)}
+
+Annual Repair Costs per Location:
+- RiteWipe: ${formatCurrency(calculations.riteWipeRepairCost)}
+- Leading Disinfectant Wipe: ${formatCurrency(
+      calculations.leadingDisinfectantWipeRepairCost,
+    )}
+- NET Savings: ${formatCurrency(calculations.annualRepairNet)}
+
+Overall Annual Savings:
+- ROI: ${Math.round(calculations.roi)}%
+- Cost Savings: ${formatCurrency(calculations.totalSavings)}
+- Total Savings: ${formatCurrency(calculations.dsoTotal)}
+- EBITDA Increase: ${calculations.ebitdaIncrease.toFixed(2)}%
+
+Learn more about RiteWipe and how it can benefit your practice at https://ritewipe.com`;
+
+    return {subject, body};
+  };
+
+  // Handle share via email
+  const handleShareEmail = () => {
+    const {subject, body} = generateEmailContent();
+    const mailtoLink = `mailto:?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -627,6 +693,30 @@ export default function ROICalculator() {
                       {calculations.ebitdaIncrease.toFixed(2)}%
                     </span>
                   </div>
+                </div>
+
+                {/* Share Button */}
+                <div className="mt-6 pt-4 border-t">
+                  <button
+                    onClick={handleShareEmail}
+                    className="w-full bg-ritewipe-primary hover:bg-ritewipe-primary/90 text-white font-medium py-3 px-4 rounded-md transition-colors duration-200 flex items-center justify-center"
+                  >
+                    <svg
+                      className="w-5 h-5 mr-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      />
+                    </svg>
+                    Share Results via Email
+                  </button>
                 </div>
               </div>
             </div>
