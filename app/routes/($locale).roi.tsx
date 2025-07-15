@@ -1,7 +1,10 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {type MetaFunction} from '@remix-run/react';
-import {useState, useMemo} from 'react';
+import {useState, useMemo, Fragment} from 'react';
 import {seoPayload} from '~/lib/seo.server';
+import {useAnalytics} from '@shopify/hydrogen';
+import {Dialog, Transition} from '@headlessui/react';
+import {XMarkIcon} from '@heroicons/react/24/outline';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const preloadImages = [
@@ -26,6 +29,14 @@ export async function loader({
 }
 
 export default function ROICalculator() {
+  const {publish} = useAnalytics();
+
+  // State for email dialog
+  const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
+  const [emailAddress, setEmailAddress] = useState('');
+  const [customMessage, setCustomMessage] = useState('');
+  const [isEmailSending, setIsEmailSending] = useState(false);
+
   // State for settings
   const [operationalOperatories, setOperationalOperatories] =
     useState<string>('4');
@@ -207,63 +218,131 @@ export default function ROICalculator() {
   const generateEmailContent = () => {
     const subject = 'RiteWipe ROI Calculator Results';
 
-    const body = `RiteWipe ROI Calculator Results
+    const body = `
+Your RiteWipe ROI Results
+
+RiteWipe ROI Calculator
+
+Thank you for your interest in RiteWipe. Below you'll find your potential ROI for switching to RiteWipe in your practice.
+
+Average Annual ROI:
+${Math.round(calculations.roi)}%
+
+Additional Annual Net Profit:
+${formatCurrency(calculations.totalSavings)}
+
+Annual Cash Flow Increase:
+${formatCurrency(calculations.dsoTotal)}
+
+EBITDA Increase:
+${calculations.ebitdaIncrease.toFixed(2)}%
+
+Annual Loan Payments:
+$0.00
+
+
+YOUR CALCULATION INPUTS:
 
 Office Information:
-- Operational Operatories: ${operationalOperatories}
-- Handpieces per Op: ${handpiecesPerOp}
-- Patients per Op per Day: ${patientsPerOpPerDay}
-- Open Days per Week: ${openDaysPerWeek}
-- Weeks Open per Year: ${weeksOpenPerYear}
+• Operational Operatories: ${operationalOperatories}
+• Handpieces per Op: ${handpiecesPerOp}
+• Patients per Op per Day: ${patientsPerOpPerDay}
+• Open Days per Week: ${openDaysPerWeek}
+• Weeks Open per Year: ${weeksOpenPerYear}
 
 Handpiece Information:
-- Leading Disinfectant Wipe Repair Frequency: ${repairFrequencyMonths} months
-- Repair Cost per HP: ${formatCurrency(parseValue(repairCostPerHP))}
+• Leading Disinfectant Wipe Repair Frequency: ${repairFrequencyMonths} months
+• Repair Cost per HP: ${formatCurrency(parseValue(repairCostPerHP))}
 
 Wipe Information:
-- Leading Disinfectant Wipe Canister Cost: ${formatCurrency(
+• Leading Disinfectant Wipe Canister Cost: ${formatCurrency(
       parseValue(leadingDisinfectantWipeCanisterCost),
     )}
-- RiteWipe Pouch Cost (MSRP): ${formatCurrency(parseValue(riteWipePouchCost))}
+• RiteWipe Pouch Cost (MSRP): ${formatCurrency(parseValue(riteWipePouchCost))}
 
 DSO Information:
-- Number of Offices: ${numberOfOffices}
-- EBITDA: ${formatCurrency(parseValue(ebitda))}
+• Number of Offices: ${numberOfOffices}
+• EBITDA: ${formatCurrency(parseValue(ebitda))}
 
-RESULTS SUMMARY:
+
+DETAILED RESULTS:
 
 Annual Wipe Costs:
-- RiteWipe: ${formatCurrency(calculations.riteWipeAnnualCost)}
-- Leading Disinfectant Wipe: ${formatCurrency(
+• RiteWipe: ${formatCurrency(calculations.riteWipeAnnualCost)}
+• Leading Disinfectant Wipe: ${formatCurrency(
       calculations.leadingDisinfectantWipeAnnualCost,
     )}
-- NET Savings: ${formatCurrency(calculations.annualWipeNet)}
+• NET Savings: ${formatCurrency(calculations.annualWipeNet)}
 
 Annual Repair Costs per Location:
-- RiteWipe: ${formatCurrency(calculations.riteWipeRepairCost)}
-- Leading Disinfectant Wipe: ${formatCurrency(
+• RiteWipe: ${formatCurrency(calculations.riteWipeRepairCost)}
+• Leading Disinfectant Wipe: ${formatCurrency(
       calculations.leadingDisinfectantWipeRepairCost,
     )}
-- NET Savings: ${formatCurrency(calculations.annualRepairNet)}
+• NET Savings: ${formatCurrency(calculations.annualRepairNet)}
 
-Overall Annual Savings:
-- ROI: ${Math.round(calculations.roi)}%
-- Cost Savings: ${formatCurrency(calculations.totalSavings)}
-- Total Savings: ${formatCurrency(calculations.dsoTotal)}
-- EBITDA Increase: ${calculations.ebitdaIncrease.toFixed(2)}%
+${customMessage ? `\nYour Message:\n${customMessage}\n` : ''}
 
-Learn more about RiteWipe and how it can benefit your practice at https://ritewipe.com`;
+If you have any questions or would like more information, reach out to your RiteWipe representative or visit https://ritewipe.com
+
+© 2024 RiteWipe. All rights reserved.`;
 
     return {subject, body};
   };
 
-  // Handle share via email
-  const handleShareEmail = () => {
+  // Handle share via email dialog
+  const handleOpenEmailDialog = () => {
+    setIsEmailDialogOpen(true);
+  };
+
+  // Handle sending email
+  const handleSendEmail = () => {
+    if (!emailAddress) return;
+
+    setIsEmailSending(true);
+
+    // Publish custom analytics event
+    publish('roi_calculator_shared' as any, {
+      eventType: 'custom',
+      customEventType: 'roi_calculator_shared',
+      operationalOperatories: parseValue(operationalOperatories),
+      numberOfOffices: parseValue(numberOfOffices),
+      totalSavings: calculations.dsoTotal,
+      roi: Math.round(calculations.roi),
+      ebitdaIncrease: calculations.ebitdaIncrease.toFixed(2),
+    });
+
+    // Push event to dataLayer for Google Tag Manager
+    if (typeof window !== 'undefined' && (window as any).dataLayer) {
+      (window as any).dataLayer.push({
+        event: 'roi_calculator_shared',
+        operationalOperatories: parseValue(operationalOperatories),
+        numberOfOffices: parseValue(numberOfOffices),
+        totalSavings: calculations.dsoTotal,
+        roi: Math.round(calculations.roi),
+        ebitdaIncrease: parseFloat(calculations.ebitdaIncrease.toFixed(2)),
+        annualWipeNet: calculations.annualWipeNet,
+        annualRepairNet: calculations.annualRepairNet,
+      });
+      console.log('ROI Calculator Share Event Sent:', {
+        totalSavings: calculations.dsoTotal,
+        roi: Math.round(calculations.roi),
+      });
+    }
+
     const {subject, body} = generateEmailContent();
-    const mailtoLink = `mailto:?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:${emailAddress}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
+
+    // Small delay to show sending state
+    setTimeout(() => {
+      window.location.href = mailtoLink;
+      setIsEmailSending(false);
+      setIsEmailDialogOpen(false);
+      setEmailAddress('');
+      setCustomMessage('');
+    }, 500);
   };
 
   return (
@@ -698,7 +777,7 @@ Learn more about RiteWipe and how it can benefit your practice at https://ritewi
                 {/* Share Button */}
                 <div className="mt-6 pt-4 border-t">
                   <button
-                    onClick={handleShareEmail}
+                    onClick={handleOpenEmailDialog}
                     className="w-full bg-ritewipe-primary hover:bg-ritewipe-primary/90 text-white font-medium py-3 px-4 rounded-md transition-colors duration-200 flex items-center justify-center"
                   >
                     <svg
@@ -729,6 +808,104 @@ Learn more about RiteWipe and how it can benefit your practice at https://ritewi
           </div>
         </div>
       </div>
+
+      {/* Email Dialog */}
+      <Transition appear show={isEmailDialogOpen} as={Fragment}>
+        <Dialog
+          as="div"
+          className="relative z-50"
+          onClose={() => setIsEmailDialogOpen(false)}
+        >
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="ease-in duration-200"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black bg-opacity-25" />
+          </Transition.Child>
+
+          <div className="fixed inset-0 overflow-y-auto">
+            <div className="flex min-h-full items-center justify-center p-4 text-center">
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0 scale-95"
+                enterTo="opacity-100 scale-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100 scale-100"
+                leaveTo="opacity-0 scale-95"
+              >
+                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-lg bg-white p-6 text-left align-middle shadow-xl transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <Dialog.Title
+                      as="h3"
+                      className="text-lg font-medium leading-6 text-gray-900"
+                    >
+                      Email your RiteWipe ROI results
+                    </Dialog.Title>
+                    <button
+                      type="button"
+                      className="text-gray-400 hover:text-gray-500"
+                      onClick={() => setIsEmailDialogOpen(false)}
+                    >
+                      <XMarkIcon className="h-6 w-6" />
+                    </button>
+                  </div>
+
+                  <div className="mt-4">
+                    <div className="mb-4">
+                      <label
+                        htmlFor="email"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
+                        Email address(es)
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        value={emailAddress}
+                        onChange={(e) => setEmailAddress(e.target.value)}
+                        placeholder="Enter email address"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-ritewipe-primary focus:border-ritewipe-primary"
+                      />
+                    </div>
+
+                    <div className="mb-6">
+                      <label
+                        htmlFor="message"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
+                        Custom message (optional)
+                      </label>
+                      <textarea
+                        id="message"
+                        value={customMessage}
+                        onChange={(e) => setCustomMessage(e.target.value)}
+                        rows={4}
+                        placeholder="Add a personal message to your email"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-ritewipe-primary focus:border-ritewipe-primary"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!emailAddress || isEmailSending}
+                      onClick={handleSendEmail}
+                      className="w-full inline-flex justify-center rounded-md border border-transparent bg-ritewipe-primary px-4 py-2 text-sm font-medium text-white hover:bg-ritewipe-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ritewipe-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isEmailSending ? 'Sending...' : 'Send'}
+                    </button>
+                  </div>
+                </Dialog.Panel>
+              </Transition.Child>
+            </div>
+          </div>
+        </Dialog>
+      </Transition>
     </div>
   );
 }

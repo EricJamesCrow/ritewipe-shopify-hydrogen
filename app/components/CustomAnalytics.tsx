@@ -47,6 +47,9 @@ export function CustomAnalytics() {
     subscribe('checkout_completed' as any, (data) => {
       pushToDataLayer('checkout_completed', data);
     });
+    subscribe('roi_calculator_shared' as any, (data) => {
+      pushToDataLayer('roi_calculator_shared', data);
+    });
   }, [subscribe]);
 
   return null;
