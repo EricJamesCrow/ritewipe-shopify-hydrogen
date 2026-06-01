@@ -92,38 +92,96 @@ export default function Header({
                 <span className="sr-only">Open menu</span>
                 <Bars3Icon className="h-6 w-6" aria-hidden="true" />
               </button>
-              {/* Flyout menus */}
-              <Popover.Group className="hidden lg:ml-4 lg:block lg:self-stretch">
+              {/* Desktop navigation */}
+              <Popover.Group className="hidden lg:ml-8 lg:block lg:self-stretch">
                 <div className="flex h-full space-x-8">
-                  <NavLink
-                    prefetch="intent"
-                    to="/why-ritewipe"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                  >
-                    Why RiteWipe
-                  </NavLink>
-                  <NavLink
-                    prefetch="intent"
-                    to="/resources"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                  >
-                    Resources
-                  </NavLink>
+                  {navigation.categories.map((category, categoryIdx) => (
+                    <Popover key={category.name} className="flex">
+                      {({open, close}) => (
+                        <>
+                          <div className="relative flex">
+                            <Popover.Button
+                              className={classNames(
+                                open
+                                  ? 'border-blue-600 text-blue-600'
+                                  : 'border-transparent text-gray-700 hover:text-blue-600',
+                                'relative z-10 -mb-px flex items-center border-b-2 pt-px text-sm font-medium transition-colors duration-200 ease-out focus:outline-none focus:ring-0',
+                              )}
+                            >
+                              {category.name}
+                            </Popover.Button>
+                          </div>
 
-                  <NavLink
-                    prefetch="intent"
-                    to="/distributors"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                  >
-                    Distributors
-                  </NavLink>
-                  <NavLink
-                    prefetch="intent"
-                    to="/products/the-handpiece-wipe"
-                    className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
-                  >
-                    Purchase Now
-                  </NavLink>
+                          <Transition
+                            as={Fragment}
+                            enter="transition ease-out duration-200"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="transition ease-in duration-150"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                          >
+                            <Popover.Panel className="absolute inset-x-0 top-full text-sm text-gray-500">
+                              {/* Presentational element used to render the bottom shadow */}
+                              <div
+                                className="absolute inset-0 top-1/2 bg-white shadow"
+                                aria-hidden="true"
+                              />
+
+                              <div className="relative bg-white">
+                                <div className="mx-auto max-w-7xl px-8">
+                                  <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-16">
+                                    <div className="row-start-1 grid grid-cols-3 gap-x-8 gap-y-10 text-sm">
+                                      {category.sections.map((section) => (
+                                        <div key={section.name}>
+                                          <p
+                                            id={`${section.name}-heading`}
+                                            className="font-medium text-gray-900"
+                                          >
+                                            {section.name}
+                                          </p>
+                                          <ul
+                                            role="list"
+                                            aria-labelledby={`${section.name}-heading`}
+                                            className="mt-6 space-y-6 sm:mt-4 sm:space-y-4"
+                                          >
+                                            {section.items.map((item) => (
+                                              <li
+                                                key={item.name}
+                                                className="flex"
+                                              >
+                                                <NavLink
+                                                  to={`/${item.href}`}
+                                                  className="hover:text-gray-800 hover:underline focus:ring-0"
+                                                  onClick={() => close()}
+                                                >
+                                                  {item.name}
+                                                </NavLink>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </Popover.Panel>
+                          </Transition>
+                        </>
+                      )}
+                    </Popover>
+                  ))}
+
+                  {navigation.pages.map((page) => (
+                    <NavLink
+                      key={page.name}
+                      to={`/${page.href}`}
+                      className="flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 focus:ring-0 hover:no-underline"
+                    >
+                      {page.name}
+                    </NavLink>
+                  ))}
                 </div>
               </Popover.Group>
 
