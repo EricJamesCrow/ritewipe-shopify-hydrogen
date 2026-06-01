@@ -500,18 +500,17 @@ function ProductImageGallery({
   const media =
     (product as any).media?.edges.map((edge: any) => edge.node) || [];
   const isNew = isWithinLastCoupleWeeks(product.createdAt);
-  // Helper function to determine aspect ratio based on image dimensions
-  const getAspectRatio = (image: any) => {
+
+  // Helper function to determine if image is 16:9
+  const isWideAspectRatio = (image: any) => {
     if (image?.width && image?.height) {
       const ratio = image.width / image.height;
       // Check if it's approximately 16:9 (1280:720 = 1.78:1)
-      if (ratio > 1.7 && ratio < 1.8) {
-        return '16/9';
-      }
+      return ratio > 1.7 && ratio < 1.8;
     }
-    // Default to square
-    return '1/1';
+    return false;
   };
+
   return (
     <Tab.Group as="div" className="flex flex-col-reverse">
       {/* Media selector (thumbnails) */}
@@ -562,9 +561,9 @@ function ProductImageGallery({
         <MotionWrapper>
           {media.map((item: any) => (
             <Tab.Panel key={item.id}>
-              <div className="relative">
+              <div className="relative aspect-[1/1] w-full bg-gray-50">
                 {isNew && (
-                  <div className="absolute top-0 right-0 m-2 sm:m-4">
+                  <div className="absolute top-0 right-0 m-2 sm:m-4 z-10">
                     <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-xs sm:text-base font-medium text-blue-700 shadow-md">
                       New
                     </span>
@@ -572,13 +571,29 @@ function ProductImageGallery({
                 )}
 
                 {item.__typename === 'MediaImage' ? (
-                  <Image
-                    data={item.image}
-                    loading="eager"
-                    aspectRatio={getAspectRatio(item.image)}
-                    className="h-full w-full object-contain object-center"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
+                  isWideAspectRatio(item.image) ? (
+                    // For 16:9 images, center them vertically with padding
+                    <div className="h-full w-full flex items-center justify-center">
+                      <div className="w-full" style={{maxHeight: '56.25%'}}>
+                        <Image
+                          data={item.image}
+                          loading="eager"
+                          aspectRatio="16/9"
+                          className="w-full h-full object-contain"
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    // For 1:1 images, use full container
+                    <Image
+                      data={item.image}
+                      loading="eager"
+                      aspectRatio="1/1"
+                      className="h-full w-full object-contain object-center"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  )
                 ) : item.__typename === 'Video' ? (
                   <div className="aspect-[1/1] w-full">
                     <Video
