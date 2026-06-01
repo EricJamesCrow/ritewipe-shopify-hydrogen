@@ -37,7 +37,13 @@ function classNames(...classes: string[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP'];
+const currencies = [
+  {code: 'USD', name: 'US Dollar', symbol: '$', flag: '🇺🇸'},
+  {code: 'CAD', name: 'Canadian Dollar', symbol: 'C$', flag: '🇨🇦'},
+  {code: 'EUR', name: 'Euro', symbol: '€', flag: '🇪🇺'},
+  {code: 'GBP', name: 'British Pound', symbol: '£', flag: '🇬🇧'},
+  {code: 'AUD', name: 'Australian Dollar', symbol: 'A$', flag: '🇦🇺'},
+];
 
 export default function Header({
   cart,
@@ -74,7 +80,12 @@ export default function Header({
     })),
   );
 
-  const [selectedCurrency, setSelectedCurrency] = useState('CAD');
+  const [selectedCurrency, setSelectedCurrency] = useState({
+    code: 'CAD',
+    name: 'Canadian Dollar',
+    symbol: 'C$',
+    flag: '🇨🇦',
+  });
 
   // Use the navigation data
   const navigation = navigationData;
@@ -134,10 +145,17 @@ export default function Header({
                                 open
                                   ? 'border-blue-600 text-blue-600'
                                   : 'border-transparent text-gray-700 hover:text-blue-600',
-                                'relative z-10 -mb-px flex items-center border-b-2 pt-px text-sm font-medium transition-colors duration-200 ease-out focus:outline-none focus:ring-0',
+                                'relative z-10 -mb-px flex items-center gap-1 border-b-2 pt-px text-sm font-medium transition-all duration-200 ease-out focus:outline-none focus:ring-0',
                               )}
                             >
                               {category.name}
+                              <ChevronDownIcon
+                                className={classNames(
+                                  open ? 'rotate-180' : '',
+                                  'h-4 w-4 transition-transform duration-200',
+                                )}
+                                aria-hidden="true"
+                              />
                             </Popover.Button>
                           </div>
 
@@ -250,57 +268,279 @@ export default function Header({
               </NavLink>
 
               <div className="ml-auto flex items-center lg:col-start-3 lg:justify-end">
-                {/* User*/}
-                <NavLink
-                  prefetch="intent"
-                  to="/account"
-                  className="hidden lg:flex lg:ml-6"
-                >
-                  <div className="p-1 text-gray-400 hover:text-gray-500">
-                    <span className="sr-only">Sign in</span>
-                    <UserIcon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                </NavLink>
+                {/* User Account Dropdown */}
+                <Menu as="div" className="relative hidden lg:block lg:ml-6">
+                  <Menu.Button className="group relative flex rounded-lg p-2 text-gray-400 transition-all hover:bg-gray-100 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <span className="sr-only">Account menu</span>
+                    <UserIcon
+                      className="h-6 w-6 transition-transform group-hover:scale-110"
+                      aria-hidden="true"
+                    />
+                    <span className="absolute -bottom-1 -right-1 h-2 w-2 rounded-full bg-green-500 ring-2 ring-white"></span>
+                  </Menu.Button>
+
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-100"
+                    enterFrom="transform opacity-0 scale-95"
+                    enterTo="transform opacity-100 scale-100"
+                    leave="transition ease-in duration-75"
+                    leaveFrom="transform opacity-100 scale-100"
+                    leaveTo="transform opacity-0 scale-95"
+                  >
+                    <Menu.Items className="absolute right-0 z-50 mt-2 w-64 origin-top-right divide-y divide-gray-100 rounded-xl bg-white shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none">
+                      <div className="px-4 py-3">
+                        <p className="text-sm font-medium text-gray-900">
+                          Welcome back!
+                        </p>
+                        <p className="truncate text-sm text-gray-500">
+                          user@example.com
+                        </p>
+                      </div>
+
+                      <div className="p-1">
+                        <Menu.Item>
+                          {({active}) => (
+                            <NavLink
+                              to="/account"
+                              className={classNames(
+                                active
+                                  ? 'bg-gray-100 text-gray-900'
+                                  : 'text-gray-700',
+                                'group flex items-center rounded-lg px-3 py-2.5 text-sm transition-all',
+                              )}
+                            >
+                              <UserIcon className="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500" />
+                              My Account
+                            </NavLink>
+                          )}
+                        </Menu.Item>
+                        <Menu.Item>
+                          {({active}) => (
+                            <NavLink
+                              to="/account/orders"
+                              className={classNames(
+                                active
+                                  ? 'bg-gray-100 text-gray-900'
+                                  : 'text-gray-700',
+                                'group flex items-center rounded-lg px-3 py-2.5 text-sm transition-all',
+                              )}
+                            >
+                              <svg
+                                className="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                                />
+                              </svg>
+                              Order History
+                            </NavLink>
+                          )}
+                        </Menu.Item>
+                        <Menu.Item>
+                          {({active}) => (
+                            <NavLink
+                              to="/account/addresses"
+                              className={classNames(
+                                active
+                                  ? 'bg-gray-100 text-gray-900'
+                                  : 'text-gray-700',
+                                'group flex items-center rounded-lg px-3 py-2.5 text-sm transition-all',
+                              )}
+                            >
+                              <svg
+                                className="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                />
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                                />
+                              </svg>
+                              Addresses
+                            </NavLink>
+                          )}
+                        </Menu.Item>
+                      </div>
+
+                      <div className="p-1">
+                        <Menu.Item>
+                          {({active}) => (
+                            <button
+                              className={classNames(
+                                active
+                                  ? 'bg-red-50 text-red-700'
+                                  : 'text-gray-700',
+                                'group flex w-full items-center rounded-lg px-3 py-2.5 text-sm transition-all',
+                              )}
+                            >
+                              <svg
+                                className="mr-3 h-5 w-5 text-gray-400 group-hover:text-red-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                                />
+                              </svg>
+                              Sign Out
+                            </button>
+                          )}
+                        </Menu.Item>
+                      </div>
+                    </Menu.Items>
+                  </Transition>
+                </Menu>
+
+                {/* Currency Selector with Enhanced Design */}
+                <Menu as="div" className="relative ml-4 hidden lg:block">
+                  <Menu.Button className="group flex items-center gap-2 rounded-xl bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition-all hover:bg-gray-100 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <span className="text-lg">{selectedCurrency.flag}</span>
+                    <span>{selectedCurrency.code}</span>
+                    <ChevronDownIcon
+                      className="h-4 w-4 text-gray-500 transition-transform duration-200 group-hover:text-gray-700 ui-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Menu.Button>
+
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-200"
+                    enterFrom="transform opacity-0 scale-95"
+                    enterTo="transform opacity-100 scale-100"
+                    leave="transition ease-in duration-150"
+                    leaveFrom="transform opacity-100 scale-100"
+                    leaveTo="transform opacity-0 scale-95"
+                  >
+                    <Menu.Items className="absolute right-0 z-50 mt-3 w-72 origin-top-right divide-y divide-gray-100 rounded-xl bg-white shadow-xl ring-1 ring-black ring-opacity-5 backdrop-blur-sm focus:outline-none">
+                      <div className="p-2">
+                        <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                          Select Currency
+                        </p>
+                      </div>
+                      <div className="p-2">
+                        {currencies.map((currency) => (
+                          <Menu.Item key={currency.code}>
+                            {({active}) => (
+                              <button
+                                onClick={() => {
+                                  setSelectedCurrency(currency);
+                                  // Here you would typically also update the store/context
+                                  // and potentially make an API call to update user preference
+                                }}
+                                className={classNames(
+                                  active
+                                    ? 'bg-blue-50 text-blue-700'
+                                    : 'text-gray-700',
+                                  selectedCurrency.code === currency.code
+                                    ? 'font-semibold ring-2 ring-blue-500 ring-inset'
+                                    : '',
+                                  'group flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm transition-all',
+                                )}
+                              >
+                                <div className="flex items-center gap-3">
+                                  <span className="text-2xl">
+                                    {currency.flag}
+                                  </span>
+                                  <div className="text-left">
+                                    <p className="font-medium">
+                                      {currency.name}
+                                    </p>
+                                    <p className="text-xs text-gray-500">
+                                      {currency.symbol} - {currency.code}
+                                    </p>
+                                  </div>
+                                </div>
+                                {selectedCurrency.code === currency.code && (
+                                  <svg
+                                    className="h-5 w-5 text-blue-600"
+                                    fill="currentColor"
+                                    viewBox="0 0 20 20"
+                                  >
+                                    <path
+                                      fillRule="evenodd"
+                                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                      clipRule="evenodd"
+                                    />
+                                  </svg>
+                                )}
+                              </button>
+                            )}
+                          </Menu.Item>
+                        ))}
+                      </div>
+                      <div className="p-3">
+                        <p className="text-xs text-gray-500 text-center">
+                          Prices will be displayed in {selectedCurrency.name}
+                        </p>
+                      </div>
+                    </Menu.Items>
+                  </Transition>
+                </Menu>
 
                 {/* Search */}
+                {/* Search with hover effect */}
                 <div className="flex lg:ml-6">
                   <button
-                    className="p-1 text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-0"
+                    className="group relative p-2 text-gray-400 transition-all hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-lg"
                     onClick={() => setSearchOpen(true)}
                   >
                     <span className="sr-only">Search</span>
                     <MagnifyingGlassIcon
-                      className="h-6 w-6"
+                      className="h-6 w-6 transition-transform group-hover:scale-110"
                       aria-hidden="true"
                     />
+                    <span className="absolute inset-0 rounded-lg bg-gray-100 opacity-0 transition-opacity group-hover:opacity-100"></span>
                   </button>
                 </div>
 
                 {/* Cart */}
+                {/* Cart with animated badge */}
                 <div className="ml-4 flow-root lg:ml-6">
                   <button
-                    className="group flex items-center p-1 focus:outline-none focus:ring-0 relative"
+                    className="group relative flex items-center rounded-lg p-2 transition-all hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                     onClick={() => setCartOpen(true)}
                   >
                     <span className="sr-only">View cart</span>
                     <ShoppingBagIcon
-                      className="h-6 w-6 text-gray-400 group-hover:text-gray-500"
+                      className="h-6 w-6 text-gray-400 transition-all group-hover:scale-110 group-hover:text-gray-600"
                       aria-hidden="true"
                     />
                     <Suspense
                       fallback={
-                        <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
+                        <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white ring-2 ring-white">
                           0
                         </span>
                       }
                     >
                       <Await resolve={cart}>
                         {(cart) => {
-                          return (
-                            <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">
-                              {cart?.lines?.nodes?.length || 0}
+                          const itemCount = cart?.lines?.nodes?.length || 0;
+                          return itemCount > 0 ? (
+                            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white ring-2 ring-white animate-pulse">
+                              {itemCount > 9 ? '9+' : itemCount}
                             </span>
-                          );
+                          ) : null;
                         }}
                       </Await>
                     </Suspense>
