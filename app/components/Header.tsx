@@ -37,7 +37,12 @@ function classNames(...classes: string[]): string {
   return classes.filter(Boolean).join(' ');
 }
 
-const currencies = ['CAD', 'USD', 'AUD', 'EUR', 'GBP'];
+const currencies = [
+  {code: 'USD', name: 'US Dollar', symbol: '$'},
+  {code: 'CAD', name: 'Canadian Dollar', symbol: 'C$'},
+  {code: 'EUR', name: 'Euro', symbol: '€'},
+  {code: 'GBP', name: 'British Pound', symbol: '£'},
+];
 
 export default function Header({
   cart,
@@ -74,7 +79,11 @@ export default function Header({
     })),
   );
 
-  const [selectedCurrency, setSelectedCurrency] = useState('CAD');
+  const [selectedCurrency, setSelectedCurrency] = useState({
+    code: 'CAD',
+    name: 'Canadian Dollar',
+    symbol: 'C$',
+  });
 
   // Use the navigation data
   const navigation = navigationData;
@@ -261,6 +270,55 @@ export default function Header({
                     <UserIcon className="h-6 w-6" aria-hidden="true" />
                   </div>
                 </NavLink>
+
+                {/* Currency Selector */}
+                <Menu as="div" className="relative ml-3 hidden lg:block">
+                  <Menu.Button className="flex items-center rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <span>{selectedCurrency.code}</span>
+                    <ChevronDownIcon
+                      className="ml-1 h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  </Menu.Button>
+
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-100"
+                    enterFrom="transform opacity-0 scale-95"
+                    enterTo="transform opacity-100 scale-100"
+                    leave="transition ease-in duration-75"
+                    leaveFrom="transform opacity-100 scale-100"
+                    leaveTo="transform opacity-0 scale-95"
+                  >
+                    <Menu.Items className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                      {currencies.map((currency) => (
+                        <Menu.Item key={currency.code}>
+                          {({active}) => (
+                            <button
+                              onClick={() => setSelectedCurrency(currency)}
+                              className={classNames(
+                                active ? 'bg-gray-100' : '',
+                                selectedCurrency.code === currency.code
+                                  ? 'font-medium text-gray-900'
+                                  : 'text-gray-700',
+                                'block w-full px-4 py-2 text-left text-sm',
+                              )}
+                            >
+                              <span className="flex items-center justify-between">
+                                <span>
+                                  {currency.symbol} {currency.name}
+                                </span>
+                                <span className="text-gray-500">
+                                  {currency.code}
+                                </span>
+                              </span>
+                            </button>
+                          )}
+                        </Menu.Item>
+                      ))}
+                    </Menu.Items>
+                  </Transition>
+                </Menu>
 
                 {/* Search */}
                 <div className="flex lg:ml-6">
